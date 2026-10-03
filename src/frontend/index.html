@@ -23,7 +23,8 @@
             </div>
             <div class="hud-badges">
                 <div class="badge">Vehicle: <strong id="vehicle-id">—</strong></div>
-                <div class="badge">V2V: <strong id="v2v-status" class="status-online">Connected</strong></div>
+                <div class="badge">V2X: <strong id="v2v-status" class="status-online">Off</strong></div>
+                <div class="badge">Mode: <strong id="mode-status">Connecting</strong></div>
             </div>
         </div>
 
@@ -32,6 +33,14 @@
             <!-- Route Planner -->
             <div class="route-planner" id="route-planner">
                 <h3>Navigation Planner</h3>
+                <div id="live-vehicle-controls" hidden>
+                    <div class="route-field">
+                        <label>Live SUMO vehicle</label>
+                        <select id="vehicle-select"><option value="">No active vehicles</option></select>
+                    </div>
+                    <button id="reroute-vehicle-btn" class="plan-btn" disabled>Request ACO reroute</button>
+                    <p id="live-metrics" style="font-size:0.8rem"></p>
+                </div>
                 <div class="route-field">
                     <label>Origin</label>
                     <select id="origin-select"><option value="">Loading edges...</option></select>
@@ -40,7 +49,7 @@
                     <label>Destination</label>
                     <select id="dest-select"><option value="">Loading edges...</option></select>
                 </div>
-                <button id="plan-route-btn" class="plan-btn">Start Navigation</button>
+                <button id="plan-route-btn" class="plan-btn">Preview Route</button>
                 <button id="random-trip-btn" class="plan-btn random-btn">🎲 Random Trip</button>
                 <div id="route-result"></div>
             </div>
@@ -104,7 +113,7 @@
     <div id="reconnect-overlay" class="reconnect-overlay">
         <div class="reconnect-spinner"></div>
         <h2>Connecting to Server...</h2>
-        <p id="reconnect-msg">Looking for V2V Backend on port 8000</p>
+        <p id="reconnect-msg">Connecting to the ACO-ITS server</p>
     </div>
 
     <!-- Alert container (replaces the panel with a floating toast notification approach) -->

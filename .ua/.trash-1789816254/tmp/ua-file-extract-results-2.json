@@ -1,0 +1,6910 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 19,
+  "filesSkipped": [
+    "data/.gitkeep",
+    "data/simulation/.gitkeep",
+    "data/simulation/README.txt",
+    "data/simulation/simulation.sumocfg",
+    "src/frontend/assets/css/style.css",
+    "src/frontend/index.html"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 19,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 16,
+      "failed": 0,
+      "skipped": 3
+    }
+  },
+  "results": [
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "sections": [
+        {
+          "heading": "outputLanguage",
+          "level": 1,
+          "line": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": ".ua/tmp/ua-scan-files.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 198,
+      "nonEmptyLines": 198,
+      "sections": [
+        {
+          "heading": "scriptCompleted",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "contentDigest",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "files",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "totalFiles",
+          "level": 1,
+          "line": 174
+        },
+        {
+          "heading": "filteredByIgnore",
+          "level": 1,
+          "line": 175
+        },
+        {
+          "heading": "estimatedComplexity",
+          "level": 1,
+          "line": 176
+        },
+        {
+          "heading": "failures",
+          "level": 1,
+          "line": 177
+        },
+        {
+          "heading": "stats",
+          "level": 1,
+          "line": 178
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "config/settings.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 40,
+      "nonEmptyLines": 33,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "convert_trajectories.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 48,
+      "nonEmptyLines": 40,
+      "functions": [
+        {
+          "name": "convert",
+          "startLine": 6,
+          "endLine": 42,
+          "params": [
+            "xml_file",
+            "csv_file"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "convert",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "convert",
+          "callee": "print",
+          "lineNumber": 7
+        },
+        {
+          "caller": "convert",
+          "callee": "ET.iterparse",
+          "lineNumber": 9
+        },
+        {
+          "caller": "convert",
+          "callee": "open",
+          "lineNumber": 11
+        },
+        {
+          "caller": "convert",
+          "callee": "csv.writer",
+          "lineNumber": 12
+        },
+        {
+          "caller": "convert",
+          "callee": "writer.writerow",
+          "lineNumber": 13
+        },
+        {
+          "caller": "convert",
+          "callee": "elem.clear",
+          "lineNumber": 22
+        },
+        {
+          "caller": "convert",
+          "callee": "writer.writerow",
+          "lineNumber": 25
+        },
+        {
+          "caller": "convert",
+          "callee": "elem.attrib.get",
+          "lineNumber": 27
+        },
+        {
+          "caller": "convert",
+          "callee": "elem.attrib.get",
+          "lineNumber": 28
+        },
+        {
+          "caller": "convert",
+          "callee": "elem.attrib.get",
+          "lineNumber": 29
+        },
+        {
+          "caller": "convert",
+          "callee": "elem.attrib.get",
+          "lineNumber": 30
+        },
+        {
+          "caller": "convert",
+          "callee": "elem.attrib.get",
+          "lineNumber": 31
+        },
+        {
+          "caller": "convert",
+          "callee": "elem.clear",
+          "lineNumber": 34
+        },
+        {
+          "caller": "convert",
+          "callee": "print",
+          "lineNumber": 38
+        },
+        {
+          "caller": "convert",
+          "callee": "print",
+          "lineNumber": 40
+        },
+        {
+          "caller": "convert",
+          "callee": "print",
+          "lineNumber": 42
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data/simulation/download_data.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 9,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "docs/algorithm_comparison.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 101,
+      "nonEmptyLines": 67,
+      "sections": [
+        {
+          "heading": "Algorithm Comparison: ACO vs Dijkstra vs Bellman-Ford vs A*",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Summary Table",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "1. Path Length (Fewer Edges = Better)",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "2. Path Found Rate (Reliability)",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "3. Execution Time",
+          "level": 2,
+          "line": 39
+        },
+        {
+          "heading": "Average Execution Time",
+          "level": 3,
+          "line": 41
+        },
+        {
+          "heading": "4. Path Quality (System-Level Congestion Cost)",
+          "level": 2,
+          "line": 57
+        },
+        {
+          "heading": "Key Takeaways",
+          "level": 2,
+          "line": 68
+        },
+        {
+          "heading": "When to use each algorithm in an ITS context:",
+          "level": 3,
+          "line": 70
+        },
+        {
+          "heading": "ACO's True Advantage",
+          "level": 3,
+          "line": 79
+        },
+        {
+          "heading": "Reproducibility",
+          "level": 2,
+          "line": 87
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 11
+      }
+    },
+    {
+      "path": "docs/benchmark.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 491,
+      "nonEmptyLines": 446,
+      "functions": [
+        {
+          "name": "load_network",
+          "startLine": 47,
+          "endLine": 66,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "load_routes",
+          "startLine": 68,
+          "endLine": 80,
+          "params": [
+            "path",
+            "lengths"
+          ]
+        },
+        {
+          "name": "load_congestion",
+          "startLine": 82,
+          "endLine": 96,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "tt",
+          "startLine": 100,
+          "endLine": 108,
+          "params": [
+            "eid",
+            "lengths",
+            "cong"
+          ]
+        },
+        {
+          "name": "dijkstra",
+          "startLine": 110,
+          "endLine": 124,
+          "params": [
+            "graph",
+            "lengths",
+            "orig",
+            "dest",
+            "cong"
+          ]
+        },
+        {
+          "name": "bellman_ford",
+          "startLine": 126,
+          "endLine": 145,
+          "params": [
+            "graph",
+            "lengths",
+            "orig",
+            "dest",
+            "cong"
+          ]
+        },
+        {
+          "name": "astar",
+          "startLine": 147,
+          "endLine": 163,
+          "params": [
+            "graph",
+            "lengths",
+            "centroids",
+            "orig",
+            "dest",
+            "cong"
+          ]
+        },
+        {
+          "name": "_bfs_path",
+          "startLine": 165,
+          "endLine": 176,
+          "params": [
+            "graph",
+            "orig",
+            "dest"
+          ]
+        },
+        {
+          "name": "aco_solve",
+          "startLine": 178,
+          "endLine": 239,
+          "params": [
+            "graph",
+            "lengths",
+            "centroids",
+            "orig",
+            "dest",
+            "cong"
+          ]
+        },
+        {
+          "name": "aco_solve_shared",
+          "startLine": 241,
+          "endLine": 297,
+          "params": [
+            "graph",
+            "lengths",
+            "centroids",
+            "orig",
+            "dest",
+            "cong",
+            "shared_ph"
+          ]
+        },
+        {
+          "name": "run_benchmark",
+          "startLine": 299,
+          "endLine": 354,
+          "params": [
+            "graph",
+            "lengths",
+            "centroids",
+            "od_pairs",
+            "cong_snapshots"
+          ]
+        },
+        {
+          "name": "save",
+          "startLine": 358,
+          "endLine": 360,
+          "params": [
+            "fig",
+            "name"
+          ]
+        },
+        {
+          "name": "chart_bar",
+          "startLine": 362,
+          "endLine": 374,
+          "params": [
+            "results",
+            "key",
+            "title",
+            "ylabel",
+            "fname",
+            "aggfn"
+          ]
+        },
+        {
+          "name": "chart_box",
+          "startLine": 376,
+          "endLine": 385,
+          "params": [
+            "results",
+            "key",
+            "title",
+            "ylabel",
+            "fname"
+          ]
+        },
+        {
+          "name": "chart_scatter",
+          "startLine": 387,
+          "endLine": 395,
+          "params": [
+            "results",
+            "fname"
+          ]
+        },
+        {
+          "name": "chart_gap",
+          "startLine": 397,
+          "endLine": 410,
+          "params": [
+            "results",
+            "fname"
+          ]
+        },
+        {
+          "name": "chart_success",
+          "startLine": 412,
+          "endLine": 421,
+          "params": [
+            "results",
+            "n",
+            "fname"
+          ]
+        },
+        {
+          "name": "chart_summary",
+          "startLine": 423,
+          "endLine": 445,
+          "params": [
+            "results",
+            "fname"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 449,
+          "endLine": 488,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "load_network",
+          "line": 47,
+          "isDefault": false
+        },
+        {
+          "name": "load_routes",
+          "line": 68,
+          "isDefault": false
+        },
+        {
+          "name": "load_congestion",
+          "line": 82,
+          "isDefault": false
+        },
+        {
+          "name": "tt",
+          "line": 100,
+          "isDefault": false
+        },
+        {
+          "name": "dijkstra",
+          "line": 110,
+          "isDefault": false
+        },
+        {
+          "name": "bellman_ford",
+          "line": 126,
+          "isDefault": false
+        },
+        {
+          "name": "astar",
+          "line": 147,
+          "isDefault": false
+        },
+        {
+          "name": "_bfs_path",
+          "line": 165,
+          "isDefault": false
+        },
+        {
+          "name": "aco_solve",
+          "line": 178,
+          "isDefault": false
+        },
+        {
+          "name": "aco_solve_shared",
+          "line": 241,
+          "isDefault": false
+        },
+        {
+          "name": "run_benchmark",
+          "line": 299,
+          "isDefault": false
+        },
+        {
+          "name": "save",
+          "line": 358,
+          "isDefault": false
+        },
+        {
+          "name": "chart_bar",
+          "line": 362,
+          "isDefault": false
+        },
+        {
+          "name": "chart_box",
+          "line": 376,
+          "isDefault": false
+        },
+        {
+          "name": "chart_scatter",
+          "line": 387,
+          "isDefault": false
+        },
+        {
+          "name": "chart_gap",
+          "line": 397,
+          "isDefault": false
+        },
+        {
+          "name": "chart_success",
+          "line": 412,
+          "isDefault": false
+        },
+        {
+          "name": "chart_summary",
+          "line": 423,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 449,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "load_network",
+          "callee": "print",
+          "lineNumber": 48
+        },
+        {
+          "caller": "load_network",
+          "callee": "ET.parse",
+          "lineNumber": 49
+        },
+        {
+          "caller": "load_network",
+          "callee": "tree.getroot",
+          "lineNumber": 49
+        },
+        {
+          "caller": "load_network",
+          "callee": "root.findall",
+          "lineNumber": 51
+        },
+        {
+          "caller": "load_network",
+          "callee": "edge.get",
+          "lineNumber": 52
+        },
+        {
+          "caller": "load_network",
+          "callee": "eid.startswith",
+          "lineNumber": 53
+        },
+        {
+          "caller": "load_network",
+          "callee": "edge.findall",
+          "lineNumber": 54
+        },
+        {
+          "caller": "load_network",
+          "callee": "float",
+          "lineNumber": 55
+        },
+        {
+          "caller": "load_network",
+          "callee": "lane.get",
+          "lineNumber": 55
+        },
+        {
+          "caller": "load_network",
+          "callee": "lane.get('shape', '').split",
+          "lineNumber": 57
+        },
+        {
+          "caller": "load_network",
+          "callee": "lane.get",
+          "lineNumber": 57
+        },
+        {
+          "caller": "load_network",
+          "callee": "c.split",
+          "lineNumber": 58
+        },
+        {
+          "caller": "load_network",
+          "callee": "len",
+          "lineNumber": 59
+        },
+        {
+          "caller": "load_network",
+          "callee": "pts.append",
+          "lineNumber": 60
+        },
+        {
+          "caller": "load_network",
+          "callee": "float",
+          "lineNumber": 60
+        },
+        {
+          "caller": "load_network",
+          "callee": "float",
+          "lineNumber": 60
+        },
+        {
+          "caller": "load_network",
+          "callee": "sum",
+          "lineNumber": 63
+        },
+        {
+          "caller": "load_network",
+          "callee": "len",
+          "lineNumber": 63
+        },
+        {
+          "caller": "load_network",
+          "callee": "sum",
+          "lineNumber": 63
+        },
+        {
+          "caller": "load_network",
+          "callee": "len",
+          "lineNumber": 63
+        },
+        {
+          "caller": "load_network",
+          "callee": "print",
+          "lineNumber": 65
+        },
+        {
+          "caller": "load_network",
+          "callee": "len",
+          "lineNumber": 65
+        },
+        {
+          "caller": "load_routes",
+          "callee": "print",
+          "lineNumber": 69
+        },
+        {
+          "caller": "load_routes",
+          "callee": "ET.parse",
+          "lineNumber": 70
+        },
+        {
+          "caller": "load_routes",
+          "callee": "tree.getroot",
+          "lineNumber": 70
+        },
+        {
+          "caller": "load_routes",
+          "callee": "defaultdict",
+          "lineNumber": 71
+        },
+        {
+          "caller": "load_routes",
+          "callee": "root.findall",
+          "lineNumber": 72
+        },
+        {
+          "caller": "load_routes",
+          "callee": "v.find",
+          "lineNumber": 73
+        },
+        {
+          "caller": "load_routes",
+          "callee": "r.get('edges', '').split",
+          "lineNumber": 75
+        },
+        {
+          "caller": "load_routes",
+          "callee": "r.get",
+          "lineNumber": 75
+        },
+        {
+          "caller": "load_routes",
+          "callee": "len",
+          "lineNumber": 76
+        },
+        {
+          "caller": "load_routes",
+          "callee": "routes.append",
+          "lineNumber": 77
+        },
+        {
+          "caller": "load_routes",
+          "callee": "range",
+          "lineNumber": 78
+        },
+        {
+          "caller": "load_routes",
+          "callee": "len",
+          "lineNumber": 78
+        },
+        {
+          "caller": "load_routes",
+          "callee": "graph[edges[i]].add",
+          "lineNumber": 78
+        },
+        {
+          "caller": "load_routes",
+          "callee": "print",
+          "lineNumber": 79
+        },
+        {
+          "caller": "load_routes",
+          "callee": "len",
+          "lineNumber": 79
+        },
+        {
+          "caller": "load_routes",
+          "callee": "len",
+          "lineNumber": 79
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "print",
+          "lineNumber": 84
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "pd.read_csv",
+          "lineNumber": 86
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "df['vehicle_lane'].str.rsplit",
+          "lineNumber": 87
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "np.sort",
+          "lineNumber": 89
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "df['timestep_time'].unique",
+          "lineNumber": 89
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "int",
+          "lineNumber": 90
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "len",
+          "lineNumber": 90
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "df[df['timestep_time'] == t].groupby('edge').size().to_dict",
+          "lineNumber": 93
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "df[df['timestep_time'] == t].groupby('edge').size",
+          "lineNumber": 93
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "df[df['timestep_time'] == t].groupby",
+          "lineNumber": 93
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "congestion_snapshots.append",
+          "lineNumber": 94
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "print",
+          "lineNumber": 95
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "len",
+          "lineNumber": 95
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "max",
+          "lineNumber": 95
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "max",
+          "lineNumber": 95
+        },
+        {
+          "caller": "load_congestion",
+          "callee": "s.values",
+          "lineNumber": 95
+        },
+        {
+          "caller": "tt",
+          "callee": "lengths.get",
+          "lineNumber": 104
+        },
+        {
+          "caller": "tt",
+          "callee": "cong.get",
+          "lineNumber": 105
+        },
+        {
+          "caller": "dijkstra",
+          "callee": "heapq.heappop",
+          "lineNumber": 113
+        },
+        {
+          "caller": "dijkstra",
+          "callee": "dist.get",
+          "lineNumber": 115
+        },
+        {
+          "caller": "dijkstra",
+          "callee": "graph.get",
+          "lineNumber": 116
+        },
+        {
+          "caller": "dijkstra",
+          "callee": "tt",
+          "lineNumber": 117
+        },
+        {
+          "caller": "dijkstra",
+          "callee": "dist.get",
+          "lineNumber": 118
+        },
+        {
+          "caller": "dijkstra",
+          "callee": "heapq.heappush",
+          "lineNumber": 119
+        },
+        {
+          "caller": "dijkstra",
+          "callee": "path.append",
+          "lineNumber": 122
+        },
+        {
+          "caller": "dijkstra",
+          "callee": "path.append",
+          "lineNumber": 123
+        },
+        {
+          "caller": "dijkstra",
+          "callee": "path.reverse",
+          "lineNumber": 123
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "set",
+          "lineNumber": 127
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "deque",
+          "lineNumber": 127
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "reach.add",
+          "lineNumber": 127
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "q.popleft",
+          "lineNumber": 129
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "graph.get",
+          "lineNumber": 130
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "reach.add",
+          "lineNumber": 131
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "q.append",
+          "lineNumber": 131
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "len",
+          "lineNumber": 132
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "list",
+          "lineNumber": 134
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "tt",
+          "lineNumber": 135
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "graph.get",
+          "lineNumber": 135
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "range",
+          "lineNumber": 136
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "len",
+          "lineNumber": 136
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "path.append",
+          "lineNumber": 143
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "path.append",
+          "lineNumber": 144
+        },
+        {
+          "caller": "bellman_ford",
+          "callee": "path.reverse",
+          "lineNumber": 144
+        },
+        {
+          "caller": "h",
+          "callee": "math.hypot",
+          "lineNumber": 150
+        },
+        {
+          "caller": "astar",
+          "callee": "h",
+          "lineNumber": 151
+        },
+        {
+          "caller": "astar",
+          "callee": "heapq.heappop",
+          "lineNumber": 153
+        },
+        {
+          "caller": "astar",
+          "callee": "graph.get",
+          "lineNumber": 155
+        },
+        {
+          "caller": "astar",
+          "callee": "g.get",
+          "lineNumber": 156
+        },
+        {
+          "caller": "astar",
+          "callee": "tt",
+          "lineNumber": 156
+        },
+        {
+          "caller": "astar",
+          "callee": "g.get",
+          "lineNumber": 157
+        },
+        {
+          "caller": "astar",
+          "callee": "heapq.heappush",
+          "lineNumber": 158
+        },
+        {
+          "caller": "astar",
+          "callee": "h",
+          "lineNumber": 158
+        },
+        {
+          "caller": "astar",
+          "callee": "path.append",
+          "lineNumber": 161
+        },
+        {
+          "caller": "astar",
+          "callee": "path.append",
+          "lineNumber": 162
+        },
+        {
+          "caller": "astar",
+          "callee": "path.reverse",
+          "lineNumber": 162
+        },
+        {
+          "caller": "_bfs_path",
+          "callee": "deque",
+          "lineNumber": 167
+        },
+        {
+          "caller": "_bfs_path",
+          "callee": "queue.popleft",
+          "lineNumber": 169
+        },
+        {
+          "caller": "_bfs_path",
+          "callee": "graph.get",
+          "lineNumber": 171
+        },
+        {
+          "caller": "_bfs_path",
+          "callee": "visited.add",
+          "lineNumber": 173
+        },
+        {
+          "caller": "_bfs_path",
+          "callee": "queue.append",
+          "lineNumber": 174
+        },
+        {
+          "caller": "_bfs_path",
+          "callee": "len",
+          "lineNumber": 175
+        },
+        {
+          "caller": "aco_solve",
+          "callee": "defaultdict",
+          "lineNumber": 179
+        },
+        {
+          "caller": "aco_solve",
+          "callee": "_bfs_path",
+          "lineNumber": 181
+        },
+        {
+          "caller": "aco_solve",
+          "callee": "sum",
+          "lineNumber": 184
+        },
+        {
+          "caller": "aco_solve",
+          "callee": "tt",
+          "lineNumber": 184
+        },
+        {
+          "caller": "h",
+          "callee": "math.hypot",
+          "lineNumber": 191
+        },
+        {
+          "caller": "walk",
+          "callee": "range",
+          "lineNumber": 196
+        },
+        {
+          "caller": "walk",
+          "callee": "graph.get",
+          "lineNumber": 198
+        },
+        {
+          "caller": "walk",
+          "callee": "len",
+          "lineNumber": 201
+        },
+        {
+          "caller": "walk",
+          "callee": "path.pop",
+          "lineNumber": 203
+        },
+        {
+          "caller": "walk",
+          "callee": "tt",
+          "lineNumber": 210
+        },
+        {
+          "caller": "walk",
+          "callee": "h",
+          "lineNumber": 211
+        },
+        {
+          "caller": "walk",
+          "callee": "max",
+          "lineNumber": 212
+        },
+        {
+          "caller": "walk",
+          "callee": "scores.append",
+          "lineNumber": 213
+        },
+        {
+          "caller": "walk",
+          "callee": "sum",
+          "lineNumber": 214
+        },
+        {
+          "caller": "walk",
+          "callee": "random.choice",
+          "lineNumber": 215
+        },
+        {
+          "caller": "walk",
+          "callee": "random.choices",
+          "lineNumber": 216
+        },
+        {
+          "caller": "walk",
+          "callee": "path.append",
+          "lineNumber": 217
+        },
+        {
+          "caller": "walk",
+          "callee": "vis.add",
+          "lineNumber": 217
+        },
+        {
+          "caller": "aco_solve",
+          "callee": "range",
+          "lineNumber": 221
+        },
+        {
+          "caller": "aco_solve",
+          "callee": "list",
+          "lineNumber": 222
+        },
+        {
+          "caller": "aco_solve",
+          "callee": "ph.keys",
+          "lineNumber": 222
+        },
+        {
+          "caller": "aco_solve",
+          "callee": "range",
+          "lineNumber": 226
+        },
+        {
+          "caller": "aco_solve",
+          "callee": "walk",
+          "lineNumber": 227
+        },
+        {
+          "caller": "aco_solve",
+          "callee": "sum",
+          "lineNumber": 229
+        },
+        {
+          "caller": "aco_solve",
+          "callee": "tt",
+          "lineNumber": 229
+        },
+        {
+          "caller": "aco_solve_shared",
+          "callee": "_bfs_path",
+          "lineNumber": 244
+        },
+        {
+          "caller": "aco_solve_shared",
+          "callee": "sum",
+          "lineNumber": 247
+        },
+        {
+          "caller": "aco_solve_shared",
+          "callee": "tt",
+          "lineNumber": 247
+        },
+        {
+          "caller": "h",
+          "callee": "math.hypot",
+          "lineNumber": 254
+        },
+        {
+          "caller": "walk",
+          "callee": "range",
+          "lineNumber": 259
+        },
+        {
+          "caller": "walk",
+          "callee": "graph.get",
+          "lineNumber": 261
+        },
+        {
+          "caller": "walk",
+          "callee": "len",
+          "lineNumber": 263
+        },
+        {
+          "caller": "walk",
+          "callee": "path.pop",
+          "lineNumber": 264
+        },
+        {
+          "caller": "walk",
+          "callee": "tt",
+          "lineNumber": 269
+        },
+        {
+          "caller": "walk",
+          "callee": "h",
+          "lineNumber": 270
+        },
+        {
+          "caller": "walk",
+          "callee": "max",
+          "lineNumber": 271
+        },
+        {
+          "caller": "walk",
+          "callee": "scores.append",
+          "lineNumber": 272
+        },
+        {
+          "caller": "walk",
+          "callee": "sum",
+          "lineNumber": 273
+        },
+        {
+          "caller": "walk",
+          "callee": "random.choice",
+          "lineNumber": 274
+        },
+        {
+          "caller": "walk",
+          "callee": "random.choices",
+          "lineNumber": 275
+        },
+        {
+          "caller": "walk",
+          "callee": "path.append",
+          "lineNumber": 276
+        },
+        {
+          "caller": "walk",
+          "callee": "vis.add",
+          "lineNumber": 276
+        },
+        {
+          "caller": "aco_solve_shared",
+          "callee": "range",
+          "lineNumber": 280
+        },
+        {
+          "caller": "aco_solve_shared",
+          "callee": "list",
+          "lineNumber": 281
+        },
+        {
+          "caller": "aco_solve_shared",
+          "callee": "shared_ph.keys",
+          "lineNumber": 281
+        },
+        {
+          "caller": "aco_solve_shared",
+          "callee": "range",
+          "lineNumber": 285
+        },
+        {
+          "caller": "aco_solve_shared",
+          "callee": "walk",
+          "lineNumber": 286
+        },
+        {
+          "caller": "aco_solve_shared",
+          "callee": "sum",
+          "lineNumber": 288
+        },
+        {
+          "caller": "aco_solve_shared",
+          "callee": "tt",
+          "lineNumber": 288
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "defaultdict",
+          "lineNumber": 303
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "print",
+          "lineNumber": 305
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "len",
+          "lineNumber": 305
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "enumerate",
+          "lineNumber": 306
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "len",
+          "lineNumber": 307
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "print",
+          "lineNumber": 308
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "len",
+          "lineNumber": 308
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "dijkstra",
+          "lineNumber": 310
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "bellman_ford",
+          "lineNumber": 311
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "astar",
+          "lineNumber": 312
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "time.perf_counter",
+          "lineNumber": 313
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "fn",
+          "lineNumber": 313
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "time.perf_counter",
+          "lineNumber": 313
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "results[name]['times'].append",
+          "lineNumber": 315
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "results[name]['lengths'].append",
+          "lineNumber": 316
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "len",
+          "lineNumber": 316
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "results[name]['paths'].append",
+          "lineNumber": 317
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "time.perf_counter",
+          "lineNumber": 319
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "aco_solve_shared",
+          "lineNumber": 320
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "time.perf_counter",
+          "lineNumber": 321
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "results['ACO']['times'].append",
+          "lineNumber": 323
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "results['ACO']['lengths'].append",
+          "lineNumber": 324
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "len",
+          "lineNumber": 324
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "results['ACO']['paths'].append",
+          "lineNumber": 325
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "print",
+          "lineNumber": 327
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "print",
+          "lineNumber": 333
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "defaultdict",
+          "lineNumber": 339
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "lengths.get",
+          "lineNumber": 346
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "base_cong.get",
+          "lineNumber": 347
+        },
+        {
+          "caller": "run_benchmark",
+          "callee": "results[name]['costs'].append",
+          "lineNumber": 352
+        },
+        {
+          "caller": "save",
+          "callee": "os.path.join",
+          "lineNumber": 359
+        },
+        {
+          "caller": "save",
+          "callee": "fig.savefig",
+          "lineNumber": 359
+        },
+        {
+          "caller": "save",
+          "callee": "fig.get_facecolor",
+          "lineNumber": 359
+        },
+        {
+          "caller": "save",
+          "callee": "print",
+          "lineNumber": 360
+        },
+        {
+          "caller": "save",
+          "callee": "plt.close",
+          "lineNumber": 360
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "list",
+          "lineNumber": 363
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "COLORS.keys",
+          "lineNumber": 363
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "aggfn",
+          "lineNumber": 364
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "np.std",
+          "lineNumber": 365
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "plt.subplots",
+          "lineNumber": 366
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "ax.bar",
+          "lineNumber": 367
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "zip",
+          "lineNumber": 369
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "ax.text",
+          "lineNumber": 370
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "b.get_x",
+          "lineNumber": 370
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "b.get_width",
+          "lineNumber": 370
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "b.get_height",
+          "lineNumber": 370
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "max",
+          "lineNumber": 370
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "ax.set_title",
+          "lineNumber": 372
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "ax.set_ylabel",
+          "lineNumber": 373
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "ax.yaxis.grid",
+          "lineNumber": 373
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "ax.set_axisbelow",
+          "lineNumber": 373
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "fig.tight_layout",
+          "lineNumber": 374
+        },
+        {
+          "caller": "chart_bar",
+          "callee": "save",
+          "lineNumber": 374
+        },
+        {
+          "caller": "chart_box",
+          "callee": "list",
+          "lineNumber": 377
+        },
+        {
+          "caller": "chart_box",
+          "callee": "COLORS.keys",
+          "lineNumber": 377
+        },
+        {
+          "caller": "chart_box",
+          "callee": "plt.subplots",
+          "lineNumber": 378
+        },
+        {
+          "caller": "chart_box",
+          "callee": "ax.boxplot",
+          "lineNumber": 379
+        },
+        {
+          "caller": "chart_box",
+          "callee": "zip",
+          "lineNumber": 382
+        },
+        {
+          "caller": "chart_box",
+          "callee": "patch.set_facecolor",
+          "lineNumber": 382
+        },
+        {
+          "caller": "chart_box",
+          "callee": "patch.set_alpha",
+          "lineNumber": 382
+        },
+        {
+          "caller": "chart_box",
+          "callee": "ax.set_xticklabels",
+          "lineNumber": 383
+        },
+        {
+          "caller": "chart_box",
+          "callee": "ax.set_title",
+          "lineNumber": 383
+        },
+        {
+          "caller": "chart_box",
+          "callee": "ax.set_ylabel",
+          "lineNumber": 384
+        },
+        {
+          "caller": "chart_box",
+          "callee": "ax.yaxis.grid",
+          "lineNumber": 384
+        },
+        {
+          "caller": "chart_box",
+          "callee": "ax.set_axisbelow",
+          "lineNumber": 384
+        },
+        {
+          "caller": "chart_box",
+          "callee": "fig.tight_layout",
+          "lineNumber": 385
+        },
+        {
+          "caller": "chart_box",
+          "callee": "save",
+          "lineNumber": 385
+        },
+        {
+          "caller": "chart_scatter",
+          "callee": "plt.subplots",
+          "lineNumber": 388
+        },
+        {
+          "caller": "chart_scatter",
+          "callee": "COLORS.items",
+          "lineNumber": 389
+        },
+        {
+          "caller": "chart_scatter",
+          "callee": "ax.scatter",
+          "lineNumber": 391
+        },
+        {
+          "caller": "chart_scatter",
+          "callee": "ax.set_xlabel",
+          "lineNumber": 392
+        },
+        {
+          "caller": "chart_scatter",
+          "callee": "ax.set_ylabel",
+          "lineNumber": 392
+        },
+        {
+          "caller": "chart_scatter",
+          "callee": "ax.set_title",
+          "lineNumber": 393
+        },
+        {
+          "caller": "chart_scatter",
+          "callee": "ax.legend",
+          "lineNumber": 394
+        },
+        {
+          "caller": "chart_scatter",
+          "callee": "ax.grid",
+          "lineNumber": 395
+        },
+        {
+          "caller": "chart_scatter",
+          "callee": "fig.tight_layout",
+          "lineNumber": 395
+        },
+        {
+          "caller": "chart_scatter",
+          "callee": "save",
+          "lineNumber": 395
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "min",
+          "lineNumber": 399
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "len",
+          "lineNumber": 399
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "len",
+          "lineNumber": 399
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "print",
+          "lineNumber": 400
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "max",
+          "lineNumber": 401
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "range",
+          "lineNumber": 401
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "plt.subplots",
+          "lineNumber": 402
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "ax.bar",
+          "lineNumber": 404
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "range",
+          "lineNumber": 404
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "ax.axhline",
+          "lineNumber": 405
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "np.mean",
+          "lineNumber": 405
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "np.mean",
+          "lineNumber": 405
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "ax.axhline",
+          "lineNumber": 406
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "ax.set_xlabel",
+          "lineNumber": 407
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "ax.set_ylabel",
+          "lineNumber": 407
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "ax.set_title",
+          "lineNumber": 408
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "ax.legend",
+          "lineNumber": 409
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "ax.grid",
+          "lineNumber": 410
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "ax.set_axisbelow",
+          "lineNumber": 410
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "fig.tight_layout",
+          "lineNumber": 410
+        },
+        {
+          "caller": "chart_gap",
+          "callee": "save",
+          "lineNumber": 410
+        },
+        {
+          "caller": "chart_success",
+          "callee": "list",
+          "lineNumber": 413
+        },
+        {
+          "caller": "chart_success",
+          "callee": "COLORS.keys",
+          "lineNumber": 413
+        },
+        {
+          "caller": "chart_success",
+          "callee": "plt.subplots",
+          "lineNumber": 415
+        },
+        {
+          "caller": "chart_success",
+          "callee": "ax.bar",
+          "lineNumber": 416
+        },
+        {
+          "caller": "chart_success",
+          "callee": "zip",
+          "lineNumber": 417
+        },
+        {
+          "caller": "chart_success",
+          "callee": "ax.text",
+          "lineNumber": 418
+        },
+        {
+          "caller": "chart_success",
+          "callee": "b.get_x",
+          "lineNumber": 418
+        },
+        {
+          "caller": "chart_success",
+          "callee": "b.get_width",
+          "lineNumber": 418
+        },
+        {
+          "caller": "chart_success",
+          "callee": "b.get_height",
+          "lineNumber": 418
+        },
+        {
+          "caller": "chart_success",
+          "callee": "ax.set_ylim",
+          "lineNumber": 419
+        },
+        {
+          "caller": "chart_success",
+          "callee": "ax.set_title",
+          "lineNumber": 419
+        },
+        {
+          "caller": "chart_success",
+          "callee": "ax.set_ylabel",
+          "lineNumber": 420
+        },
+        {
+          "caller": "chart_success",
+          "callee": "ax.yaxis.grid",
+          "lineNumber": 420
+        },
+        {
+          "caller": "chart_success",
+          "callee": "ax.set_axisbelow",
+          "lineNumber": 420
+        },
+        {
+          "caller": "chart_success",
+          "callee": "fig.tight_layout",
+          "lineNumber": 421
+        },
+        {
+          "caller": "chart_success",
+          "callee": "save",
+          "lineNumber": 421
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "list",
+          "lineNumber": 424
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "COLORS.keys",
+          "lineNumber": 424
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "rows.append",
+          "lineNumber": 427
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "np.mean",
+          "lineNumber": 428
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "np.std",
+          "lineNumber": 429
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "np.mean",
+          "lineNumber": 430
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "np.mean",
+          "lineNumber": 431
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "len",
+          "lineNumber": 432
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "plt.subplots",
+          "lineNumber": 433
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "ax.axis",
+          "lineNumber": 433
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "ax.table",
+          "lineNumber": 434
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "tbl.auto_set_font_size",
+          "lineNumber": 436
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "tbl.set_fontsize",
+          "lineNumber": 436
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "tbl.scale",
+          "lineNumber": 436
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "tbl.get_celld().items",
+          "lineNumber": 437
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "tbl.get_celld",
+          "lineNumber": 437
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "cell.set_edgecolor",
+          "lineNumber": 438
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "cell.set_facecolor",
+          "lineNumber": 439
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "cell.set_text_props",
+          "lineNumber": 439
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "cell.set_facecolor",
+          "lineNumber": 441
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "cell.set_facecolor",
+          "lineNumber": 442
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "cell.set_text_props",
+          "lineNumber": 442
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "cell.set_text_props",
+          "lineNumber": 443
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "ax.set_title",
+          "lineNumber": 444
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "fig.tight_layout",
+          "lineNumber": 445
+        },
+        {
+          "caller": "chart_summary",
+          "callee": "save",
+          "lineNumber": 445
+        },
+        {
+          "caller": "main",
+          "callee": "load_network",
+          "lineNumber": 450
+        },
+        {
+          "caller": "main",
+          "callee": "load_routes",
+          "lineNumber": 451
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 452
+        },
+        {
+          "caller": "main",
+          "callee": "load_congestion",
+          "lineNumber": 453
+        },
+        {
+          "caller": "main",
+          "callee": "random.shuffle",
+          "lineNumber": 455
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 458
+        },
+        {
+          "caller": "main",
+          "callee": "od.append",
+          "lineNumber": 460
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 461
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 462
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 463
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 463
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 463
+        },
+        {
+          "caller": "main",
+          "callee": "run_benchmark",
+          "lineNumber": 465
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 467
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 468
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 469
+        },
+        {
+          "caller": "main",
+          "callee": "np.mean",
+          "lineNumber": 472
+        },
+        {
+          "caller": "main",
+          "callee": "np.mean",
+          "lineNumber": 473
+        },
+        {
+          "caller": "main",
+          "callee": "np.mean",
+          "lineNumber": 474
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 475
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 475
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 476
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 478
+        },
+        {
+          "caller": "main",
+          "callee": "chart_bar",
+          "lineNumber": 479
+        },
+        {
+          "caller": "main",
+          "callee": "chart_box",
+          "lineNumber": 480
+        },
+        {
+          "caller": "main",
+          "callee": "chart_bar",
+          "lineNumber": 481
+        },
+        {
+          "caller": "main",
+          "callee": "chart_box",
+          "lineNumber": 482
+        },
+        {
+          "caller": "main",
+          "callee": "chart_scatter",
+          "lineNumber": 483
+        },
+        {
+          "caller": "main",
+          "callee": "chart_gap",
+          "lineNumber": 484
+        },
+        {
+          "caller": "main",
+          "callee": "chart_bar",
+          "lineNumber": 485
+        },
+        {
+          "caller": "main",
+          "callee": "chart_success",
+          "lineNumber": 486
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 486
+        },
+        {
+          "caller": "main",
+          "callee": "chart_summary",
+          "lineNumber": 487
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 488
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 19,
+        "functionCount": 19,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "run_server.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 16,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/backend/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/backend/api/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/backend/api/main.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 329,
+      "nonEmptyLines": 274,
+      "functions": [
+        {
+          "name": "load_data",
+          "startLine": 47,
+          "endLine": 70,
+          "params": []
+        },
+        {
+          "name": "get_meta",
+          "startLine": 73,
+          "endLine": 85,
+          "params": []
+        },
+        {
+          "name": "get_vehicles",
+          "startLine": 88,
+          "endLine": 100,
+          "params": [
+            "timestep"
+          ]
+        },
+        {
+          "name": "get_optimization",
+          "startLine": 103,
+          "endLine": 111,
+          "params": [
+            "timestep"
+          ]
+        },
+        {
+          "name": "get_driver_advice",
+          "startLine": 115,
+          "endLine": 172,
+          "params": [
+            "vehicle_id",
+            "timestep"
+          ]
+        },
+        {
+          "name": "get_edges",
+          "startLine": 176,
+          "endLine": 181,
+          "params": []
+        },
+        {
+          "name": "get_random_trip",
+          "startLine": 185,
+          "endLine": 199,
+          "params": []
+        },
+        {
+          "name": "get_network_geometry",
+          "startLine": 203,
+          "endLine": 226,
+          "params": []
+        },
+        {
+          "name": "get_route_plan",
+          "startLine": 230,
+          "endLine": 309,
+          "params": [
+            "origin",
+            "destination",
+            "timestep"
+          ]
+        },
+        {
+          "name": "get_pheromones",
+          "startLine": 313,
+          "endLine": 315,
+          "params": []
+        },
+        {
+          "name": "get_convergence",
+          "startLine": 319,
+          "endLine": 325,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "SimData",
+          "startLine": 36,
+          "endLine": 40,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SimData",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "load_data",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "get_meta",
+          "line": 72,
+          "isDefault": false
+        },
+        {
+          "name": "get_vehicles",
+          "line": 87,
+          "isDefault": false
+        },
+        {
+          "name": "get_optimization",
+          "line": 102,
+          "isDefault": false
+        },
+        {
+          "name": "get_driver_advice",
+          "line": 114,
+          "isDefault": false
+        },
+        {
+          "name": "get_edges",
+          "line": 175,
+          "isDefault": false
+        },
+        {
+          "name": "get_random_trip",
+          "line": 184,
+          "isDefault": false
+        },
+        {
+          "name": "get_network_geometry",
+          "line": 202,
+          "isDefault": false
+        },
+        {
+          "name": "get_route_plan",
+          "line": 229,
+          "isDefault": false
+        },
+        {
+          "name": "get_pheromones",
+          "line": 312,
+          "isDefault": false
+        },
+        {
+          "name": "get_convergence",
+          "line": 318,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "load_data",
+          "callee": "os.path.dirname",
+          "lineNumber": 48
+        },
+        {
+          "caller": "load_data",
+          "callee": "os.path.dirname",
+          "lineNumber": 48
+        },
+        {
+          "caller": "load_data",
+          "callee": "os.path.dirname",
+          "lineNumber": 48
+        },
+        {
+          "caller": "load_data",
+          "callee": "os.path.dirname",
+          "lineNumber": 48
+        },
+        {
+          "caller": "load_data",
+          "callee": "os.path.abspath",
+          "lineNumber": 48
+        },
+        {
+          "caller": "load_data",
+          "callee": "os.path.join",
+          "lineNumber": 49
+        },
+        {
+          "caller": "load_data",
+          "callee": "print",
+          "lineNumber": 51
+        },
+        {
+          "caller": "load_data",
+          "callee": "os.path.exists",
+          "lineNumber": 52
+        },
+        {
+          "caller": "load_data",
+          "callee": "print",
+          "lineNumber": 53
+        },
+        {
+          "caller": "load_data",
+          "callee": "os.path.join",
+          "lineNumber": 57
+        },
+        {
+          "caller": "load_data",
+          "callee": "os.path.join",
+          "lineNumber": 58
+        },
+        {
+          "caller": "load_data",
+          "callee": "traffic_engine.load_trajectories",
+          "lineNumber": 59
+        },
+        {
+          "caller": "load_data",
+          "callee": "traffic_engine.load_network",
+          "lineNumber": 60
+        },
+        {
+          "caller": "load_data",
+          "callee": "traffic_engine.load_routes",
+          "lineNumber": 61
+        },
+        {
+          "caller": "load_data",
+          "callee": "print",
+          "lineNumber": 70
+        },
+        {
+          "caller": "get_vehicles",
+          "callee": "HTTPException",
+          "lineNumber": 91
+        },
+        {
+          "caller": "get_vehicles",
+          "callee": "traffic_engine.get_vehicles_at",
+          "lineNumber": 93
+        },
+        {
+          "caller": "get_optimization",
+          "callee": "HTTPException",
+          "lineNumber": 109
+        },
+        {
+          "caller": "get_optimization",
+          "callee": "traffic_engine.run_optimization",
+          "lineNumber": 110
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "HTTPException",
+          "lineNumber": 120
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "traffic_engine.get_vehicles_at",
+          "lineNumber": 122
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "next",
+          "lineNumber": 126
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "str",
+          "lineNumber": 126
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "v.get",
+          "lineNumber": 126
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "JSONResponse",
+          "lineNumber": 128
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "str",
+          "lineNumber": 130
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "vehicle.get",
+          "lineNumber": 130
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "'_'.join",
+          "lineNumber": 131
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "lane.split",
+          "lineNumber": 131
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "origin_edge.startswith",
+          "lineNumber": 132
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "traffic_engine.true_routes.get",
+          "lineNumber": 135
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "traffic_engine.get_vehicles_at",
+          "lineNumber": 141
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "traffic_engine.aco.update_congestion",
+          "lineNumber": 143
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "float",
+          "lineNumber": 145
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "range",
+          "lineNumber": 146
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "traffic_engine.aco._ant_walk",
+          "lineNumber": 147
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "sum",
+          "lineNumber": 149
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "traffic_engine.aco._travel_time",
+          "lineNumber": 149
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "true_route.index",
+          "lineNumber": 159
+        },
+        {
+          "caller": "get_driver_advice",
+          "callee": "driver_model.generate_instructions",
+          "lineNumber": 164
+        },
+        {
+          "caller": "get_edges",
+          "callee": "HTTPException",
+          "lineNumber": 179
+        },
+        {
+          "caller": "get_edges",
+          "callee": "sorted",
+          "lineNumber": 180
+        },
+        {
+          "caller": "get_edges",
+          "callee": "traffic_engine.edge_lengths.keys",
+          "lineNumber": 180
+        },
+        {
+          "caller": "get_edges",
+          "callee": "e.startswith",
+          "lineNumber": 180
+        },
+        {
+          "caller": "get_edges",
+          "callee": "len",
+          "lineNumber": 181
+        },
+        {
+          "caller": "get_random_trip",
+          "callee": "HTTPException",
+          "lineNumber": 188
+        },
+        {
+          "caller": "get_random_trip",
+          "callee": "traffic_engine.true_routes.values",
+          "lineNumber": 191
+        },
+        {
+          "caller": "get_random_trip",
+          "callee": "len",
+          "lineNumber": 191
+        },
+        {
+          "caller": "get_random_trip",
+          "callee": "HTTPException",
+          "lineNumber": 193
+        },
+        {
+          "caller": "get_random_trip",
+          "callee": "random.choice",
+          "lineNumber": 195
+        },
+        {
+          "caller": "get_network_geometry",
+          "callee": "HTTPException",
+          "lineNumber": 206
+        },
+        {
+          "caller": "get_network_geometry",
+          "callee": "traffic_engine.edge_shapes.items",
+          "lineNumber": 209
+        },
+        {
+          "caller": "get_network_geometry",
+          "callee": "edge_id.startswith",
+          "lineNumber": 210
+        },
+        {
+          "caller": "get_network_geometry",
+          "callee": "edges_geo.append",
+          "lineNumber": 212
+        },
+        {
+          "caller": "get_network_geometry",
+          "callee": "round",
+          "lineNumber": 215
+        },
+        {
+          "caller": "get_network_geometry",
+          "callee": "traffic_engine.edge_lengths.get",
+          "lineNumber": 215
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "HTTPException",
+          "lineNumber": 237
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "HTTPException",
+          "lineNumber": 240
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "HTTPException",
+          "lineNumber": 242
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "HTTPException",
+          "lineNumber": 244
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "traffic_engine.get_vehicles_at",
+          "lineNumber": 247
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "traffic_engine.aco.update_congestion",
+          "lineNumber": 249
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "float",
+          "lineNumber": 253
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "range",
+          "lineNumber": 254
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "traffic_engine.aco._ant_walk",
+          "lineNumber": 255
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "sum",
+          "lineNumber": 257
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "traffic_engine.aco._travel_time",
+          "lineNumber": 257
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "traffic_engine.true_routes.values",
+          "lineNumber": 264
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "route.index",
+          "lineNumber": 266
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "route.index",
+          "lineNumber": 267
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "sum",
+          "lineNumber": 270
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "traffic_engine.aco._travel_time",
+          "lineNumber": 270
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "driver_model.generate_instructions",
+          "lineNumber": 277
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "traffic_engine.edge_lengths.get",
+          "lineNumber": 282
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "traffic_engine.edge_lengths.get",
+          "lineNumber": 287
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "traffic_engine.aco.edge_congestion.get",
+          "lineNumber": 288
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "max",
+          "lineNumber": 289
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "round",
+          "lineNumber": 290
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "edge_details.append",
+          "lineNumber": 292
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "round",
+          "lineNumber": 294
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "round",
+          "lineNumber": 304
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "round",
+          "lineNumber": 305
+        },
+        {
+          "caller": "get_route_plan",
+          "callee": "len",
+          "lineNumber": 306
+        },
+        {
+          "caller": "get_pheromones",
+          "callee": "traffic_engine.aco.get_pheromone_snapshot",
+          "lineNumber": 315
+        },
+        {
+          "caller": "get_convergence",
+          "callee": "traffic_engine.pso.get_convergence",
+          "lineNumber": 322
+        },
+        {
+          "caller": "get_convergence",
+          "callee": "round",
+          "lineNumber": 323
+        },
+        {
+          "caller": "get_convergence",
+          "callee": "float",
+          "lineNumber": 324
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 12,
+        "functionCount": 11,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/backend/core/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/backend/core/driver_model.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 79,
+      "nonEmptyLines": 62,
+      "classes": [
+        {
+          "name": "DriverModel",
+          "startLine": 3,
+          "endLine": 79,
+          "methods": [
+            "__init__",
+            "generate_instructions",
+            "_determine_turn"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DriverModel",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "generate_instructions",
+          "callee": "range",
+          "lineNumber": 16
+        },
+        {
+          "caller": "generate_instructions",
+          "callee": "len",
+          "lineNumber": 16
+        },
+        {
+          "caller": "generate_instructions",
+          "callee": "self.te.edge_lengths.get",
+          "lineNumber": 18
+        },
+        {
+          "caller": "generate_instructions",
+          "callee": "self.te.aco._travel_time",
+          "lineNumber": 20
+        },
+        {
+          "caller": "generate_instructions",
+          "callee": "self._determine_turn",
+          "lineNumber": 25
+        },
+        {
+          "caller": "generate_instructions",
+          "callee": "instructions.append",
+          "lineNumber": 27
+        },
+        {
+          "caller": "generate_instructions",
+          "callee": "round",
+          "lineNumber": 31
+        },
+        {
+          "caller": "generate_instructions",
+          "callee": "round",
+          "lineNumber": 32
+        },
+        {
+          "caller": "_determine_turn",
+          "callee": "self.te.edge_geoms.get",
+          "lineNumber": 42
+        },
+        {
+          "caller": "_determine_turn",
+          "callee": "self.te.edge_geoms.get",
+          "lineNumber": 43
+        },
+        {
+          "caller": "_determine_turn",
+          "callee": "math.sqrt",
+          "lineNumber": 60
+        },
+        {
+          "caller": "_determine_turn",
+          "callee": "math.sqrt",
+          "lineNumber": 61
+        },
+        {
+          "caller": "_determine_turn",
+          "callee": "max",
+          "lineNumber": 70
+        },
+        {
+          "caller": "_determine_turn",
+          "callee": "min",
+          "lineNumber": 70
+        },
+        {
+          "caller": "_determine_turn",
+          "callee": "math.acos",
+          "lineNumber": 71
+        },
+        {
+          "caller": "_determine_turn",
+          "callee": "math.degrees",
+          "lineNumber": 72
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/backend/core/traffic_engine.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 273,
+      "nonEmptyLines": 247,
+      "classes": [
+        {
+          "name": "TrafficEngine",
+          "startLine": 17,
+          "endLine": 272,
+          "methods": [
+            "__init__",
+            "load_trajectories",
+            "load_network",
+            "load_routes",
+            "get_vehicles_at",
+            "run_optimization",
+            "_sample_od_pairs",
+            "get_route_for_driver"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TrafficEngine",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "ACOEngine",
+          "lineNumber": 19
+        },
+        {
+          "caller": "__init__",
+          "callee": "PSOEngine",
+          "lineNumber": 20
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "os.path.exists",
+          "lineNumber": 39
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "print",
+          "lineNumber": 40
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "pd.read_csv",
+          "lineNumber": 42
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "any",
+          "lineNumber": 45
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "print",
+          "lineNumber": 46
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "df.fillna",
+          "lineNumber": 48
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "float",
+          "lineNumber": 49
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "df['timestep_time'].min",
+          "lineNumber": 49
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "float",
+          "lineNumber": 50
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "df['timestep_time'].max",
+          "lineNumber": 50
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "float",
+          "lineNumber": 51
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "df['vehicle_x'].min",
+          "lineNumber": 51
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "float",
+          "lineNumber": 52
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "df['vehicle_x'].max",
+          "lineNumber": 52
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "float",
+          "lineNumber": 53
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "df['vehicle_y'].min",
+          "lineNumber": 53
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "float",
+          "lineNumber": 54
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "df['vehicle_y'].max",
+          "lineNumber": 54
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "np.sort",
+          "lineNumber": 56
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "df['timestep_time'].unique",
+          "lineNumber": 56
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "df.set_index('timestep_time').sort_index",
+          "lineNumber": 57
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "df.set_index",
+          "lineNumber": 57
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "print",
+          "lineNumber": 58
+        },
+        {
+          "caller": "load_trajectories",
+          "callee": "len",
+          "lineNumber": 58
+        },
+        {
+          "caller": "load_network",
+          "callee": "os.path.exists",
+          "lineNumber": 62
+        },
+        {
+          "caller": "load_network",
+          "callee": "print",
+          "lineNumber": 63
+        },
+        {
+          "caller": "load_network",
+          "callee": "ET.parse",
+          "lineNumber": 66
+        },
+        {
+          "caller": "load_network",
+          "callee": "tree.getroot",
+          "lineNumber": 67
+        },
+        {
+          "caller": "load_network",
+          "callee": "root.findall",
+          "lineNumber": 69
+        },
+        {
+          "caller": "load_network",
+          "callee": "edge.get",
+          "lineNumber": 70
+        },
+        {
+          "caller": "load_network",
+          "callee": "edge_id.startswith",
+          "lineNumber": 71
+        },
+        {
+          "caller": "load_network",
+          "callee": "edge.findall",
+          "lineNumber": 73
+        },
+        {
+          "caller": "load_network",
+          "callee": "float",
+          "lineNumber": 74
+        },
+        {
+          "caller": "load_network",
+          "callee": "lane.get",
+          "lineNumber": 74
+        },
+        {
+          "caller": "load_network",
+          "callee": "lane.get",
+          "lineNumber": 76
+        },
+        {
+          "caller": "load_network",
+          "callee": "shape_str.split",
+          "lineNumber": 77
+        },
+        {
+          "caller": "load_network",
+          "callee": "len",
+          "lineNumber": 78
+        },
+        {
+          "caller": "load_network",
+          "callee": "tuple",
+          "lineNumber": 80
+        },
+        {
+          "caller": "load_network",
+          "callee": "map",
+          "lineNumber": 80
+        },
+        {
+          "caller": "load_network",
+          "callee": "coords[0].split",
+          "lineNumber": 80
+        },
+        {
+          "caller": "load_network",
+          "callee": "tuple",
+          "lineNumber": 81
+        },
+        {
+          "caller": "load_network",
+          "callee": "map",
+          "lineNumber": 81
+        },
+        {
+          "caller": "load_network",
+          "callee": "coords[-1].split",
+          "lineNumber": 81
+        },
+        {
+          "caller": "load_network",
+          "callee": "c.split",
+          "lineNumber": 86
+        },
+        {
+          "caller": "load_network",
+          "callee": "len",
+          "lineNumber": 87
+        },
+        {
+          "caller": "load_network",
+          "callee": "full_shape.append",
+          "lineNumber": 88
+        },
+        {
+          "caller": "load_network",
+          "callee": "float",
+          "lineNumber": 88
+        },
+        {
+          "caller": "load_network",
+          "callee": "float",
+          "lineNumber": 88
+        },
+        {
+          "caller": "load_network",
+          "callee": "root.findall",
+          "lineNumber": 96
+        },
+        {
+          "caller": "load_network",
+          "callee": "conn.get",
+          "lineNumber": 97
+        },
+        {
+          "caller": "load_network",
+          "callee": "conn.get",
+          "lineNumber": 98
+        },
+        {
+          "caller": "load_network",
+          "callee": "via.startswith",
+          "lineNumber": 100
+        },
+        {
+          "caller": "load_network",
+          "callee": "via.split",
+          "lineNumber": 101
+        },
+        {
+          "caller": "load_network",
+          "callee": "conn.get",
+          "lineNumber": 102
+        },
+        {
+          "caller": "load_network",
+          "callee": "print",
+          "lineNumber": 105
+        },
+        {
+          "caller": "load_network",
+          "callee": "len",
+          "lineNumber": 105
+        },
+        {
+          "caller": "load_network",
+          "callee": "len",
+          "lineNumber": 106
+        },
+        {
+          "caller": "load_network",
+          "callee": "print",
+          "lineNumber": 108
+        },
+        {
+          "caller": "load_routes",
+          "callee": "os.path.exists",
+          "lineNumber": 112
+        },
+        {
+          "caller": "load_routes",
+          "callee": "print",
+          "lineNumber": 113
+        },
+        {
+          "caller": "load_routes",
+          "callee": "ET.parse",
+          "lineNumber": 116
+        },
+        {
+          "caller": "load_routes",
+          "callee": "tree.getroot",
+          "lineNumber": 117
+        },
+        {
+          "caller": "load_routes",
+          "callee": "root.findall",
+          "lineNumber": 119
+        },
+        {
+          "caller": "load_routes",
+          "callee": "vehicle.get",
+          "lineNumber": 120
+        },
+        {
+          "caller": "load_routes",
+          "callee": "vehicle.find",
+          "lineNumber": 121
+        },
+        {
+          "caller": "load_routes",
+          "callee": "route_el.get('edges', '').split",
+          "lineNumber": 123
+        },
+        {
+          "caller": "load_routes",
+          "callee": "route_el.get",
+          "lineNumber": 123
+        },
+        {
+          "caller": "load_routes",
+          "callee": "all_routes.append",
+          "lineNumber": 125
+        },
+        {
+          "caller": "load_routes",
+          "callee": "self.aco.build_graph_from_routes",
+          "lineNumber": 127
+        },
+        {
+          "caller": "load_routes",
+          "callee": "print",
+          "lineNumber": 129
+        },
+        {
+          "caller": "load_routes",
+          "callee": "len",
+          "lineNumber": 129
+        },
+        {
+          "caller": "load_routes",
+          "callee": "print",
+          "lineNumber": 131
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "hasattr",
+          "lineNumber": 139
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "len",
+          "lineNumber": 139
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "np.searchsorted",
+          "lineNumber": 142
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "len",
+          "lineNumber": 145
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "float",
+          "lineNumber": 150
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "isinstance",
+          "lineNumber": 154
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "vehicles_df.to_frame",
+          "lineNumber": 155
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "vehicles_df.reset_index().to_dict",
+          "lineNumber": 156
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "vehicles_df.reset_index",
+          "lineNumber": 156
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "defaultdict",
+          "lineNumber": 160
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "str",
+          "lineNumber": 162
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "v.get",
+          "lineNumber": 162
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "str",
+          "lineNumber": 166
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "v.get",
+          "lineNumber": 166
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "vehicles.append",
+          "lineNumber": 169
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "v.get",
+          "lineNumber": 170
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "float",
+          "lineNumber": 171
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "v.get",
+          "lineNumber": 171
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "float",
+          "lineNumber": 172
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "v.get",
+          "lineNumber": 172
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "float",
+          "lineNumber": 173
+        },
+        {
+          "caller": "get_vehicles_at",
+          "callee": "v.get",
+          "lineNumber": 173
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "self.get_vehicles_at",
+          "lineNumber": 185
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "self.aco.update_congestion",
+          "lineNumber": 190
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "self._sample_od_pairs",
+          "lineNumber": 192
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "self.aco.optimize",
+          "lineNumber": 193
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "list",
+          "lineNumber": 197
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "self.lane_to_junction.items",
+          "lineNumber": 198
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "any",
+          "lineNumber": 199
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "list",
+          "lineNumber": 203
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "set",
+          "lineNumber": 203
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "self.lane_to_junction.values",
+          "lineNumber": 203
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "self.pso.set_junctions",
+          "lineNumber": 204
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "self.pso.optimize",
+          "lineNumber": 205
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "len",
+          "lineNumber": 210
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "len",
+          "lineNumber": 212
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "self.aco.get_pheromone_snapshot",
+          "lineNumber": 213
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "list",
+          "lineNumber": 221
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "aco_result.items",
+          "lineNumber": 221
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "len",
+          "lineNumber": 225
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "float",
+          "lineNumber": 227
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "self.pso.get_convergence",
+          "lineNumber": 228
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "list",
+          "lineNumber": 235
+        },
+        {
+          "caller": "run_optimization",
+          "callee": "pso_result.items",
+          "lineNumber": 235
+        },
+        {
+          "caller": "_sample_od_pairs",
+          "callee": "v.get",
+          "lineNumber": 244
+        },
+        {
+          "caller": "_sample_od_pairs",
+          "callee": "'_'.join",
+          "lineNumber": 245
+        },
+        {
+          "caller": "_sample_od_pairs",
+          "callee": "lane.split",
+          "lineNumber": 245
+        },
+        {
+          "caller": "_sample_od_pairs",
+          "callee": "edge.startswith",
+          "lineNumber": 246
+        },
+        {
+          "caller": "_sample_od_pairs",
+          "callee": "edges.append",
+          "lineNumber": 247
+        },
+        {
+          "caller": "_sample_od_pairs",
+          "callee": "list",
+          "lineNumber": 248
+        },
+        {
+          "caller": "_sample_od_pairs",
+          "callee": "set",
+          "lineNumber": 248
+        },
+        {
+          "caller": "_sample_od_pairs",
+          "callee": "range",
+          "lineNumber": 250
+        },
+        {
+          "caller": "_sample_od_pairs",
+          "callee": "min",
+          "lineNumber": 250
+        },
+        {
+          "caller": "_sample_od_pairs",
+          "callee": "len",
+          "lineNumber": 250
+        },
+        {
+          "caller": "_sample_od_pairs",
+          "callee": "pairs.append",
+          "lineNumber": 251
+        },
+        {
+          "caller": "get_route_for_driver",
+          "callee": "float",
+          "lineNumber": 257
+        },
+        {
+          "caller": "get_route_for_driver",
+          "callee": "range",
+          "lineNumber": 259
+        },
+        {
+          "caller": "get_route_for_driver",
+          "callee": "self.aco._ant_walk",
+          "lineNumber": 260
+        },
+        {
+          "caller": "get_route_for_driver",
+          "callee": "sum",
+          "lineNumber": 261
+        },
+        {
+          "caller": "get_route_for_driver",
+          "callee": "self.aco._travel_time",
+          "lineNumber": 261
+        },
+        {
+          "caller": "get_route_for_driver",
+          "callee": "len",
+          "lineNumber": 270
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/backend/optimization/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/backend/optimization/aco_engine.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 169,
+      "nonEmptyLines": 148,
+      "classes": [
+        {
+          "name": "ACOEngine",
+          "startLine": 20,
+          "endLine": 169,
+          "methods": [
+            "__init__",
+            "build_graph_from_routes",
+            "update_congestion",
+            "_travel_time",
+            "_heuristic",
+            "_ant_walk",
+            "evaporate",
+            "deposit",
+            "optimize",
+            "get_pheromone_snapshot"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ACOEngine",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "defaultdict",
+          "lineNumber": 23
+        },
+        {
+          "caller": "__init__",
+          "callee": "defaultdict",
+          "lineNumber": 25
+        },
+        {
+          "caller": "__init__",
+          "callee": "defaultdict",
+          "lineNumber": 27
+        },
+        {
+          "caller": "__init__",
+          "callee": "defaultdict",
+          "lineNumber": 33
+        },
+        {
+          "caller": "build_graph_from_routes",
+          "callee": "self.edge_length.update",
+          "lineNumber": 39
+        },
+        {
+          "caller": "build_graph_from_routes",
+          "callee": "self.edge_geoms.update",
+          "lineNumber": 40
+        },
+        {
+          "caller": "build_graph_from_routes",
+          "callee": "range",
+          "lineNumber": 42
+        },
+        {
+          "caller": "build_graph_from_routes",
+          "callee": "len",
+          "lineNumber": 42
+        },
+        {
+          "caller": "build_graph_from_routes",
+          "callee": "self.graph[route_edges[i]].add",
+          "lineNumber": 43
+        },
+        {
+          "caller": "update_congestion",
+          "callee": "self.edge_congestion.clear",
+          "lineNumber": 47
+        },
+        {
+          "caller": "update_congestion",
+          "callee": "v.get",
+          "lineNumber": 49
+        },
+        {
+          "caller": "update_congestion",
+          "callee": "'_'.join",
+          "lineNumber": 51
+        },
+        {
+          "caller": "update_congestion",
+          "callee": "lane.split",
+          "lineNumber": 51
+        },
+        {
+          "caller": "_travel_time",
+          "callee": "self.edge_length.get",
+          "lineNumber": 56
+        },
+        {
+          "caller": "_travel_time",
+          "callee": "self.edge_congestion.get",
+          "lineNumber": 57
+        },
+        {
+          "caller": "_travel_time",
+          "callee": "max",
+          "lineNumber": 59
+        },
+        {
+          "caller": "_heuristic",
+          "callee": "math.sqrt",
+          "lineNumber": 68
+        },
+        {
+          "caller": "_ant_walk",
+          "callee": "range",
+          "lineNumber": 76
+        },
+        {
+          "caller": "_ant_walk",
+          "callee": "list",
+          "lineNumber": 79
+        },
+        {
+          "caller": "_ant_walk",
+          "callee": "self.graph.get",
+          "lineNumber": 79
+        },
+        {
+          "caller": "_ant_walk",
+          "callee": "self._travel_time",
+          "lineNumber": 88
+        },
+        {
+          "caller": "_ant_walk",
+          "callee": "self._heuristic",
+          "lineNumber": 88
+        },
+        {
+          "caller": "_ant_walk",
+          "callee": "max",
+          "lineNumber": 89
+        },
+        {
+          "caller": "_ant_walk",
+          "callee": "scores.append",
+          "lineNumber": 90
+        },
+        {
+          "caller": "_ant_walk",
+          "callee": "sum",
+          "lineNumber": 92
+        },
+        {
+          "caller": "_ant_walk",
+          "callee": "random.choice",
+          "lineNumber": 94
+        },
+        {
+          "caller": "_ant_walk",
+          "callee": "random.choices",
+          "lineNumber": 97
+        },
+        {
+          "caller": "_ant_walk",
+          "callee": "path.append",
+          "lineNumber": 99
+        },
+        {
+          "caller": "_ant_walk",
+          "callee": "visited.add",
+          "lineNumber": 100
+        },
+        {
+          "caller": "evaporate",
+          "callee": "list",
+          "lineNumber": 107
+        },
+        {
+          "caller": "evaporate",
+          "callee": "self.pheromone.keys",
+          "lineNumber": 107
+        },
+        {
+          "caller": "optimize",
+          "callee": "self.evaporate",
+          "lineNumber": 126
+        },
+        {
+          "caller": "optimize",
+          "callee": "self.pheromone_delta.clear",
+          "lineNumber": 127
+        },
+        {
+          "caller": "optimize",
+          "callee": "float",
+          "lineNumber": 132
+        },
+        {
+          "caller": "optimize",
+          "callee": "range",
+          "lineNumber": 134
+        },
+        {
+          "caller": "optimize",
+          "callee": "self._ant_walk",
+          "lineNumber": 135
+        },
+        {
+          "caller": "optimize",
+          "callee": "sum",
+          "lineNumber": 136
+        },
+        {
+          "caller": "optimize",
+          "callee": "self._travel_time",
+          "lineNumber": 136
+        },
+        {
+          "caller": "optimize",
+          "callee": "self.deposit",
+          "lineNumber": 142
+        },
+        {
+          "caller": "optimize",
+          "callee": "round",
+          "lineNumber": 145
+        },
+        {
+          "caller": "optimize",
+          "callee": "len",
+          "lineNumber": 146
+        },
+        {
+          "caller": "get_pheromone_snapshot",
+          "callee": "any",
+          "lineNumber": 159
+        },
+        {
+          "caller": "get_pheromone_snapshot",
+          "callee": "self.pheromone_delta.values",
+          "lineNumber": 159
+        },
+        {
+          "caller": "get_pheromone_snapshot",
+          "callee": "sorted",
+          "lineNumber": 160
+        },
+        {
+          "caller": "get_pheromone_snapshot",
+          "callee": "source.items",
+          "lineNumber": 160
+        },
+        {
+          "caller": "get_pheromone_snapshot",
+          "callee": "round",
+          "lineNumber": 165
+        },
+        {
+          "caller": "get_pheromone_snapshot",
+          "callee": "round",
+          "lineNumber": 166
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/backend/optimization/pso_engine.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 130,
+      "nonEmptyLines": 114,
+      "classes": [
+        {
+          "name": "PSOEngine",
+          "startLine": 20,
+          "endLine": 130,
+          "methods": [
+            "__init__",
+            "set_junctions",
+            "update_congestion",
+            "_fitness",
+            "optimize",
+            "get_convergence"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PSOEngine",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "float",
+          "lineNumber": 28
+        },
+        {
+          "caller": "__init__",
+          "callee": "defaultdict",
+          "lineNumber": 30
+        },
+        {
+          "caller": "set_junctions",
+          "callee": "set",
+          "lineNumber": 35
+        },
+        {
+          "caller": "set_junctions",
+          "callee": "set",
+          "lineNumber": 35
+        },
+        {
+          "caller": "set_junctions",
+          "callee": "len",
+          "lineNumber": 38
+        },
+        {
+          "caller": "set_junctions",
+          "callee": "np.random.uniform",
+          "lineNumber": 41
+        },
+        {
+          "caller": "set_junctions",
+          "callee": "np.random.uniform",
+          "lineNumber": 42
+        },
+        {
+          "caller": "set_junctions",
+          "callee": "self.particles.copy",
+          "lineNumber": 43
+        },
+        {
+          "caller": "set_junctions",
+          "callee": "np.full",
+          "lineNumber": 44
+        },
+        {
+          "caller": "set_junctions",
+          "callee": "float",
+          "lineNumber": 44
+        },
+        {
+          "caller": "set_junctions",
+          "callee": "self.particles[0].copy",
+          "lineNumber": 45
+        },
+        {
+          "caller": "set_junctions",
+          "callee": "float",
+          "lineNumber": 46
+        },
+        {
+          "caller": "update_congestion",
+          "callee": "self.junction_congestion.clear",
+          "lineNumber": 53
+        },
+        {
+          "caller": "update_congestion",
+          "callee": "v.get",
+          "lineNumber": 55
+        },
+        {
+          "caller": "update_congestion",
+          "callee": "lane_to_junction.get",
+          "lineNumber": 56
+        },
+        {
+          "caller": "_fitness",
+          "callee": "enumerate",
+          "lineNumber": 68
+        },
+        {
+          "caller": "_fitness",
+          "callee": "self.junction_congestion.get",
+          "lineNumber": 69
+        },
+        {
+          "caller": "optimize",
+          "callee": "self.update_congestion",
+          "lineNumber": 83
+        },
+        {
+          "caller": "optimize",
+          "callee": "range",
+          "lineNumber": 88
+        },
+        {
+          "caller": "optimize",
+          "callee": "range",
+          "lineNumber": 89
+        },
+        {
+          "caller": "optimize",
+          "callee": "self._fitness",
+          "lineNumber": 90
+        },
+        {
+          "caller": "optimize",
+          "callee": "self.particles[i].copy",
+          "lineNumber": 95
+        },
+        {
+          "caller": "optimize",
+          "callee": "self.particles[i].copy",
+          "lineNumber": 100
+        },
+        {
+          "caller": "optimize",
+          "callee": "np.random.rand",
+          "lineNumber": 103
+        },
+        {
+          "caller": "optimize",
+          "callee": "len",
+          "lineNumber": 103
+        },
+        {
+          "caller": "optimize",
+          "callee": "np.random.rand",
+          "lineNumber": 104
+        },
+        {
+          "caller": "optimize",
+          "callee": "len",
+          "lineNumber": 104
+        },
+        {
+          "caller": "optimize",
+          "callee": "np.clip",
+          "lineNumber": 111
+        },
+        {
+          "caller": "optimize",
+          "callee": "self.history.append",
+          "lineNumber": 116
+        },
+        {
+          "caller": "optimize",
+          "callee": "round",
+          "lineNumber": 116
+        },
+        {
+          "caller": "optimize",
+          "callee": "len",
+          "lineNumber": 117
+        },
+        {
+          "caller": "optimize",
+          "callee": "self.history.pop",
+          "lineNumber": 118
+        },
+        {
+          "caller": "optimize",
+          "callee": "enumerate",
+          "lineNumber": 122
+        },
+        {
+          "caller": "optimize",
+          "callee": "round",
+          "lineNumber": 124
+        },
+        {
+          "caller": "optimize",
+          "callee": "float",
+          "lineNumber": 124
+        },
+        {
+          "caller": "optimize",
+          "callee": "self.junction_congestion.get",
+          "lineNumber": 125
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/frontend/assets/js/app.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 703,
+      "nonEmptyLines": 611,
+      "callGraph": [
+        {
+          "caller": "easeInOut",
+          "callee": "Math.max",
+          "lineNumber": 57
+        },
+        {
+          "caller": "easeInOut",
+          "callee": "Math.min",
+          "lineNumber": 57
+        },
+        {
+          "caller": "$",
+          "callee": "document.querySelector",
+          "lineNumber": 63
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 66
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 67
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 68
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 69
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 71
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 72
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 73
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 74
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 75
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 77
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 78
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 79
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 80
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 82
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 83
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 84
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 86
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 87
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 88
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 90
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 91
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 92
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 93
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 94
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 96
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 97
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 98
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 99
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 101
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 102
+        },
+        {
+          "caller": "cacheDom",
+          "callee": "$",
+          "lineNumber": 104
+        },
+        {
+          "caller": "getIconForAction",
+          "callee": "action.toLowerCase",
+          "lineNumber": 110
+        },
+        {
+          "caller": "getIconForAction",
+          "callee": "a.includes",
+          "lineNumber": 111
+        },
+        {
+          "caller": "getIconForAction",
+          "callee": "a.includes",
+          "lineNumber": 112
+        },
+        {
+          "caller": "getIconForAction",
+          "callee": "a.includes",
+          "lineNumber": 113
+        },
+        {
+          "caller": "getIconForAction",
+          "callee": "a.includes",
+          "lineNumber": 114
+        },
+        {
+          "caller": "getIconForAction",
+          "callee": "a.includes",
+          "lineNumber": 114
+        },
+        {
+          "caller": "dist",
+          "callee": "Math.sqrt",
+          "lineNumber": 120
+        },
+        {
+          "caller": "truncate",
+          "callee": "str.slice",
+          "lineNumber": 125
+        },
+        {
+          "caller": "apiGet",
+          "callee": "fetch",
+          "lineNumber": 130
+        },
+        {
+          "caller": "apiGet",
+          "callee": "res.json",
+          "lineNumber": 132
+        },
+        {
+          "caller": "setConnected",
+          "callee": "dom.reconnectOverlay.classList.remove",
+          "lineNumber": 139
+        },
+        {
+          "caller": "setConnected",
+          "callee": "dom.statusDot.classList.remove",
+          "lineNumber": 140
+        },
+        {
+          "caller": "setConnected",
+          "callee": "dom.reconnectOverlay.classList.add",
+          "lineNumber": 145
+        },
+        {
+          "caller": "setConnected",
+          "callee": "dom.statusDot.classList.add",
+          "lineNumber": 147
+        },
+        {
+          "caller": "fetchMeta",
+          "callee": "apiGet",
+          "lineNumber": 155
+        },
+        {
+          "caller": "fetchMeta",
+          "callee": "setConnected",
+          "lineNumber": 166
+        },
+        {
+          "caller": "fetchMeta",
+          "callee": "setConnected",
+          "lineNumber": 169
+        },
+        {
+          "caller": "fetchNetworkGeometry",
+          "callee": "apiGet",
+          "lineNumber": 177
+        },
+        {
+          "caller": "fetchNetworkGeometry",
+          "callee": "console.warn",
+          "lineNumber": 180
+        },
+        {
+          "caller": "fetchEdgesList",
+          "callee": "apiGet",
+          "lineNumber": 186
+        },
+        {
+          "caller": "makeOptions",
+          "callee": "document.createElement",
+          "lineNumber": 191
+        },
+        {
+          "caller": "makeOptions",
+          "callee": "select.appendChild",
+          "lineNumber": 193
+        },
+        {
+          "caller": "fetchEdgesList",
+          "callee": "makeOptions",
+          "lineNumber": 196
+        },
+        {
+          "caller": "fetchEdgesList",
+          "callee": "makeOptions",
+          "lineNumber": 197
+        },
+        {
+          "caller": "fetchEdgesList",
+          "callee": "console.warn",
+          "lineNumber": 199
+        },
+        {
+          "caller": "fetchVehicles",
+          "callee": "apiGet",
+          "lineNumber": 204
+        },
+        {
+          "caller": "fetchVehicles",
+          "callee": "Math.floor",
+          "lineNumber": 204
+        },
+        {
+          "caller": "fetchVehicles",
+          "callee": "setConnected",
+          "lineNumber": 206
+        },
+        {
+          "caller": "fetchVehicles",
+          "callee": "Date.now",
+          "lineNumber": 209
+        },
+        {
+          "caller": "fetchVehicles",
+          "callee": "easeInOut",
+          "lineNumber": 210
+        },
+        {
+          "caller": "fetchVehicles",
+          "callee": "Math.min",
+          "lineNumber": 210
+        },
+        {
+          "caller": "fetchVehicles",
+          "callee": "String",
+          "lineNumber": 215
+        },
+        {
+          "caller": "fetchVehicles",
+          "callee": "lerp",
+          "lineNumber": 220
+        },
+        {
+          "caller": "fetchVehicles",
+          "callee": "lerp",
+          "lineNumber": 220
+        },
+        {
+          "caller": "fetchVehicles",
+          "callee": "setConnected",
+          "lineNumber": 235
+        },
+        {
+          "caller": "fetchDriverAdvice",
+          "callee": "apiGet",
+          "lineNumber": 241
+        },
+        {
+          "caller": "fetchDriverAdvice",
+          "callee": "Math.floor",
+          "lineNumber": 241
+        },
+        {
+          "caller": "fetchDriverAdvice",
+          "callee": "state.driverRouteShapes.push",
+          "lineNumber": 250
+        },
+        {
+          "caller": "fetchDriverAdvice",
+          "callee": "console.warn",
+          "lineNumber": 253
+        },
+        {
+          "caller": "planRoute",
+          "callee": "apiGet",
+          "lineNumber": 263
+        },
+        {
+          "caller": "planRoute",
+          "callee": "encodeURIComponent",
+          "lineNumber": 263
+        },
+        {
+          "caller": "planRoute",
+          "callee": "encodeURIComponent",
+          "lineNumber": 263
+        },
+        {
+          "caller": "planRoute",
+          "callee": "Math.floor",
+          "lineNumber": 263
+        },
+        {
+          "caller": "planRoute",
+          "callee": "state.plannedRouteShapes.push",
+          "lineNumber": 270
+        },
+        {
+          "caller": "randomTrip",
+          "callee": "showToast",
+          "lineNumber": 305
+        },
+        {
+          "caller": "randomTrip",
+          "callee": "apiGet",
+          "lineNumber": 310
+        },
+        {
+          "caller": "randomTrip",
+          "callee": "showToast",
+          "lineNumber": 313
+        },
+        {
+          "caller": "randomTrip",
+          "callee": "planRoute",
+          "lineNumber": 314
+        },
+        {
+          "caller": "randomTrip",
+          "callee": "Math.floor",
+          "lineNumber": 317
+        },
+        {
+          "caller": "randomTrip",
+          "callee": "Math.random",
+          "lineNumber": 317
+        },
+        {
+          "caller": "randomTrip",
+          "callee": "Math.floor",
+          "lineNumber": 318
+        },
+        {
+          "caller": "randomTrip",
+          "callee": "Math.random",
+          "lineNumber": 318
+        },
+        {
+          "caller": "randomTrip",
+          "callee": "Math.floor",
+          "lineNumber": 320
+        },
+        {
+          "caller": "randomTrip",
+          "callee": "Math.random",
+          "lineNumber": 320
+        },
+        {
+          "caller": "randomTrip",
+          "callee": "showToast",
+          "lineNumber": 324
+        },
+        {
+          "caller": "randomTrip",
+          "callee": "planRoute",
+          "lineNumber": 325
+        },
+        {
+          "caller": "showToast",
+          "callee": "document.createElement",
+          "lineNumber": 332
+        },
+        {
+          "caller": "showToast",
+          "callee": "state.currentTime.toFixed",
+          "lineNumber": 334
+        },
+        {
+          "caller": "showToast",
+          "callee": "dom.toastContainer.appendChild",
+          "lineNumber": 335
+        },
+        {
+          "caller": "showToast",
+          "callee": "setTimeout",
+          "lineNumber": 336
+        },
+        {
+          "caller": "showToast",
+          "callee": "setTimeout",
+          "lineNumber": 338
+        },
+        {
+          "caller": "showToast",
+          "callee": "el.remove",
+          "lineNumber": 338
+        },
+        {
+          "caller": "generateV2VAlerts",
+          "callee": "state.vehicles.filter",
+          "lineNumber": 345
+        },
+        {
+          "caller": "generateV2VAlerts",
+          "callee": "String",
+          "lineNumber": 345
+        },
+        {
+          "caller": "generateV2VAlerts",
+          "callee": "String",
+          "lineNumber": 345
+        },
+        {
+          "caller": "generateV2VAlerts",
+          "callee": "dist",
+          "lineNumber": 345
+        },
+        {
+          "caller": "generateV2VAlerts",
+          "callee": "Math.random",
+          "lineNumber": 350
+        },
+        {
+          "caller": "generateV2VAlerts",
+          "callee": "showToast",
+          "lineNumber": 351
+        },
+        {
+          "caller": "generateV2VAlerts",
+          "callee": "truncate",
+          "lineNumber": 351
+        },
+        {
+          "caller": "generateV2VAlerts",
+          "callee": "Math.random",
+          "lineNumber": 353
+        },
+        {
+          "caller": "generateV2VAlerts",
+          "callee": "showToast",
+          "lineNumber": 354
+        },
+        {
+          "caller": "generateV2VAlerts",
+          "callee": "truncate",
+          "lineNumber": 354
+        },
+        {
+          "caller": "setText",
+          "callee": "String",
+          "lineNumber": 363
+        },
+        {
+          "caller": "renderUI",
+          "callee": "setText",
+          "lineNumber": 367
+        },
+        {
+          "caller": "renderUI",
+          "callee": "setText",
+          "lineNumber": 375
+        },
+        {
+          "caller": "renderUI",
+          "callee": "getIconForAction",
+          "lineNumber": 375
+        },
+        {
+          "caller": "renderUI",
+          "callee": "setText",
+          "lineNumber": 376
+        },
+        {
+          "caller": "renderUI",
+          "callee": "setText",
+          "lineNumber": 377
+        },
+        {
+          "caller": "renderUI",
+          "callee": "setText",
+          "lineNumber": 378
+        },
+        {
+          "caller": "renderUI",
+          "callee": "setText",
+          "lineNumber": 379
+        },
+        {
+          "caller": "renderUI",
+          "callee": "dom.navAction.classList.remove",
+          "lineNumber": 381
+        },
+        {
+          "caller": "renderUI",
+          "callee": "dom.navAction.classList.add",
+          "lineNumber": 383
+        },
+        {
+          "caller": "renderUI",
+          "callee": "setText",
+          "lineNumber": 388
+        },
+        {
+          "caller": "renderUI",
+          "callee": "setText",
+          "lineNumber": 389
+        },
+        {
+          "caller": "renderUI",
+          "callee": "Math.round",
+          "lineNumber": 395
+        },
+        {
+          "caller": "renderUI",
+          "callee": "setText",
+          "lineNumber": 397
+        },
+        {
+          "caller": "renderUI",
+          "callee": "cong.toLowerCase",
+          "lineNumber": 403
+        },
+        {
+          "caller": "renderUI",
+          "callee": "setText",
+          "lineNumber": 405
+        },
+        {
+          "caller": "renderUI",
+          "callee": "truncate",
+          "lineNumber": 405
+        },
+        {
+          "caller": "renderUI",
+          "callee": "state.instructions.slice",
+          "lineNumber": 410
+        },
+        {
+          "caller": "renderUI",
+          "callee": "upcoming.map(i => i.action + i.road + i.distance_m).join",
+          "lineNumber": 411
+        },
+        {
+          "caller": "renderUI",
+          "callee": "upcoming.map",
+          "lineNumber": 411
+        },
+        {
+          "caller": "renderUI",
+          "callee": "upcoming.forEach",
+          "lineNumber": 415
+        },
+        {
+          "caller": "renderUI",
+          "callee": "document.createElement",
+          "lineNumber": 416
+        },
+        {
+          "caller": "renderUI",
+          "callee": "getIconForAction",
+          "lineNumber": 420
+        },
+        {
+          "caller": "renderUI",
+          "callee": "dom.stepsList.appendChild",
+          "lineNumber": 422
+        },
+        {
+          "caller": "renderMap",
+          "callee": "canvas.getContext",
+          "lineNumber": 430
+        },
+        {
+          "caller": "renderMap",
+          "callee": "canvas.parentElement.getBoundingClientRect",
+          "lineNumber": 433
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Math.round",
+          "lineNumber": 435
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Math.round",
+          "lineNumber": 436
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.setTransform",
+          "lineNumber": 443
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.clearRect",
+          "lineNumber": 446
+        },
+        {
+          "caller": "renderMap",
+          "callee": "easeInOut",
+          "lineNumber": 450
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Math.min",
+          "lineNumber": 450
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Date.now",
+          "lineNumber": 450
+        },
+        {
+          "caller": "renderMap",
+          "callee": "lerp",
+          "lineNumber": 458
+        },
+        {
+          "caller": "renderMap",
+          "callee": "lerp",
+          "lineNumber": 459
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Math.min",
+          "lineNumber": 468
+        },
+        {
+          "caller": "renderMap",
+          "callee": "String",
+          "lineNumber": 472
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sx",
+          "lineNumber": 490
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sy",
+          "lineNumber": 491
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.beginPath",
+          "lineNumber": 492
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.moveTo",
+          "lineNumber": 493
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.lineTo",
+          "lineNumber": 493
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.moveTo",
+          "lineNumber": 494
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.lineTo",
+          "lineNumber": 494
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.stroke",
+          "lineNumber": 495
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Math.max",
+          "lineNumber": 498
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sx",
+          "lineNumber": 504
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sy",
+          "lineNumber": 504
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sx",
+          "lineNumber": 505
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sy",
+          "lineNumber": 505
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Math.max",
+          "lineNumber": 506
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Math.min",
+          "lineNumber": 506
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Math.max",
+          "lineNumber": 507
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Math.min",
+          "lineNumber": 507
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.beginPath",
+          "lineNumber": 508
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.moveTo",
+          "lineNumber": 509
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.lineTo",
+          "lineNumber": 510
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sx",
+          "lineNumber": 510
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sy",
+          "lineNumber": 510
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.stroke",
+          "lineNumber": 512
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Math.max",
+          "lineNumber": 517
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.beginPath",
+          "lineNumber": 521
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.moveTo",
+          "lineNumber": 522
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sx",
+          "lineNumber": 522
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sy",
+          "lineNumber": 522
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.lineTo",
+          "lineNumber": 523
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sx",
+          "lineNumber": 523
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sy",
+          "lineNumber": 523
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.stroke",
+          "lineNumber": 524
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Math.max",
+          "lineNumber": 530
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.beginPath",
+          "lineNumber": 534
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.moveTo",
+          "lineNumber": 535
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sx",
+          "lineNumber": 535
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sy",
+          "lineNumber": 535
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.lineTo",
+          "lineNumber": 536
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sx",
+          "lineNumber": 536
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sy",
+          "lineNumber": 536
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.stroke",
+          "lineNumber": 537
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Math.max",
+          "lineNumber": 542
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sx",
+          "lineNumber": 546
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sy",
+          "lineNumber": 546
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.beginPath",
+          "lineNumber": 548
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.arc",
+          "lineNumber": 549
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.fill",
+          "lineNumber": 552
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sx",
+          "lineNumber": 557
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sy",
+          "lineNumber": 557
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Math.sin",
+          "lineNumber": 558
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Date.now",
+          "lineNumber": 558
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.beginPath",
+          "lineNumber": 560
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.arc",
+          "lineNumber": 561
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.fill",
+          "lineNumber": 563
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.beginPath",
+          "lineNumber": 565
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.arc",
+          "lineNumber": 566
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.fill",
+          "lineNumber": 568
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sx",
+          "lineNumber": 573
+        },
+        {
+          "caller": "renderMap",
+          "callee": "sy",
+          "lineNumber": 573
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Math.sin",
+          "lineNumber": 574
+        },
+        {
+          "caller": "renderMap",
+          "callee": "Date.now",
+          "lineNumber": 574
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.beginPath",
+          "lineNumber": 576
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.arc",
+          "lineNumber": 577
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.fill",
+          "lineNumber": 579
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.beginPath",
+          "lineNumber": 581
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.arc",
+          "lineNumber": 582
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.fill",
+          "lineNumber": 584
+        },
+        {
+          "caller": "renderMap",
+          "callee": "ctx.fillText",
+          "lineNumber": 588
+        },
+        {
+          "caller": "renderMap",
+          "callee": "zoom.toFixed",
+          "lineNumber": 591
+        },
+        {
+          "caller": "poll",
+          "callee": "fetchMeta",
+          "lineNumber": 596
+        },
+        {
+          "caller": "poll",
+          "callee": "fetchNetworkGeometry",
+          "lineNumber": 597
+        },
+        {
+          "caller": "poll",
+          "callee": "fetchEdgesList",
+          "lineNumber": 598
+        },
+        {
+          "caller": "poll",
+          "callee": "fetchVehicles",
+          "lineNumber": 600
+        },
+        {
+          "caller": "poll",
+          "callee": "fetchDriverAdvice",
+          "lineNumber": 601
+        },
+        {
+          "caller": "poll",
+          "callee": "generateV2VAlerts",
+          "lineNumber": 602
+        },
+        {
+          "caller": "poll",
+          "callee": "renderUI",
+          "lineNumber": 603
+        },
+        {
+          "caller": "mapAnimLoop",
+          "callee": "Math.floor",
+          "lineNumber": 618
+        },
+        {
+          "caller": "mapAnimLoop",
+          "callee": "lerp",
+          "lineNumber": 637
+        },
+        {
+          "caller": "mapAnimLoop",
+          "callee": "lerp",
+          "lineNumber": 638
+        },
+        {
+          "caller": "mapAnimLoop",
+          "callee": "Math.sqrt",
+          "lineNumber": 641
+        },
+        {
+          "caller": "mapAnimLoop",
+          "callee": "state.currentTime.toFixed",
+          "lineNumber": 659
+        },
+        {
+          "caller": "mapAnimLoop",
+          "callee": "renderMap",
+          "lineNumber": 663
+        },
+        {
+          "caller": "mapAnimLoop",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 664
+        },
+        {
+          "caller": "init",
+          "callee": "cacheDom",
+          "lineNumber": 668
+        },
+        {
+          "caller": "init",
+          "callee": "dom.playBtn.addEventListener",
+          "lineNumber": 670
+        },
+        {
+          "caller": "init",
+          "callee": "dom.timeSlider.addEventListener",
+          "lineNumber": 676
+        },
+        {
+          "caller": "init",
+          "callee": "parseFloat",
+          "lineNumber": 676
+        },
+        {
+          "caller": "init",
+          "callee": "dom.speedSelect.addEventListener",
+          "lineNumber": 677
+        },
+        {
+          "caller": "init",
+          "callee": "parseFloat",
+          "lineNumber": 678
+        },
+        {
+          "caller": "init",
+          "callee": "dom.planRouteBtn.addEventListener",
+          "lineNumber": 681
+        },
+        {
+          "caller": "init",
+          "callee": "dom.randomTripBtn.addEventListener",
+          "lineNumber": 682
+        },
+        {
+          "caller": "init",
+          "callee": "dom.mapZoomIn.addEventListener",
+          "lineNumber": 683
+        },
+        {
+          "caller": "init",
+          "callee": "dom.mapZoomOut.addEventListener",
+          "lineNumber": 684
+        },
+        {
+          "caller": "init",
+          "callee": "dom.mapCenter.addEventListener",
+          "lineNumber": 685
+        },
+        {
+          "caller": "init",
+          "callee": "cvs.addEventListener",
+          "lineNumber": 689
+        },
+        {
+          "caller": "init",
+          "callee": "e.preventDefault",
+          "lineNumber": 689
+        },
+        {
+          "caller": "init",
+          "callee": "cvs.addEventListener",
+          "lineNumber": 690
+        },
+        {
+          "caller": "init",
+          "callee": "window.addEventListener",
+          "lineNumber": 692
+        },
+        {
+          "caller": "init",
+          "callee": "window.addEventListener",
+          "lineNumber": 693
+        },
+        {
+          "caller": "init",
+          "callee": "window.addEventListener",
+          "lineNumber": 695
+        },
+        {
+          "caller": "init",
+          "callee": "mapAnimLoop",
+          "lineNumber": 697
+        },
+        {
+          "caller": "init",
+          "callee": "poll",
+          "lineNumber": 698
+        },
+        {
+          "caller": "init",
+          "callee": "setInterval",
+          "lineNumber": 699
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tmp/pdfs/build_study_guide.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 527,
+      "nonEmptyLines": 478,
+      "functions": [
+        {
+          "name": "P",
+          "startLine": 110,
+          "endLine": 111,
+          "params": [
+            "text",
+            "style"
+          ]
+        },
+        {
+          "name": "bullet",
+          "startLine": 114,
+          "endLine": 115,
+          "params": [
+            "text"
+          ]
+        },
+        {
+          "name": "section",
+          "startLine": 118,
+          "endLine": 121,
+          "params": [
+            "title"
+          ]
+        },
+        {
+          "name": "mini_table",
+          "startLine": 124,
+          "endLine": 147,
+          "params": [
+            "rows",
+            "widths",
+            "font",
+            "header"
+          ]
+        },
+        {
+          "name": "header_footer",
+          "startLine": 306,
+          "endLine": 312,
+          "params": [
+            "canvas",
+            "doc"
+          ]
+        },
+        {
+          "name": "add_title",
+          "startLine": 315,
+          "endLine": 335,
+          "params": [
+            "story"
+          ]
+        },
+        {
+          "name": "add_overview",
+          "startLine": 338,
+          "endLine": 350,
+          "params": [
+            "story"
+          ]
+        },
+        {
+          "name": "add_architecture",
+          "startLine": 353,
+          "endLine": 374,
+          "params": [
+            "story"
+          ]
+        },
+        {
+          "name": "add_stack",
+          "startLine": 377,
+          "endLine": 387,
+          "params": [
+            "story"
+          ]
+        },
+        {
+          "name": "add_scalability",
+          "startLine": 390,
+          "endLine": 403,
+          "params": [
+            "story"
+          ]
+        },
+        {
+          "name": "add_aws",
+          "startLine": 406,
+          "endLine": 421,
+          "params": [
+            "story"
+          ]
+        },
+        {
+          "name": "add_prod",
+          "startLine": 424,
+          "endLine": 437,
+          "params": [
+            "story"
+          ]
+        },
+        {
+          "name": "add_workflow",
+          "startLine": 440,
+          "endLine": 445,
+          "params": [
+            "story"
+          ]
+        },
+        {
+          "name": "add_gotchas",
+          "startLine": 448,
+          "endLine": 473,
+          "params": [
+            "story"
+          ]
+        },
+        {
+          "name": "add_cheat_sheet",
+          "startLine": 476,
+          "endLine": 494,
+          "params": [
+            "story"
+          ]
+        },
+        {
+          "name": "build",
+          "startLine": 497,
+          "endLine": 523,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "Diagram",
+          "startLine": 150,
+          "endLine": 303,
+          "methods": [
+            "__init__",
+            "wrap",
+            "box",
+            "wrap_label",
+            "arrow",
+            "draw",
+            "draw_arch",
+            "draw_sequence",
+            "draw_aws",
+            "draw_deploy"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "P",
+          "line": 110,
+          "isDefault": false
+        },
+        {
+          "name": "bullet",
+          "line": 114,
+          "isDefault": false
+        },
+        {
+          "name": "section",
+          "line": 118,
+          "isDefault": false
+        },
+        {
+          "name": "mini_table",
+          "line": 124,
+          "isDefault": false
+        },
+        {
+          "name": "Diagram",
+          "line": 150,
+          "isDefault": false
+        },
+        {
+          "name": "header_footer",
+          "line": 306,
+          "isDefault": false
+        },
+        {
+          "name": "add_title",
+          "line": 315,
+          "isDefault": false
+        },
+        {
+          "name": "add_overview",
+          "line": 338,
+          "isDefault": false
+        },
+        {
+          "name": "add_architecture",
+          "line": 353,
+          "isDefault": false
+        },
+        {
+          "name": "add_stack",
+          "line": 377,
+          "isDefault": false
+        },
+        {
+          "name": "add_scalability",
+          "line": 390,
+          "isDefault": false
+        },
+        {
+          "name": "add_aws",
+          "line": 406,
+          "isDefault": false
+        },
+        {
+          "name": "add_prod",
+          "line": 424,
+          "isDefault": false
+        },
+        {
+          "name": "add_workflow",
+          "line": 440,
+          "isDefault": false
+        },
+        {
+          "name": "add_gotchas",
+          "line": 448,
+          "isDefault": false
+        },
+        {
+          "name": "add_cheat_sheet",
+          "line": 476,
+          "isDefault": false
+        },
+        {
+          "name": "build",
+          "line": 497,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "P",
+          "callee": "Paragraph",
+          "lineNumber": 111
+        },
+        {
+          "caller": "bullet",
+          "callee": "Paragraph",
+          "lineNumber": 115
+        },
+        {
+          "caller": "section",
+          "callee": "Paragraph",
+          "lineNumber": 119
+        },
+        {
+          "caller": "section",
+          "callee": "HRFlowable",
+          "lineNumber": 120
+        },
+        {
+          "caller": "section",
+          "callee": "colors.HexColor",
+          "lineNumber": 120
+        },
+        {
+          "caller": "section",
+          "callee": "Spacer",
+          "lineNumber": 121
+        },
+        {
+          "caller": "mini_table",
+          "callee": "enumerate",
+          "lineNumber": 126
+        },
+        {
+          "caller": "mini_table",
+          "callee": "data.append",
+          "lineNumber": 128
+        },
+        {
+          "caller": "mini_table",
+          "callee": "Paragraph",
+          "lineNumber": 128
+        },
+        {
+          "caller": "mini_table",
+          "callee": "str",
+          "lineNumber": 128
+        },
+        {
+          "caller": "mini_table",
+          "callee": "Table",
+          "lineNumber": 129
+        },
+        {
+          "caller": "mini_table",
+          "callee": "colors.HexColor",
+          "lineNumber": 131
+        },
+        {
+          "caller": "mini_table",
+          "callee": "ts.extend",
+          "lineNumber": 140
+        },
+        {
+          "caller": "mini_table",
+          "callee": "colors.HexColor",
+          "lineNumber": 141
+        },
+        {
+          "caller": "mini_table",
+          "callee": "ts.append",
+          "lineNumber": 145
+        },
+        {
+          "caller": "mini_table",
+          "callee": "colors.HexColor",
+          "lineNumber": 145
+        },
+        {
+          "caller": "mini_table",
+          "callee": "t.setStyle",
+          "lineNumber": 146
+        },
+        {
+          "caller": "mini_table",
+          "callee": "TableStyle",
+          "lineNumber": 146
+        },
+        {
+          "caller": "__init__",
+          "callee": "Flowable.__init__",
+          "lineNumber": 152
+        },
+        {
+          "caller": "wrap",
+          "callee": "min",
+          "lineNumber": 158
+        },
+        {
+          "caller": "box",
+          "callee": "c.setStrokeColor",
+          "lineNumber": 162
+        },
+        {
+          "caller": "box",
+          "callee": "colors.HexColor",
+          "lineNumber": 162
+        },
+        {
+          "caller": "box",
+          "callee": "c.setFillColor",
+          "lineNumber": 163
+        },
+        {
+          "caller": "box",
+          "callee": "colors.HexColor",
+          "lineNumber": 163
+        },
+        {
+          "caller": "box",
+          "callee": "c.roundRect",
+          "lineNumber": 164
+        },
+        {
+          "caller": "box",
+          "callee": "c.setFillColor",
+          "lineNumber": 165
+        },
+        {
+          "caller": "box",
+          "callee": "colors.HexColor",
+          "lineNumber": 165
+        },
+        {
+          "caller": "box",
+          "callee": "c.setFont",
+          "lineNumber": 166
+        },
+        {
+          "caller": "box",
+          "callee": "self.wrap_label",
+          "lineNumber": 167
+        },
+        {
+          "caller": "box",
+          "callee": "len",
+          "lineNumber": 168
+        },
+        {
+          "caller": "box",
+          "callee": "c.drawCentredString",
+          "lineNumber": 171
+        },
+        {
+          "caller": "wrap_label",
+          "callee": "text.split",
+          "lineNumber": 175
+        },
+        {
+          "caller": "wrap_label",
+          "callee": "stringWidth",
+          "lineNumber": 179
+        },
+        {
+          "caller": "wrap_label",
+          "callee": "lines.append",
+          "lineNumber": 183
+        },
+        {
+          "caller": "wrap_label",
+          "callee": "lines.append",
+          "lineNumber": 186
+        },
+        {
+          "caller": "arrow",
+          "callee": "c.setStrokeColor",
+          "lineNumber": 190
+        },
+        {
+          "caller": "arrow",
+          "callee": "colors.HexColor",
+          "lineNumber": 190
+        },
+        {
+          "caller": "arrow",
+          "callee": "c.setFillColor",
+          "lineNumber": 191
+        },
+        {
+          "caller": "arrow",
+          "callee": "colors.HexColor",
+          "lineNumber": 191
+        },
+        {
+          "caller": "arrow",
+          "callee": "c.setLineWidth",
+          "lineNumber": 192
+        },
+        {
+          "caller": "arrow",
+          "callee": "c.setDash",
+          "lineNumber": 194
+        },
+        {
+          "caller": "arrow",
+          "callee": "c.line",
+          "lineNumber": 195
+        },
+        {
+          "caller": "arrow",
+          "callee": "c.setDash",
+          "lineNumber": 196
+        },
+        {
+          "caller": "arrow",
+          "callee": "math.atan2",
+          "lineNumber": 198
+        },
+        {
+          "caller": "arrow",
+          "callee": "math.cos",
+          "lineNumber": 202
+        },
+        {
+          "caller": "arrow",
+          "callee": "math.sin",
+          "lineNumber": 202
+        },
+        {
+          "caller": "arrow",
+          "callee": "math.cos",
+          "lineNumber": 203
+        },
+        {
+          "caller": "arrow",
+          "callee": "math.sin",
+          "lineNumber": 203
+        },
+        {
+          "caller": "arrow",
+          "callee": "c.beginPath",
+          "lineNumber": 205
+        },
+        {
+          "caller": "arrow",
+          "callee": "p.moveTo",
+          "lineNumber": 206
+        },
+        {
+          "caller": "arrow",
+          "callee": "p.lineTo",
+          "lineNumber": 207
+        },
+        {
+          "caller": "arrow",
+          "callee": "p.lineTo",
+          "lineNumber": 208
+        },
+        {
+          "caller": "arrow",
+          "callee": "p.close",
+          "lineNumber": 209
+        },
+        {
+          "caller": "arrow",
+          "callee": "c.drawPath",
+          "lineNumber": 210
+        },
+        {
+          "caller": "arrow",
+          "callee": "c.setFont",
+          "lineNumber": 212
+        },
+        {
+          "caller": "arrow",
+          "callee": "c.setFillColor",
+          "lineNumber": 213
+        },
+        {
+          "caller": "arrow",
+          "callee": "colors.HexColor",
+          "lineNumber": 213
+        },
+        {
+          "caller": "arrow",
+          "callee": "c.drawCentredString",
+          "lineNumber": 214
+        },
+        {
+          "caller": "draw",
+          "callee": "c.setFillColor",
+          "lineNumber": 218
+        },
+        {
+          "caller": "draw",
+          "callee": "colors.HexColor",
+          "lineNumber": 218
+        },
+        {
+          "caller": "draw",
+          "callee": "c.roundRect",
+          "lineNumber": 219
+        },
+        {
+          "caller": "draw",
+          "callee": "self.draw_arch",
+          "lineNumber": 221
+        },
+        {
+          "caller": "draw",
+          "callee": "self.draw_sequence",
+          "lineNumber": 223
+        },
+        {
+          "caller": "draw",
+          "callee": "self.draw_aws",
+          "lineNumber": 225
+        },
+        {
+          "caller": "draw",
+          "callee": "self.draw_deploy",
+          "lineNumber": 227
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.box",
+          "lineNumber": 231
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.box",
+          "lineNumber": 232
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.box",
+          "lineNumber": 233
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.box",
+          "lineNumber": 234
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.arrow",
+          "lineNumber": 235
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.arrow",
+          "lineNumber": 236
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.arrow",
+          "lineNumber": 237
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.arrow",
+          "lineNumber": 238
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.box",
+          "lineNumber": 239
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.box",
+          "lineNumber": 240
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.box",
+          "lineNumber": 241
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.box",
+          "lineNumber": 242
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.arrow",
+          "lineNumber": 243
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.arrow",
+          "lineNumber": 244
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.arrow",
+          "lineNumber": 245
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.arrow",
+          "lineNumber": 246
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.box",
+          "lineNumber": 247
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.box",
+          "lineNumber": 248
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.arrow",
+          "lineNumber": 249
+        },
+        {
+          "caller": "draw_arch",
+          "callee": "self.arrow",
+          "lineNumber": 250
+        },
+        {
+          "caller": "draw_sequence",
+          "callee": "zip",
+          "lineNumber": 255
+        },
+        {
+          "caller": "draw_sequence",
+          "callee": "self.box",
+          "lineNumber": 256
+        },
+        {
+          "caller": "draw_sequence",
+          "callee": "c.setStrokeColor",
+          "lineNumber": 257
+        },
+        {
+          "caller": "draw_sequence",
+          "callee": "colors.HexColor",
+          "lineNumber": 257
+        },
+        {
+          "caller": "draw_sequence",
+          "callee": "c.line",
+          "lineNumber": 258
+        },
+        {
+          "caller": "draw_sequence",
+          "callee": "self.arrow",
+          "lineNumber": 271
+        },
+        {
+          "caller": "draw_aws",
+          "callee": "self.box",
+          "lineNumber": 274
+        },
+        {
+          "caller": "draw_aws",
+          "callee": "self.box",
+          "lineNumber": 275
+        },
+        {
+          "caller": "draw_aws",
+          "callee": "self.box",
+          "lineNumber": 276
+        },
+        {
+          "caller": "draw_aws",
+          "callee": "self.box",
+          "lineNumber": 277
+        },
+        {
+          "caller": "draw_aws",
+          "callee": "self.arrow",
+          "lineNumber": 278
+        },
+        {
+          "caller": "draw_aws",
+          "callee": "self.arrow",
+          "lineNumber": 279
+        },
+        {
+          "caller": "draw_aws",
+          "callee": "self.arrow",
+          "lineNumber": 280
+        },
+        {
+          "caller": "draw_aws",
+          "callee": "self.box",
+          "lineNumber": 281
+        },
+        {
+          "caller": "draw_aws",
+          "callee": "self.box",
+          "lineNumber": 282
+        },
+        {
+          "caller": "draw_aws",
+          "callee": "self.box",
+          "lineNumber": 283
+        },
+        {
+          "caller": "draw_aws",
+          "callee": "self.arrow",
+          "lineNumber": 284
+        },
+        {
+          "caller": "draw_aws",
+          "callee": "self.arrow",
+          "lineNumber": 285
+        },
+        {
+          "caller": "draw_aws",
+          "callee": "self.arrow",
+          "lineNumber": 286
+        },
+        {
+          "caller": "draw_aws",
+          "callee": "self.box",
+          "lineNumber": 287
+        },
+        {
+          "caller": "draw_deploy",
+          "callee": "enumerate",
+          "lineNumber": 298
+        },
+        {
+          "caller": "draw_deploy",
+          "callee": "self.box",
+          "lineNumber": 299
+        },
+        {
+          "caller": "draw_deploy",
+          "callee": "len",
+          "lineNumber": 300
+        },
+        {
+          "caller": "draw_deploy",
+          "callee": "self.arrow",
+          "lineNumber": 301
+        },
+        {
+          "caller": "draw_deploy",
+          "callee": "self.box",
+          "lineNumber": 303
+        },
+        {
+          "caller": "header_footer",
+          "callee": "canvas.saveState",
+          "lineNumber": 307
+        },
+        {
+          "caller": "header_footer",
+          "callee": "canvas.setFont",
+          "lineNumber": 308
+        },
+        {
+          "caller": "header_footer",
+          "callee": "canvas.setFillColor",
+          "lineNumber": 309
+        },
+        {
+          "caller": "header_footer",
+          "callee": "colors.HexColor",
+          "lineNumber": 309
+        },
+        {
+          "caller": "header_footer",
+          "callee": "canvas.drawString",
+          "lineNumber": 310
+        },
+        {
+          "caller": "header_footer",
+          "callee": "canvas.drawRightString",
+          "lineNumber": 311
+        },
+        {
+          "caller": "header_footer",
+          "callee": "canvas.restoreState",
+          "lineNumber": 312
+        },
+        {
+          "caller": "add_title",
+          "callee": "story.append",
+          "lineNumber": 316
+        },
+        {
+          "caller": "add_title",
+          "callee": "Spacer",
+          "lineNumber": 316
+        },
+        {
+          "caller": "add_title",
+          "callee": "story.append",
+          "lineNumber": 317
+        },
+        {
+          "caller": "add_title",
+          "callee": "P",
+          "lineNumber": 317
+        },
+        {
+          "caller": "add_title",
+          "callee": "story.append",
+          "lineNumber": 318
+        },
+        {
+          "caller": "add_title",
+          "callee": "P",
+          "lineNumber": 318
+        },
+        {
+          "caller": "add_title",
+          "callee": "story.append",
+          "lineNumber": 319
+        },
+        {
+          "caller": "add_title",
+          "callee": "Spacer",
+          "lineNumber": 319
+        },
+        {
+          "caller": "add_title",
+          "callee": "story.append",
+          "lineNumber": 320
+        },
+        {
+          "caller": "add_title",
+          "callee": "P",
+          "lineNumber": 320
+        },
+        {
+          "caller": "add_title",
+          "callee": "story.append",
+          "lineNumber": 325
+        },
+        {
+          "caller": "add_title",
+          "callee": "mini_table",
+          "lineNumber": 325
+        },
+        {
+          "caller": "add_title",
+          "callee": "story.append",
+          "lineNumber": 333
+        },
+        {
+          "caller": "add_title",
+          "callee": "Spacer",
+          "lineNumber": 333
+        },
+        {
+          "caller": "add_title",
+          "callee": "story.append",
+          "lineNumber": 334
+        },
+        {
+          "caller": "add_title",
+          "callee": "P",
+          "lineNumber": 334
+        },
+        {
+          "caller": "add_title",
+          "callee": "story.append",
+          "lineNumber": 335
+        },
+        {
+          "caller": "add_title",
+          "callee": "PageBreak",
+          "lineNumber": 335
+        },
+        {
+          "caller": "add_overview",
+          "callee": "story.extend",
+          "lineNumber": 339
+        },
+        {
+          "caller": "add_overview",
+          "callee": "section",
+          "lineNumber": 339
+        },
+        {
+          "caller": "add_overview",
+          "callee": "story.append",
+          "lineNumber": 340
+        },
+        {
+          "caller": "add_overview",
+          "callee": "P",
+          "lineNumber": 340
+        },
+        {
+          "caller": "add_overview",
+          "callee": "story.append",
+          "lineNumber": 341
+        },
+        {
+          "caller": "add_overview",
+          "callee": "P",
+          "lineNumber": 341
+        },
+        {
+          "caller": "add_overview",
+          "callee": "story.append",
+          "lineNumber": 342
+        },
+        {
+          "caller": "add_overview",
+          "callee": "P",
+          "lineNumber": 342
+        },
+        {
+          "caller": "add_overview",
+          "callee": "story.append",
+          "lineNumber": 343
+        },
+        {
+          "caller": "add_overview",
+          "callee": "P",
+          "lineNumber": 343
+        },
+        {
+          "caller": "add_overview",
+          "callee": "story.append",
+          "lineNumber": 344
+        },
+        {
+          "caller": "add_overview",
+          "callee": "mini_table",
+          "lineNumber": 344
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "story.extend",
+          "lineNumber": 354
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "section",
+          "lineNumber": 354
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "story.append",
+          "lineNumber": 355
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "P",
+          "lineNumber": 355
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "story.append",
+          "lineNumber": 356
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "Diagram",
+          "lineNumber": 356
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "story.append",
+          "lineNumber": 357
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "Spacer",
+          "lineNumber": 357
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "story.append",
+          "lineNumber": 358
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "P",
+          "lineNumber": 358
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "story.append",
+          "lineNumber": 359
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "Diagram",
+          "lineNumber": 359
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "story.append",
+          "lineNumber": 360
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "P",
+          "lineNumber": 360
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "story.append",
+          "lineNumber": 373
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "mini_table",
+          "lineNumber": 373
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "story.append",
+          "lineNumber": 374
+        },
+        {
+          "caller": "add_architecture",
+          "callee": "P",
+          "lineNumber": 374
+        },
+        {
+          "caller": "add_stack",
+          "callee": "story.extend",
+          "lineNumber": 378
+        },
+        {
+          "caller": "add_stack",
+          "callee": "section",
+          "lineNumber": 378
+        },
+        {
+          "caller": "add_stack",
+          "callee": "story.append",
+          "lineNumber": 387
+        },
+        {
+          "caller": "add_stack",
+          "callee": "mini_table",
+          "lineNumber": 387
+        },
+        {
+          "caller": "add_scalability",
+          "callee": "story.extend",
+          "lineNumber": 391
+        },
+        {
+          "caller": "add_scalability",
+          "callee": "section",
+          "lineNumber": 391
+        },
+        {
+          "caller": "add_scalability",
+          "callee": "story.append",
+          "lineNumber": 392
+        },
+        {
+          "caller": "add_scalability",
+          "callee": "P",
+          "lineNumber": 392
+        },
+        {
+          "caller": "add_scalability",
+          "callee": "story.append",
+          "lineNumber": 401
+        },
+        {
+          "caller": "add_scalability",
+          "callee": "mini_table",
+          "lineNumber": 401
+        },
+        {
+          "caller": "add_scalability",
+          "callee": "story.append",
+          "lineNumber": 402
+        },
+        {
+          "caller": "add_scalability",
+          "callee": "P",
+          "lineNumber": 402
+        },
+        {
+          "caller": "add_scalability",
+          "callee": "story.append",
+          "lineNumber": 403
+        },
+        {
+          "caller": "add_scalability",
+          "callee": "P",
+          "lineNumber": 403
+        },
+        {
+          "caller": "add_aws",
+          "callee": "story.extend",
+          "lineNumber": 407
+        },
+        {
+          "caller": "add_aws",
+          "callee": "section",
+          "lineNumber": 407
+        },
+        {
+          "caller": "add_aws",
+          "callee": "story.append",
+          "lineNumber": 408
+        },
+        {
+          "caller": "add_aws",
+          "callee": "P",
+          "lineNumber": 408
+        },
+        {
+          "caller": "add_aws",
+          "callee": "story.append",
+          "lineNumber": 409
+        },
+        {
+          "caller": "add_aws",
+          "callee": "Diagram",
+          "lineNumber": 409
+        },
+        {
+          "caller": "add_aws",
+          "callee": "story.append",
+          "lineNumber": 420
+        },
+        {
+          "caller": "add_aws",
+          "callee": "mini_table",
+          "lineNumber": 420
+        },
+        {
+          "caller": "add_aws",
+          "callee": "story.append",
+          "lineNumber": 421
+        },
+        {
+          "caller": "add_aws",
+          "callee": "P",
+          "lineNumber": 421
+        },
+        {
+          "caller": "add_prod",
+          "callee": "story.extend",
+          "lineNumber": 425
+        },
+        {
+          "caller": "add_prod",
+          "callee": "section",
+          "lineNumber": 425
+        },
+        {
+          "caller": "add_prod",
+          "callee": "story.append",
+          "lineNumber": 437
+        },
+        {
+          "caller": "add_prod",
+          "callee": "mini_table",
+          "lineNumber": 437
+        },
+        {
+          "caller": "add_workflow",
+          "callee": "story.extend",
+          "lineNumber": 441
+        },
+        {
+          "caller": "add_workflow",
+          "callee": "section",
+          "lineNumber": 441
+        },
+        {
+          "caller": "add_workflow",
+          "callee": "story.append",
+          "lineNumber": 442
+        },
+        {
+          "caller": "add_workflow",
+          "callee": "P",
+          "lineNumber": 442
+        },
+        {
+          "caller": "add_workflow",
+          "callee": "story.append",
+          "lineNumber": 443
+        },
+        {
+          "caller": "add_workflow",
+          "callee": "Diagram",
+          "lineNumber": 443
+        },
+        {
+          "caller": "add_workflow",
+          "callee": "story.append",
+          "lineNumber": 444
+        },
+        {
+          "caller": "add_workflow",
+          "callee": "P",
+          "lineNumber": 444
+        },
+        {
+          "caller": "add_workflow",
+          "callee": "story.append",
+          "lineNumber": 445
+        },
+        {
+          "caller": "add_workflow",
+          "callee": "P",
+          "lineNumber": 445
+        },
+        {
+          "caller": "add_gotchas",
+          "callee": "story.extend",
+          "lineNumber": 449
+        },
+        {
+          "caller": "add_gotchas",
+          "callee": "section",
+          "lineNumber": 449
+        },
+        {
+          "caller": "add_gotchas",
+          "callee": "story.append",
+          "lineNumber": 473
+        },
+        {
+          "caller": "add_gotchas",
+          "callee": "mini_table",
+          "lineNumber": 473
+        },
+        {
+          "caller": "add_cheat_sheet",
+          "callee": "story.append",
+          "lineNumber": 477
+        },
+        {
+          "caller": "add_cheat_sheet",
+          "callee": "PageBreak",
+          "lineNumber": 477
+        },
+        {
+          "caller": "add_cheat_sheet",
+          "callee": "story.extend",
+          "lineNumber": 478
+        },
+        {
+          "caller": "add_cheat_sheet",
+          "callee": "section",
+          "lineNumber": 478
+        },
+        {
+          "caller": "add_cheat_sheet",
+          "callee": "story.append",
+          "lineNumber": 479
+        },
+        {
+          "caller": "add_cheat_sheet",
+          "callee": "P",
+          "lineNumber": 479
+        },
+        {
+          "caller": "add_cheat_sheet",
+          "callee": "story.append",
+          "lineNumber": 493
+        },
+        {
+          "caller": "add_cheat_sheet",
+          "callee": "mini_table",
+          "lineNumber": 493
+        },
+        {
+          "caller": "add_cheat_sheet",
+          "callee": "story.append",
+          "lineNumber": 494
+        },
+        {
+          "caller": "add_cheat_sheet",
+          "callee": "P",
+          "lineNumber": 494
+        },
+        {
+          "caller": "build",
+          "callee": "SimpleDocTemplate",
+          "lineNumber": 498
+        },
+        {
+          "caller": "build",
+          "callee": "add_title",
+          "lineNumber": 509
+        },
+        {
+          "caller": "build",
+          "callee": "add_overview",
+          "lineNumber": 510
+        },
+        {
+          "caller": "build",
+          "callee": "story.append",
+          "lineNumber": 511
+        },
+        {
+          "caller": "build",
+          "callee": "PageBreak",
+          "lineNumber": 511
+        },
+        {
+          "caller": "build",
+          "callee": "add_architecture",
+          "lineNumber": 512
+        },
+        {
+          "caller": "build",
+          "callee": "story.append",
+          "lineNumber": 513
+        },
+        {
+          "caller": "build",
+          "callee": "PageBreak",
+          "lineNumber": 513
+        },
+        {
+          "caller": "build",
+          "callee": "add_stack",
+          "lineNumber": 514
+        },
+        {
+          "caller": "build",
+          "callee": "add_scalability",
+          "lineNumber": 515
+        },
+        {
+          "caller": "build",
+          "callee": "story.append",
+          "lineNumber": 516
+        },
+        {
+          "caller": "build",
+          "callee": "PageBreak",
+          "lineNumber": 516
+        },
+        {
+          "caller": "build",
+          "callee": "add_aws",
+          "lineNumber": 517
+        },
+        {
+          "caller": "build",
+          "callee": "add_prod",
+          "lineNumber": 518
+        },
+        {
+          "caller": "build",
+          "callee": "story.append",
+          "lineNumber": 519
+        },
+        {
+          "caller": "build",
+          "callee": "PageBreak",
+          "lineNumber": 519
+        },
+        {
+          "caller": "build",
+          "callee": "add_workflow",
+          "lineNumber": 520
+        },
+        {
+          "caller": "build",
+          "callee": "add_gotchas",
+          "lineNumber": 521
+        },
+        {
+          "caller": "build",
+          "callee": "add_cheat_sheet",
+          "lineNumber": 522
+        },
+        {
+          "caller": "build",
+          "callee": "doc.build",
+          "lineNumber": 523
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 17,
+        "functionCount": 16,
+        "classCount": 1
+      }
+    }
+  ]
+}

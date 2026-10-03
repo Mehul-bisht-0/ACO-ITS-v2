@@ -7,7 +7,7 @@
   'use strict';
 
   // ── Config ──
-  const API_BASE = 'http://localhost:8000';
+  const API_BASE = window.location.origin;
   const POLL_INTERVAL_MS = 800;   // how often we hit the API
   const INTERP_MS = 800;          // interpolation window = same as poll
   const COMM_RADIUS_M = 150;
@@ -16,6 +16,7 @@
   // ── State ──
   const state = {
     connected: false,
+    mode: 'replay', simulationStatus: 'starting', v2xEnabled: false, lastV2XEvent: 0,
     retryCount: 0,
     metaLoaded: false,
     minTime: 0, maxTime: 1000, currentTime: 0,
@@ -102,6 +103,11 @@
     dom.reconnectMsg = $('#reconnect-msg');
     
     dom.toastContainer = $('#v2v-toast-container');
+    dom.modeStatus = $('#mode-status');
+    dom.liveControls = $('#live-vehicle-controls');
+    dom.vehicleSelect = $('#vehicle-select');
+    dom.rerouteVehicleBtn = $('#reroute-vehicle-btn');
+    dom.liveMetrics = $('#live-metrics');
   }
 
   // ── Utils ──
@@ -138,7 +144,7 @@
       state.retryCount = 0;
       dom.reconnectOverlay.classList.remove('visible');
       dom.statusDot.classList.remove('offline');
-      dom.v2vStatusBadge.textContent = 'Connected';
+      dom.v2vStatusBadge.textContent = state.mode === 'live' ? (state.v2xEnabled ? 'Simulated' : 'Off') : 'Replay demo';
       dom.v2vStatusBadge.className = 'status-online';
     } else {
       state.retryCount++;
@@ -153,10 +159,15 @@
   async function fetchMeta() {
     try {
       const data = await apiGet('/api/meta');
+      state.mode = data.mode;
+      state.simulationStatus = data.status;
+      dom.liveControls.hidden = state.mode !== 'live';
+      dom.timeSlider.disabled = state.mode === 'live';
+      dom.modeStatus.textContent = state.mode === 'live' ? 'Live SUMO' : 'Historical replay';
       state.minTime = data.time_min; state.maxTime = data.time_max;
       state.xMin = data.x_min; state.xMax = data.x_max;
       state.yMin = data.y_min; state.yMax = data.y_max;
-      state.currentTime = data.time_min;
+      state.currentTime = data.time ?? data.time_min;
       state.metaLoaded = true;
 
       dom.timeSlider.min = data.time_min;
@@ -203,6 +214,32 @@
     try {
       const data = await apiGet('/api/vehicles?timestep=' + Math.floor(state.currentTime));
       const incoming = data.vehicles || [];
+      if (state.mode === 'live') {
+        state.currentTime = data.timestep;
+        state.simulationStatus = data.status;
+        state.isPlaying = data.status === 'running';
+        dom.playBtn.textContent = state.isPlaying ? '⏸ Pause' : '▶ Play';
+        dom.playBtn.disabled = ['completed', 'truncated', 'stopped', 'failed'].includes(data.status);
+        dom.modeStatus.textContent = `Live SUMO · ${data.status}`;
+        dom.timeDisplay.textContent = `T = ${state.currentTime.toFixed(1)}`;
+        dom.timeSlider.value = state.currentTime;
+        const ids = incoming.map(v => String(v.id)).sort();
+        const key = ids.join('|');
+        if (key !== state._vehicleOptions) {
+          state._vehicleOptions = key;
+          dom.vehicleSelect.replaceChildren();
+          if (!ids.length) dom.vehicleSelect.add(new Option('No active vehicles', ''));
+          for (const id of ids) dom.vehicleSelect.add(new Option(id, id));
+          if (!ids.includes(state.driverId)) state.driverId = ids[0] || null;
+          dom.vehicleSelect.value = state.driverId || '';
+        }
+        state.driverVehicle = incoming.find(v => String(v.id) === state.driverId) || null;
+        dom.rerouteVehicleBtn.disabled = !state.driverVehicle;
+        if (!state.driverVehicle) { state.instructions = []; state.driverRouteShapes = []; }
+        const metrics = data.metrics || {};
+        dom.liveMetrics.textContent = `Arrived: ${metrics.arrived ?? 0} · Reroutes: ${metrics.counters?.reroutes ?? 0} · Unfinished: ${metrics.unfinished ?? 0}`;
+        if (data.error) showToast(data.error, 'danger');
+      }
       setConnected(true);
 
       // ── Snapshot current interpolated positions as the new "from" ──
@@ -272,12 +309,14 @@
         dom.routeResult.innerHTML = `<div style="color:var(--success); font-size: 0.8rem; text-align:center; padding: 5px;">Route Acquired: ${data.total_distance_m}m ETA: ${data.total_eta_seconds}s</div>`;
         
         // Update the driver HUD with the ACO instructions
-        state.instructions = data.instructions || [];
-        state.driverId = "ACO Agent";
-        state.driverVehicle = { speed: 18, congestion: "Low", lane: "ACO Optimized Path" };
+        if (state.mode === 'replay') {
+          state.instructions = data.instructions || [];
+          state.driverId = "ACO Agent";
+          state.driverVehicle = { speed: 18, congestion: "Low", lane: "ACO Preview" };
+        }
 
         // Spawn the ACO Ghost Car at the start of the route
-        if (state.plannedRouteShapes.length > 0 && state.plannedRouteShapes[0].shape.length > 0) {
+        if (state.mode === 'replay' && state.plannedRouteShapes.length > 0 && state.plannedRouteShapes[0].shape.length > 0) {
             state.acoCar.active = true;
             state.acoCar.currentSeg = 0;
             state.acoCar.progress = 0;
@@ -297,7 +336,7 @@
       dom.routeResult.innerHTML = `<div style="color:var(--danger); font-size: 0.8rem; text-align:center; padding: 5px;">Failed to plan route</div>`;
     } finally {
       dom.planRouteBtn.disabled = false;
-      dom.planRouteBtn.textContent = 'Start Navigation';
+      dom.planRouteBtn.textContent = 'Preview Route';
     }
   }
   async function randomTrip() {
@@ -331,7 +370,7 @@
   function showToast(msg, severity) {
     const el = document.createElement('div');
     el.className = `toast ${severity}`;
-    el.innerHTML = `<strong>T=${state.currentTime.toFixed(1)}</strong>: ${msg}`;
+    el.textContent = `T=${state.currentTime.toFixed(1)}: ${msg}`;
     dom.toastContainer.appendChild(el);
     setTimeout(() => {
       el.style.animation = 'toastFade 0.3s ease-in forwards';
@@ -592,20 +631,59 @@
   }
 
   // ── Start/Events ──
+  let polling = false;
+  async function postCommand(path, body) {
+    const response = await fetch(API_BASE + path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const { request_id } = await response.json();
+    for (let attempt = 0; attempt < 50; attempt++) {
+      const record = await apiGet('/api/requests/' + request_id);
+      if (record.status !== 'pending') {
+        if (record.status === 'failed') throw new Error(record.result?.error || 'Command failed');
+        return record.result;
+      }
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    return { status: 'pending', request_id };
+  }
+
+  async function fetchV2X() {
+    const data = await apiGet('/api/v2x');
+    state.v2xEnabled = data.enabled;
+    dom.v2vStatusBadge.textContent = data.enabled ? 'Simulated' : 'Off';
+    for (const event of data.events || []) {
+      if (event.id <= state.lastV2XEvent) continue;
+      state.lastV2XEvent = event.id;
+      if (event.outcome === 'delivered' && event.type === 'TrafficEventMessage') {
+        showToast(`Congestion message: ${event.message.edge_id}`, 'warn');
+      } else if (event.outcome === 'rejected' && event.type === 'RouteRecommendationMessage') {
+        showToast(`Route message rejected: ${event.reason}`, 'warn');
+      }
+    }
+  }
+
   async function poll() {
-    if (!state.metaLoaded) { const ok = await fetchMeta(); if (!ok) return; }
-    if (!state.networkLoaded) await fetchNetworkGeometry();
-    if (state.edgesList.length === 0) await fetchEdgesList();
-    
-    await fetchVehicles();
-    await fetchDriverAdvice();
-    generateV2VAlerts();
-    renderUI();
+    if (polling) return;
+    polling = true;
+    try {
+      if (!state.metaLoaded) { const ok = await fetchMeta(); if (!ok) return; }
+      if (!state.networkLoaded) await fetchNetworkGeometry();
+      if (state.edgesList.length === 0) await fetchEdgesList();
+      await fetchVehicles();
+      await fetchDriverAdvice();
+      if (state.mode === 'live') await fetchV2X();
+      else generateV2VAlerts();
+      renderUI();
+    } catch (error) { console.warn(error.message); }
+    finally { polling = false; }
   }
 
   // Playback clock runs inside rAF so time advances at true 60fps
   function mapAnimLoop(nowMs) {
-    if (state.isPlaying && state.metaLoaded) {
+    if (state.isPlaying && state.metaLoaded && state.mode === 'replay') {
       const dt = state.lastFrameMs > 0 ? (nowMs - state.lastFrameMs) / 1000 : 0;
       state.currentTime += dt * state.speedMult;
       
@@ -667,15 +745,43 @@
   function init() {
     cacheDom();
 
-    if (dom.playBtn) dom.playBtn.addEventListener('click', () => {
-      state.isPlaying = !state.isPlaying;
-      state.lastFrameMs = 0;   // reset delta so first frame doesn't jump
-      dom.playBtn.textContent = state.isPlaying ? '⏸ Pause' : '▶ Play';
+    if (dom.playBtn) dom.playBtn.addEventListener('click', async () => {
+      if (state.mode === 'live') {
+        try {
+          await postCommand('/api/simulation/control', { action: state.isPlaying ? 'pause' : 'resume' });
+          await poll();
+        } catch (error) { showToast(error.message, 'danger'); }
+      } else {
+        state.isPlaying = !state.isPlaying;
+        state.lastFrameMs = 0;
+        dom.playBtn.textContent = state.isPlaying ? '⏸ Pause' : '▶ Play';
+      }
     });
 
     if (dom.timeSlider) dom.timeSlider.addEventListener('input', e => state.currentTime = parseFloat(e.target.value));
-    if (dom.speedSelect) dom.speedSelect.addEventListener('change', e => {
+    if (dom.speedSelect) dom.speedSelect.addEventListener('change', async e => {
       state.speedMult = parseFloat(e.target.value);
+      if (state.mode === 'live') {
+        try { await postCommand('/api/simulation/control', { action: 'speed', speed: state.speedMult }); }
+        catch (error) { showToast(error.message, 'danger'); }
+      }
+    });
+
+    dom.vehicleSelect.addEventListener('change', async e => {
+      state.driverId = e.target.value || null;
+      state.driverVehicle = state.vehicles.find(v => String(v.id) === state.driverId) || null;
+      await fetchDriverAdvice();
+      renderUI();
+    });
+    dom.rerouteVehicleBtn.addEventListener('click', async () => {
+      if (!state.driverId) return;
+      dom.rerouteVehicleBtn.disabled = true;
+      try {
+        const result = await postCommand(`/api/vehicles/${encodeURIComponent(state.driverId)}/reroute`);
+        showToast(`Reroute ${result.status}${result.reason ? ': ' + result.reason : ''}`, 'info');
+        await fetchDriverAdvice();
+      } catch (error) { showToast(error.message, 'danger'); }
+      finally { dom.rerouteVehicleBtn.disabled = !state.driverVehicle; }
     });
 
     if (dom.planRouteBtn) dom.planRouteBtn.addEventListener('click', planRoute);
@@ -694,7 +800,7 @@
 
     window.addEventListener('resize', renderMap);
     
-    mapAnimLoop();
+    requestAnimationFrame(mapAnimLoop);
     poll();
     setInterval(poll, POLL_INTERVAL_MS);
   }

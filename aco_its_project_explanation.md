@@ -1,3 +1,5 @@
+> Historical document: this describes the original CSV replay implementation. See [the v2 implementation guide](docs/v2_implementation.md) and [README](README.md) for live SUMO/TraCI architecture, setup, and measured validation. Results below are historical, not v2 performance claims.
+
 # ACO-ITS: Complete Project Explanation
 
 ## Table of Contents

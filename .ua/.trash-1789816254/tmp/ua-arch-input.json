@@ -1,0 +1,486 @@
+{
+  "fileNodes": [
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Project overview and quick-start guide for the ACO-ITS traffic optimization system, covering its bio-inspired routing and signal-control features, repository layout, setup workflow, REST API, and technology stack.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "getting-started",
+        "api-reference",
+        "project-overview"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:aco_its_project_explanation.md",
+      "type": "document",
+      "name": "aco_its_project_explanation.md",
+      "filePath": "aco_its_project_explanation.md",
+      "summary": "Detailed architecture and algorithm guide explaining the production data pipeline, component dependencies, API responsibilities, ACO and PSO execution, benchmark tradeoffs, project novelty, and operating instructions.",
+      "tags": [
+        "documentation",
+        "architecture",
+        "algorithm-guide",
+        "traffic-optimization",
+        "api-reference"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:requirements.txt",
+      "type": "document",
+      "name": "requirements.txt",
+      "filePath": "requirements.txt",
+      "summary": "Minimal Python runtime dependency list for the FastAPI server, Uvicorn hosting, Pandas and NumPy data processing, and multipart request support.",
+      "tags": [
+        "dependencies",
+        "python",
+        "backend",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.ua/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".ua/config.json",
+      "summary": "Selects English as the output language for Understand-Anything analysis artifacts.",
+      "tags": [
+        "configuration",
+        "language-setting",
+        "analysis-tooling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.ua/tmp/ua-scan-files.json",
+      "type": "config",
+      "name": "ua-scan-files.json",
+      "filePath": ".ua/tmp/ua-scan-files.json",
+      "summary": "Generated project scan inventory recording discovered files, language statistics, ignore decisions, and scanner metadata for graph construction.",
+      "tags": [
+        "configuration",
+        "file-inventory",
+        "analysis-tooling",
+        "metadata"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:config/settings.py",
+      "type": "file",
+      "name": "settings.py",
+      "filePath": "config/settings.py",
+      "summary": "Centralizes ACO, PSO, simulation, server, data-path, congestion, and speed constants used to configure the traffic optimization system.",
+      "tags": [
+        "configuration",
+        "optimization",
+        "simulation",
+        "hyperparameters"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:convert_trajectories.py",
+      "type": "file",
+      "name": "convert_trajectories.py",
+      "filePath": "convert_trajectories.py",
+      "summary": "Streams SUMO FCD trajectory XML and converts vehicle positions into a semicolon-delimited CSV while clearing parsed elements to limit memory use.",
+      "tags": [
+        "data-pipeline",
+        "xml",
+        "csv",
+        "utility"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses ElementTree iterparse and explicit element clearing to process large XML files with bounded memory."
+    },
+    {
+      "id": "file:data/.gitkeep",
+      "type": "file",
+      "name": ".gitkeep",
+      "filePath": "data/.gitkeep",
+      "summary": "Keeps the project data directory present in version control before datasets are downloaded or generated.",
+      "tags": [
+        "placeholder",
+        "data-directory",
+        "version-control"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/simulation/.gitkeep",
+      "type": "file",
+      "name": ".gitkeep",
+      "filePath": "data/simulation/.gitkeep",
+      "summary": "Keeps the SUMO simulation data directory present in version control before large simulation assets are obtained.",
+      "tags": [
+        "placeholder",
+        "simulation-data",
+        "version-control"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:data/simulation/README.txt",
+      "type": "document",
+      "name": "README.txt",
+      "filePath": "data/simulation/README.txt",
+      "summary": "Directs users to place downloaded SUMO simulation files in this directory.",
+      "tags": [
+        "documentation",
+        "simulation-data",
+        "setup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/simulation/download_data.py",
+      "type": "file",
+      "name": "download_data.py",
+      "filePath": "data/simulation/download_data.py",
+      "summary": "Downloads the shared SUMO simulation dataset folder from Google Drive into the simulation data directory.",
+      "tags": [
+        "data-pipeline",
+        "download",
+        "simulation-data",
+        "setup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/simulation/simulation.sumocfg",
+      "type": "file",
+      "name": "simulation.sumocfg",
+      "filePath": "data/simulation/simulation.sumocfg",
+      "summary": "Configures a two-hour SUMO run using the network and route XML inputs, producing trajectory, trip, and summary outputs with collision warnings.",
+      "tags": [
+        "configuration",
+        "sumo",
+        "simulation",
+        "data-generation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/algorithm_comparison.md",
+      "type": "document",
+      "name": "algorithm_comparison.md",
+      "filePath": "docs/algorithm_comparison.md",
+      "summary": "Reports a reproducible congestion-aware comparison of ACO, Dijkstra, Bellman-Ford, and A* on the SUMO network, including performance tables, charts, and ITS tradeoffs.",
+      "tags": [
+        "documentation",
+        "benchmark",
+        "routing-algorithms",
+        "performance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:docs/benchmark.py",
+      "type": "file",
+      "name": "benchmark.py",
+      "filePath": "docs/benchmark.py",
+      "summary": "Runs congestion-aware route benchmarks for ACO, Dijkstra, Bellman-Ford, and A* on real SUMO data, evaluates system-level route overlap, and renders comparison charts.",
+      "tags": [
+        "benchmark",
+        "routing-algorithms",
+        "data-analysis",
+        "visualization",
+        "simulation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:run_server.py",
+      "type": "file",
+      "name": "run_server.py",
+      "filePath": "run_server.py",
+      "summary": "Bootstraps the FastAPI application with Uvicorn after adding the project core, optimization, and configuration directories to the Python import path.",
+      "tags": [
+        "entry-point",
+        "server",
+        "fastapi",
+        "bootstrap"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/backend/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "src/backend/__init__.py",
+      "summary": "Marks the backend directory as a Python package.",
+      "tags": [
+        "entry-point",
+        "package",
+        "backend"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/backend/api/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "src/backend/api/__init__.py",
+      "summary": "Marks the backend API directory as a Python package.",
+      "tags": [
+        "entry-point",
+        "package",
+        "api"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/backend/api/main.py",
+      "type": "file",
+      "name": "main.py",
+      "filePath": "src/backend/api/main.py",
+      "summary": "Defines the FastAPI server, loads SUMO data into shared optimization services, exposes traffic and navigation endpoints, and serves the frontend dashboard.",
+      "tags": [
+        "api-handler",
+        "fastapi",
+        "navigation",
+        "traffic-optimization",
+        "service"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Uses async FastAPI route handlers around process-wide singleton service objects and static frontend mounting."
+    },
+    {
+      "id": "file:src/backend/core/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "src/backend/core/__init__.py",
+      "summary": "Marks the traffic core directory as a Python package.",
+      "tags": [
+        "entry-point",
+        "package",
+        "traffic-core"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/backend/core/driver_model.py",
+      "type": "file",
+      "name": "driver_model.py",
+      "filePath": "src/backend/core/driver_model.py",
+      "summary": "Transforms optimized edge paths into turn-by-turn driver instructions by combining road geometry, lengths, and congestion-aware travel times.",
+      "tags": [
+        "service",
+        "navigation",
+        "driver-guidance",
+        "geometry"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/backend/core/traffic_engine.py",
+      "type": "file",
+      "name": "traffic_engine.py",
+      "filePath": "src/backend/core/traffic_engine.py",
+      "summary": "Orchestrates SUMO trajectory replay, network and route ingestion, ACO route optimization, PSO signal timing, and per-timestep traffic responses.",
+      "tags": [
+        "service",
+        "traffic-simulation",
+        "optimization",
+        "data-pipeline",
+        "orchestration"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/backend/optimization/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "src/backend/optimization/__init__.py",
+      "summary": "Marks the optimization engine directory as a Python package.",
+      "tags": [
+        "entry-point",
+        "package",
+        "optimization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/backend/optimization/aco_engine.py",
+      "type": "file",
+      "name": "aco_engine.py",
+      "filePath": "src/backend/optimization/aco_engine.py",
+      "summary": "Implements congestion-aware Ant Colony Optimization over a route-derived road graph with pheromone evaporation, deposition, heuristic exploration, and route snapshots.",
+      "tags": [
+        "optimization",
+        "aco",
+        "routing",
+        "graph-algorithm",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/backend/optimization/pso_engine.py",
+      "type": "file",
+      "name": "pso_engine.py",
+      "filePath": "src/backend/optimization/pso_engine.py",
+      "summary": "Implements Particle Swarm Optimization for traffic-signal green phases using junction congestion as the fitness signal and retaining convergence history.",
+      "tags": [
+        "optimization",
+        "pso",
+        "signal-timing",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/frontend/assets/css/style.css",
+      "type": "file",
+      "name": "style.css",
+      "filePath": "src/frontend/assets/css/style.css",
+      "summary": "Defines the responsive glass-panel HUD, map overlays, navigation panels, playback controls, gauges, connection states, and animations for the driver dashboard.",
+      "tags": [
+        "component",
+        "responsive-design",
+        "dashboard",
+        "visual-styling"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/frontend/assets/js/app.js",
+      "type": "file",
+      "name": "app.js",
+      "filePath": "src/frontend/assets/js/app.js",
+      "summary": "Runs the interactive driver HUD, polling backend APIs, interpolating vehicle motion, rendering the road network on canvas, planning routes, and managing playback and connection state.",
+      "tags": [
+        "component",
+        "event-handler",
+        "api-client",
+        "canvas-rendering",
+        "dashboard"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Encapsulates all browser state and behavior in a strict-mode IIFE with requestAnimationFrame rendering."
+    },
+    {
+      "id": "file:src/frontend/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "src/frontend/index.html",
+      "summary": "Provides the single-page driver navigation dashboard structure with canvas map, route planner, turn guidance, map controls, congestion gauge, playback controls, and reconnect overlay.",
+      "tags": [
+        "component",
+        "dashboard",
+        "navigation",
+        "markup"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tmp/pdfs/build_study_guide.py",
+      "type": "file",
+      "name": "build_study_guide.py",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "summary": "Builds a styled PDF interview study guide for the codebase using ReportLab, including architecture diagrams, deployment flows, tables, and operational guidance.",
+      "tags": [
+        "documentation",
+        "pdf-generation",
+        "visualization",
+        "reporting",
+        "utility"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "importEdges": [],
+  "allEdges": [
+    {
+      "source": "document:README.md",
+      "target": "document:requirements.txt",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:aco_its_project_explanation.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:aco_its_project_explanation.md",
+      "target": "document:requirements.txt",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:data/simulation/README.txt",
+      "target": "file:data/simulation/simulation.sumocfg",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/algorithm_comparison.md",
+      "target": "file:docs/benchmark.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "file:src/backend/core/driver_model.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "file:src/backend/core/traffic_engine.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/backend/core/traffic_engine.py",
+      "target": "file:src/backend/optimization/aco_engine.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/backend/core/traffic_engine.py",
+      "target": "file:src/backend/optimization/pso_engine.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/frontend/index.html",
+      "target": "file:src/frontend/assets/css/style.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/frontend/index.html",
+      "target": "file:src/frontend/assets/js/app.js",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/frontend/assets/js/app.js",
+      "target": "file:src/backend/api/main.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

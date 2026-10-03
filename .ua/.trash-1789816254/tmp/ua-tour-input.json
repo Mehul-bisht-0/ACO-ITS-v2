@@ -1,0 +1,2165 @@
+{
+  "nodes": [
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Project overview and quick-start guide for the ACO-ITS traffic optimization system, covering its bio-inspired routing and signal-control features, repository layout, setup workflow, REST API, and technology stack.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "getting-started",
+        "api-reference",
+        "project-overview"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:aco_its_project_explanation.md",
+      "type": "document",
+      "name": "aco_its_project_explanation.md",
+      "filePath": "aco_its_project_explanation.md",
+      "summary": "Detailed architecture and algorithm guide explaining the production data pipeline, component dependencies, API responsibilities, ACO and PSO execution, benchmark tradeoffs, project novelty, and operating instructions.",
+      "tags": [
+        "documentation",
+        "architecture",
+        "algorithm-guide",
+        "traffic-optimization",
+        "api-reference"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:requirements.txt",
+      "type": "document",
+      "name": "requirements.txt",
+      "filePath": "requirements.txt",
+      "summary": "Minimal Python runtime dependency list for the FastAPI server, Uvicorn hosting, Pandas and NumPy data processing, and multipart request support.",
+      "tags": [
+        "dependencies",
+        "python",
+        "backend",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.ua/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".ua/config.json",
+      "summary": "Selects English as the output language for Understand-Anything analysis artifacts.",
+      "tags": [
+        "configuration",
+        "language-setting",
+        "analysis-tooling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.ua/tmp/ua-scan-files.json",
+      "type": "config",
+      "name": "ua-scan-files.json",
+      "filePath": ".ua/tmp/ua-scan-files.json",
+      "summary": "Generated project scan inventory recording discovered files, language statistics, ignore decisions, and scanner metadata for graph construction.",
+      "tags": [
+        "configuration",
+        "file-inventory",
+        "analysis-tooling",
+        "metadata"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:config/settings.py",
+      "type": "file",
+      "name": "settings.py",
+      "filePath": "config/settings.py",
+      "summary": "Centralizes ACO, PSO, simulation, server, data-path, congestion, and speed constants used to configure the traffic optimization system.",
+      "tags": [
+        "configuration",
+        "optimization",
+        "simulation",
+        "hyperparameters"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:convert_trajectories.py",
+      "type": "file",
+      "name": "convert_trajectories.py",
+      "filePath": "convert_trajectories.py",
+      "summary": "Streams SUMO FCD trajectory XML and converts vehicle positions into a semicolon-delimited CSV while clearing parsed elements to limit memory use.",
+      "tags": [
+        "data-pipeline",
+        "xml",
+        "csv",
+        "utility"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses ElementTree iterparse and explicit element clearing to process large XML files with bounded memory."
+    },
+    {
+      "id": "function:convert_trajectories.py:convert",
+      "type": "function",
+      "name": "convert",
+      "filePath": "convert_trajectories.py",
+      "lineRange": [
+        6,
+        42
+      ],
+      "summary": "Incrementally parses SUMO trajectory XML and writes timestamped vehicle coordinates, lane, and speed records to semicolon-delimited CSV.",
+      "tags": [
+        "data-pipeline",
+        "conversion",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data/.gitkeep",
+      "type": "file",
+      "name": ".gitkeep",
+      "filePath": "data/.gitkeep",
+      "summary": "Keeps the project data directory present in version control before datasets are downloaded or generated.",
+      "tags": [
+        "placeholder",
+        "data-directory",
+        "version-control"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/simulation/.gitkeep",
+      "type": "file",
+      "name": ".gitkeep",
+      "filePath": "data/simulation/.gitkeep",
+      "summary": "Keeps the SUMO simulation data directory present in version control before large simulation assets are obtained.",
+      "tags": [
+        "placeholder",
+        "simulation-data",
+        "version-control"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:data/simulation/README.txt",
+      "type": "document",
+      "name": "README.txt",
+      "filePath": "data/simulation/README.txt",
+      "summary": "Directs users to place downloaded SUMO simulation files in this directory.",
+      "tags": [
+        "documentation",
+        "simulation-data",
+        "setup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/simulation/download_data.py",
+      "type": "file",
+      "name": "download_data.py",
+      "filePath": "data/simulation/download_data.py",
+      "summary": "Downloads the shared SUMO simulation dataset folder from Google Drive into the simulation data directory.",
+      "tags": [
+        "data-pipeline",
+        "download",
+        "simulation-data",
+        "setup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/simulation/simulation.sumocfg",
+      "type": "file",
+      "name": "simulation.sumocfg",
+      "filePath": "data/simulation/simulation.sumocfg",
+      "summary": "Configures a two-hour SUMO run using the network and route XML inputs, producing trajectory, trip, and summary outputs with collision warnings.",
+      "tags": [
+        "configuration",
+        "sumo",
+        "simulation",
+        "data-generation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/algorithm_comparison.md",
+      "type": "document",
+      "name": "algorithm_comparison.md",
+      "filePath": "docs/algorithm_comparison.md",
+      "summary": "Reports a reproducible congestion-aware comparison of ACO, Dijkstra, Bellman-Ford, and A* on the SUMO network, including performance tables, charts, and ITS tradeoffs.",
+      "tags": [
+        "documentation",
+        "benchmark",
+        "routing-algorithms",
+        "performance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:docs/benchmark.py",
+      "type": "file",
+      "name": "benchmark.py",
+      "filePath": "docs/benchmark.py",
+      "summary": "Runs congestion-aware route benchmarks for ACO, Dijkstra, Bellman-Ford, and A* on real SUMO data, evaluates system-level route overlap, and renders comparison charts.",
+      "tags": [
+        "benchmark",
+        "routing-algorithms",
+        "data-analysis",
+        "visualization",
+        "simulation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:docs/benchmark.py:load_network",
+      "type": "function",
+      "name": "load_network",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        47,
+        66
+      ],
+      "summary": "Parses SUMO network XML into edge lengths and geometric centroids used by routing algorithms.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:docs/benchmark.py:load_routes",
+      "type": "function",
+      "name": "load_routes",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        68,
+        80
+      ],
+      "summary": "Parses vehicle routes into directed edge adjacency and a collection of valid historical routes.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:load_congestion",
+      "type": "function",
+      "name": "load_congestion",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        82,
+        96
+      ],
+      "summary": "Samples real trajectory timesteps and aggregates vehicles per road edge into congestion snapshots.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:docs/benchmark.py:tt",
+      "type": "function",
+      "name": "tt",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        100,
+        108
+      ],
+      "summary": "Calculates edge travel time from length and a quadratic congestion penalty.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:dijkstra",
+      "type": "function",
+      "name": "dijkstra",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        110,
+        124
+      ],
+      "summary": "Finds a minimum congestion-weighted path with heap-based Dijkstra search.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:docs/benchmark.py:bellman_ford",
+      "type": "function",
+      "name": "bellman_ford",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        126,
+        145
+      ],
+      "summary": "Restricts the reachable subgraph, relaxes its edges, and reconstructs a congestion-weighted Bellman-Ford path.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:docs/benchmark.py:astar",
+      "type": "function",
+      "name": "astar",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        147,
+        163
+      ],
+      "summary": "Finds a congestion-weighted route using Euclidean travel-time estimates as the A* heuristic.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:docs/benchmark.py:_bfs_path",
+      "type": "function",
+      "name": "_bfs_path",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        165,
+        176
+      ],
+      "summary": "Finds any reachable path with bounded breadth-first search to seed ACO pheromone.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:aco_solve",
+      "type": "function",
+      "name": "aco_solve",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        178,
+        239
+      ],
+      "summary": "Runs an independently initialized, BFS-seeded ant colony search with evaporation, backtracking, and elite reinforcement.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:docs/benchmark.py:aco_solve_shared",
+      "type": "function",
+      "name": "aco_solve_shared",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        241,
+        297
+      ],
+      "summary": "Runs ACO while retaining a shared pheromone map across origin-destination queries to accumulate routing knowledge.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:docs/benchmark.py:run_benchmark",
+      "type": "function",
+      "name": "run_benchmark",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        299,
+        354
+      ],
+      "summary": "Times four routing algorithms over real origin-destination pairs and evaluates their aggregate congestion impact when routes overlap.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:docs/benchmark.py:save",
+      "type": "function",
+      "name": "save",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        358,
+        360
+      ],
+      "summary": "Writes a Matplotlib figure to the benchmark figures directory and closes it.",
+      "tags": [
+        "visualization",
+        "benchmark",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_bar",
+      "type": "function",
+      "name": "chart_bar",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        362,
+        374
+      ],
+      "summary": "Renders a bar chart with dispersion error bars for a selected benchmark metric.",
+      "tags": [
+        "visualization",
+        "benchmark",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_box",
+      "type": "function",
+      "name": "chart_box",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        376,
+        385
+      ],
+      "summary": "Renders per-algorithm box plots for a selected benchmark metric.",
+      "tags": [
+        "visualization",
+        "benchmark",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_scatter",
+      "type": "function",
+      "name": "chart_scatter",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        387,
+        395
+      ],
+      "summary": "Plots execution time against congestion-aware path cost for each routing algorithm.",
+      "tags": [
+        "visualization",
+        "benchmark",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_gap",
+      "type": "function",
+      "name": "chart_gap",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        397,
+        410
+      ],
+      "summary": "Visualizes ACO path-cost overhead relative to Dijkstra for each origin-destination pair.",
+      "tags": [
+        "visualization",
+        "benchmark",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_success",
+      "type": "function",
+      "name": "chart_success",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        412,
+        421
+      ],
+      "summary": "Charts the percentage of origin-destination pairs solved by each algorithm.",
+      "tags": [
+        "visualization",
+        "benchmark",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_summary",
+      "type": "function",
+      "name": "chart_summary",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        423,
+        445
+      ],
+      "summary": "Renders a styled table summarizing timing, cost, path length, and success metrics.",
+      "tags": [
+        "visualization",
+        "benchmark",
+        "reporting"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:docs/benchmark.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        449,
+        488
+      ],
+      "summary": "Loads benchmark inputs, selects reproducible origin-destination pairs, runs comparisons, prints results, and generates all charts.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:run_server.py",
+      "type": "file",
+      "name": "run_server.py",
+      "filePath": "run_server.py",
+      "summary": "Bootstraps the FastAPI application with Uvicorn after adding the project core, optimization, and configuration directories to the Python import path.",
+      "tags": [
+        "entry-point",
+        "server",
+        "fastapi",
+        "bootstrap"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/backend/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "src/backend/__init__.py",
+      "summary": "Marks the backend directory as a Python package.",
+      "tags": [
+        "entry-point",
+        "package",
+        "backend"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/backend/api/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "src/backend/api/__init__.py",
+      "summary": "Marks the backend API directory as a Python package.",
+      "tags": [
+        "entry-point",
+        "package",
+        "api"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/backend/api/main.py",
+      "type": "file",
+      "name": "main.py",
+      "filePath": "src/backend/api/main.py",
+      "summary": "Defines the FastAPI server, loads SUMO data into shared optimization services, exposes traffic and navigation endpoints, and serves the frontend dashboard.",
+      "tags": [
+        "api-handler",
+        "fastapi",
+        "navigation",
+        "traffic-optimization",
+        "service"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Uses async FastAPI route handlers around process-wide singleton service objects and static frontend mounting."
+    },
+    {
+      "id": "function:src/backend/api/main.py:load_data",
+      "type": "function",
+      "name": "load_data",
+      "filePath": "src/backend/api/main.py",
+      "lineRange": [
+        47,
+        70
+      ],
+      "summary": "Loads trajectories, network geometry, and historical routes at server startup, then publishes simulation bounds through shared state.",
+      "tags": [
+        "api-handler",
+        "fastapi",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/backend/api/main.py:get_meta",
+      "type": "function",
+      "name": "get_meta",
+      "filePath": "src/backend/api/main.py",
+      "lineRange": [
+        73,
+        85
+      ],
+      "summary": "Returns loaded simulation time bounds and map coordinate extents for frontend initialization.",
+      "tags": [
+        "api-handler",
+        "fastapi",
+        "service"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/backend/api/main.py:get_vehicles",
+      "type": "function",
+      "name": "get_vehicles",
+      "filePath": "src/backend/api/main.py",
+      "lineRange": [
+        88,
+        100
+      ],
+      "summary": "Returns formatted vehicle states at the simulation timestep nearest the requested value.",
+      "tags": [
+        "api-handler",
+        "fastapi",
+        "service"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/backend/api/main.py:get_optimization",
+      "type": "function",
+      "name": "get_optimization",
+      "filePath": "src/backend/api/main.py",
+      "lineRange": [
+        103,
+        111
+      ],
+      "summary": "Runs the combined ACO and PSO optimization cycle for a requested timestep.",
+      "tags": [
+        "api-handler",
+        "fastapi",
+        "service"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/backend/api/main.py:get_driver_advice",
+      "type": "function",
+      "name": "get_driver_advice",
+      "filePath": "src/backend/api/main.py",
+      "lineRange": [
+        115,
+        172
+      ],
+      "summary": "Finds a vehicle, optimizes its remaining route when possible, and returns turn-by-turn guidance with a historical-route fallback.",
+      "tags": [
+        "api-handler",
+        "fastapi",
+        "service"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/backend/api/main.py:get_edges",
+      "type": "function",
+      "name": "get_edges",
+      "filePath": "src/backend/api/main.py",
+      "lineRange": [
+        176,
+        181
+      ],
+      "summary": "Returns sorted non-internal network edge identifiers for route-planner selection.",
+      "tags": [
+        "api-handler",
+        "fastapi",
+        "service"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/backend/api/main.py:get_random_trip",
+      "type": "function",
+      "name": "get_random_trip",
+      "filePath": "src/backend/api/main.py",
+      "lineRange": [
+        185,
+        199
+      ],
+      "summary": "Selects a connected origin-destination pair from historical routes.",
+      "tags": [
+        "api-handler",
+        "fastapi",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/backend/api/main.py:get_network_geometry",
+      "type": "function",
+      "name": "get_network_geometry",
+      "filePath": "src/backend/api/main.py",
+      "lineRange": [
+        203,
+        226
+      ],
+      "summary": "Serializes non-internal road polylines, lengths, and map bounds for canvas rendering.",
+      "tags": [
+        "api-handler",
+        "fastapi",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/backend/api/main.py:get_route_plan",
+      "type": "function",
+      "name": "get_route_plan",
+      "filePath": "src/backend/api/main.py",
+      "lineRange": [
+        230,
+        309
+      ],
+      "summary": "Validates an origin and destination, applies current congestion, searches for an ACO route, and returns guidance plus per-edge metrics.",
+      "tags": [
+        "api-handler",
+        "fastapi",
+        "service"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/backend/api/main.py:get_pheromones",
+      "type": "function",
+      "name": "get_pheromones",
+      "filePath": "src/backend/api/main.py",
+      "lineRange": [
+        313,
+        315
+      ],
+      "summary": "Returns the strongest current ACO pheromone changes for visualization.",
+      "tags": [
+        "api-handler",
+        "fastapi",
+        "service"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/backend/api/main.py:get_convergence",
+      "type": "function",
+      "name": "get_convergence",
+      "filePath": "src/backend/api/main.py",
+      "lineRange": [
+        319,
+        325
+      ],
+      "summary": "Returns PSO fitness history and the current finite convergence score.",
+      "tags": [
+        "api-handler",
+        "fastapi",
+        "service"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/backend/api/main.py:SimData",
+      "type": "class",
+      "name": "SimData",
+      "filePath": "src/backend/api/main.py",
+      "lineRange": [
+        36,
+        40
+      ],
+      "summary": "Stores process-wide trajectory availability, time bounds, and coordinate bounds shared by API handlers.",
+      "tags": [
+        "data-model",
+        "simulation-state",
+        "singleton"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/backend/core/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "src/backend/core/__init__.py",
+      "summary": "Marks the traffic core directory as a Python package.",
+      "tags": [
+        "entry-point",
+        "package",
+        "traffic-core"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/backend/core/driver_model.py",
+      "type": "file",
+      "name": "driver_model.py",
+      "filePath": "src/backend/core/driver_model.py",
+      "summary": "Transforms optimized edge paths into turn-by-turn driver instructions by combining road geometry, lengths, and congestion-aware travel times.",
+      "tags": [
+        "service",
+        "navigation",
+        "driver-guidance",
+        "geometry"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/backend/core/driver_model.py:DriverModel",
+      "type": "class",
+      "name": "DriverModel",
+      "filePath": "src/backend/core/driver_model.py",
+      "lineRange": [
+        3,
+        79
+      ],
+      "summary": "Generates turn-by-turn instructions and classifies turns from consecutive road-edge geometry vectors.",
+      "tags": [
+        "service",
+        "navigation",
+        "geometry"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/backend/core/traffic_engine.py",
+      "type": "file",
+      "name": "traffic_engine.py",
+      "filePath": "src/backend/core/traffic_engine.py",
+      "summary": "Orchestrates SUMO trajectory replay, network and route ingestion, ACO route optimization, PSO signal timing, and per-timestep traffic responses.",
+      "tags": [
+        "service",
+        "traffic-simulation",
+        "optimization",
+        "data-pipeline",
+        "orchestration"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/backend/core/traffic_engine.py:TrafficEngine",
+      "type": "class",
+      "name": "TrafficEngine",
+      "filePath": "src/backend/core/traffic_engine.py",
+      "lineRange": [
+        17,
+        272
+      ],
+      "summary": "Coordinates simulation datasets, road topology, current vehicle states, and the ACO and PSO engines used for live optimization.",
+      "tags": [
+        "service",
+        "orchestration",
+        "traffic-simulation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/backend/optimization/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "src/backend/optimization/__init__.py",
+      "summary": "Marks the optimization engine directory as a Python package.",
+      "tags": [
+        "entry-point",
+        "package",
+        "optimization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/backend/optimization/aco_engine.py",
+      "type": "file",
+      "name": "aco_engine.py",
+      "filePath": "src/backend/optimization/aco_engine.py",
+      "summary": "Implements congestion-aware Ant Colony Optimization over a route-derived road graph with pheromone evaporation, deposition, heuristic exploration, and route snapshots.",
+      "tags": [
+        "optimization",
+        "aco",
+        "routing",
+        "graph-algorithm",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/backend/optimization/aco_engine.py:ACOEngine",
+      "type": "class",
+      "name": "ACOEngine",
+      "filePath": "src/backend/optimization/aco_engine.py",
+      "lineRange": [
+        20,
+        169
+      ],
+      "summary": "Maintains the road graph, congestion, pheromone state, and probabilistic ant search used to optimize routes.",
+      "tags": [
+        "optimization",
+        "aco",
+        "graph-algorithm"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/backend/optimization/pso_engine.py",
+      "type": "file",
+      "name": "pso_engine.py",
+      "filePath": "src/backend/optimization/pso_engine.py",
+      "summary": "Implements Particle Swarm Optimization for traffic-signal green phases using junction congestion as the fitness signal and retaining convergence history.",
+      "tags": [
+        "optimization",
+        "pso",
+        "signal-timing",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/backend/optimization/pso_engine.py:PSOEngine",
+      "type": "class",
+      "name": "PSOEngine",
+      "filePath": "src/backend/optimization/pso_engine.py",
+      "lineRange": [
+        20,
+        130
+      ],
+      "summary": "Maintains the signal-timing swarm, personal and global optima, junction congestion, and convergence history.",
+      "tags": [
+        "optimization",
+        "pso",
+        "signal-timing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/frontend/assets/css/style.css",
+      "type": "file",
+      "name": "style.css",
+      "filePath": "src/frontend/assets/css/style.css",
+      "summary": "Defines the responsive glass-panel HUD, map overlays, navigation panels, playback controls, gauges, connection states, and animations for the driver dashboard.",
+      "tags": [
+        "component",
+        "responsive-design",
+        "dashboard",
+        "visual-styling"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/frontend/assets/js/app.js",
+      "type": "file",
+      "name": "app.js",
+      "filePath": "src/frontend/assets/js/app.js",
+      "summary": "Runs the interactive driver HUD, polling backend APIs, interpolating vehicle motion, rendering the road network on canvas, planning routes, and managing playback and connection state.",
+      "tags": [
+        "component",
+        "event-handler",
+        "api-client",
+        "canvas-rendering",
+        "dashboard"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Encapsulates all browser state and behavior in a strict-mode IIFE with requestAnimationFrame rendering."
+    },
+    {
+      "id": "file:src/frontend/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "src/frontend/index.html",
+      "summary": "Provides the single-page driver navigation dashboard structure with canvas map, route planner, turn guidance, map controls, congestion gauge, playback controls, and reconnect overlay.",
+      "tags": [
+        "component",
+        "dashboard",
+        "navigation",
+        "markup"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tmp/pdfs/build_study_guide.py",
+      "type": "file",
+      "name": "build_study_guide.py",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "summary": "Builds a styled PDF interview study guide for the codebase using ReportLab, including architecture diagrams, deployment flows, tables, and operational guidance.",
+      "tags": [
+        "documentation",
+        "pdf-generation",
+        "visualization",
+        "reporting",
+        "utility"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:P",
+      "type": "function",
+      "name": "P",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        110,
+        111
+      ],
+      "summary": "Creates a ReportLab paragraph using a named project style.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:bullet",
+      "type": "function",
+      "name": "bullet",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        114,
+        115
+      ],
+      "summary": "Creates a compact bullet paragraph for study-guide lists.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:section",
+      "type": "function",
+      "name": "section",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        118,
+        121
+      ],
+      "summary": "Creates a section heading, divider, and spacing block for the PDF.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:mini_table",
+      "type": "function",
+      "name": "mini_table",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        124,
+        147
+      ],
+      "summary": "Builds a compact, optionally headed ReportLab table with consistent borders, padding, and typography.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:header_footer",
+      "type": "function",
+      "name": "header_footer",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        306,
+        312
+      ],
+      "summary": "Draws recurring page header and footer content on each PDF page.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:add_title",
+      "type": "function",
+      "name": "add_title",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        315,
+        335
+      ],
+      "summary": "Adds the study guide title page and high-level project framing.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:add_overview",
+      "type": "function",
+      "name": "add_overview",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        338,
+        350
+      ],
+      "summary": "Adds project overview and problem-definition content to the document story.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:add_architecture",
+      "type": "function",
+      "name": "add_architecture",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        353,
+        374
+      ],
+      "summary": "Adds architecture explanation and diagrams for the traffic optimization system.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:add_stack",
+      "type": "function",
+      "name": "add_stack",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        377,
+        387
+      ],
+      "summary": "Adds a concise technology-stack reference section.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:add_scalability",
+      "type": "function",
+      "name": "add_scalability",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        390,
+        403
+      ],
+      "summary": "Adds scalability analysis and operational scaling recommendations.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:add_aws",
+      "type": "function",
+      "name": "add_aws",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        406,
+        421
+      ],
+      "summary": "Adds an AWS deployment architecture section and supporting diagram.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:add_prod",
+      "type": "function",
+      "name": "add_prod",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        424,
+        437
+      ],
+      "summary": "Adds production-readiness concerns, controls, and deployment guidance.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:add_workflow",
+      "type": "function",
+      "name": "add_workflow",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        440,
+        445
+      ],
+      "summary": "Adds an end-to-end request and optimization workflow section.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:add_gotchas",
+      "type": "function",
+      "name": "add_gotchas",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        448,
+        473
+      ],
+      "summary": "Adds implementation pitfalls and interview discussion points.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:add_cheat_sheet",
+      "type": "function",
+      "name": "add_cheat_sheet",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        476,
+        494
+      ],
+      "summary": "Adds a condensed interview cheat sheet of key concepts and facts.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tmp/pdfs/build_study_guide.py:build",
+      "type": "function",
+      "name": "build",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        497,
+        523
+      ],
+      "summary": "Assembles all study-guide sections and renders the final PDF artifact.",
+      "tags": [
+        "pdf-generation",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:tmp/pdfs/build_study_guide.py:Diagram",
+      "type": "class",
+      "name": "Diagram",
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "lineRange": [
+        150,
+        303
+      ],
+      "summary": "Custom ReportLab flowable that renders labeled architecture, sequence, cloud, and deployment diagrams.",
+      "tags": [
+        "pdf-generation",
+        "visualization",
+        "component"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:README.md",
+      "target": "document:requirements.txt",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:aco_its_project_explanation.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:aco_its_project_explanation.md",
+      "target": "document:requirements.txt",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:convert_trajectories.py",
+      "target": "function:convert_trajectories.py:convert",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:convert_trajectories.py",
+      "target": "function:convert_trajectories.py:convert",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:load_network",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:load_network",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:load_routes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:load_routes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:load_congestion",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:load_congestion",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:tt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:tt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:dijkstra",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:dijkstra",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:bellman_ford",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:bellman_ford",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:astar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:astar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:_bfs_path",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:_bfs_path",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:aco_solve",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:aco_solve",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:aco_solve_shared",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:aco_solve_shared",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:run_benchmark",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:run_benchmark",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:save",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:save",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_bar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_bar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_box",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_box",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_scatter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_scatter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_gap",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_gap",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_success",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_summary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_summary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "document:data/simulation/README.txt",
+      "target": "file:data/simulation/simulation.sumocfg",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/algorithm_comparison.md",
+      "target": "file:docs/benchmark.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:load_data",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:load_data",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_meta",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_meta",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_vehicles",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_vehicles",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_optimization",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_optimization",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_driver_advice",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_driver_advice",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_edges",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_edges",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_random_trip",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_random_trip",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_network_geometry",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_network_geometry",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_route_plan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_route_plan",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_pheromones",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_pheromones",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_convergence",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "function:src/backend/api/main.py:get_convergence",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "class:src/backend/api/main.py:SimData",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "class:src/backend/api/main.py:SimData",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/core/driver_model.py",
+      "target": "class:src/backend/core/driver_model.py:DriverModel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/core/driver_model.py",
+      "target": "class:src/backend/core/driver_model.py:DriverModel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/core/traffic_engine.py",
+      "target": "class:src/backend/core/traffic_engine.py:TrafficEngine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/core/traffic_engine.py",
+      "target": "class:src/backend/core/traffic_engine.py:TrafficEngine",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/optimization/aco_engine.py",
+      "target": "class:src/backend/optimization/aco_engine.py:ACOEngine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/optimization/aco_engine.py",
+      "target": "class:src/backend/optimization/aco_engine.py:ACOEngine",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/optimization/pso_engine.py",
+      "target": "class:src/backend/optimization/pso_engine.py:PSOEngine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/backend/optimization/pso_engine.py",
+      "target": "class:src/backend/optimization/pso_engine.py:PSOEngine",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:P",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:P",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:bullet",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:bullet",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:section",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:section",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:mini_table",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:mini_table",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:header_footer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:header_footer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_title",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_title",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_overview",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_overview",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_architecture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_architecture",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_stack",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_stack",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_scalability",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_scalability",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_aws",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_aws",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_prod",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_prod",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_workflow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_workflow",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_gotchas",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_gotchas",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_cheat_sheet",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:add_cheat_sheet",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:build",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "function:tmp/pdfs/build_study_guide.py:build",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "class:tmp/pdfs/build_study_guide.py:Diagram",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tmp/pdfs/build_study_guide.py",
+      "target": "class:tmp/pdfs/build_study_guide.py:Diagram",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "file:src/backend/core/driver_model.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/backend/api/main.py",
+      "target": "file:src/backend/core/traffic_engine.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/backend/core/traffic_engine.py",
+      "target": "file:src/backend/optimization/aco_engine.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/backend/core/traffic_engine.py",
+      "target": "file:src/backend/optimization/pso_engine.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/frontend/index.html",
+      "target": "file:src/frontend/assets/css/style.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/frontend/index.html",
+      "target": "file:src/frontend/assets/js/app.js",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/frontend/assets/js/app.js",
+      "target": "file:src/backend/api/main.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:api",
+      "name": "API and Application Entry Layer",
+      "description": "Bootstraps the Uvicorn-hosted FastAPI application and exposes traffic, navigation, optimization, and dashboard endpoints."
+    },
+    {
+      "id": "layer:service",
+      "name": "Traffic Service Layer",
+      "description": "Coordinates SUMO traffic replay and converts optimized road paths into congestion-aware driver guidance."
+    },
+    {
+      "id": "layer:optimization",
+      "name": "Optimization Engine Layer",
+      "description": "Implements the ACO routing and PSO signal-timing algorithms used to optimize live traffic conditions."
+    },
+    {
+      "id": "layer:ui",
+      "name": "Driver Dashboard Layer",
+      "description": "Provides the responsive browser dashboard, canvas map, route-planning controls, live API polling, and driver guidance presentation."
+    },
+    {
+      "id": "layer:data",
+      "name": "Simulation Data Layer",
+      "description": "Acquires, preserves, configures, and transforms SUMO simulation datasets and generated vehicle trajectories."
+    },
+    {
+      "id": "layer:config",
+      "name": "Configuration and Tooling Layer",
+      "description": "Defines runtime dependencies, optimization and simulation parameters, and metadata used by the repository analysis tooling."
+    },
+    {
+      "id": "layer:documentation",
+      "name": "Documentation and Evaluation Layer",
+      "description": "Explains the system architecture and algorithms, benchmarks routing strategies on SUMO data, and produces supporting study material."
+    }
+  ]
+}

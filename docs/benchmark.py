@@ -1,8 +1,8 @@
 """
-Algorithm Comparison Benchmark (Congestion-Aware)
+Historical Algorithm Comparison (Modeled Congestion Costs)
 ==================================================
-Compares ACO vs Dijkstra vs Bellman-Ford vs A* using REAL congestion
-data from the 881MB trajectories_full.csv dataset.
+Offline comparison using recorded counts and a modeled cost function.
+This does not measure trips driven under live controller recommendations.
 
 Usage:  python docs/benchmark.py
 Output: docs/figures/*.png
@@ -19,6 +19,8 @@ import matplotlib.patches as mpatches
 
 # ── Paths ──
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from src.backend.network.graph_builder import build_network
 NET_PATH = os.path.join(ROOT, 'data', 'simulation', 'network.net.xml')
 ROUTES_PATH = os.path.join(ROOT, 'data', 'simulation', 'routes.rou.xml')
 TRAJ_PATH = os.path.join(ROOT, 'data', 'simulation', 'trajectories_full.csv')
@@ -45,39 +47,31 @@ random.seed(SEED); np.random.seed(SEED)
 # ═══════════════════ DATA LOADING ═══════════════════
 
 def load_network(path):
-    print("Loading network XML...")
-    tree = ET.parse(path); root = tree.getroot()
-    lengths, centroids = {}, {}
-    for edge in root.findall('edge'):
-        eid = edge.get('id', '')
-        if eid.startswith(':'): continue
-        for lane in edge.findall('lane'):
-            lengths[eid] = float(lane.get('length', 100.0))
-            pts = []
-            for c in lane.get('shape', '').split():
-                p = c.split(',')
-                if len(p) >= 2:
-                    try: pts.append((float(p[0]), float(p[1])))
-                    except: pass
-            if pts:
-                centroids[eid] = (sum(p[0] for p in pts)/len(pts), sum(p[1] for p in pts)/len(pts))
-            break
+    print("Loading legal SUMO passenger network...")
+    network = build_network(path)
+    lengths = {edge: road.length for edge, road in network.roads.items()}
+    centroids = {edge: (sum(p[0] for p in road.shape) / len(road.shape),
+                        sum(p[1] for p in road.shape) / len(road.shape))
+                 for edge, road in network.roads.items() if road.shape}
     print(f"  {len(lengths)} edges loaded.")
     return lengths, centroids
 
+
 def load_routes(path, lengths):
-    print("Loading routes XML...")
-    tree = ET.parse(path); root = tree.getroot()
-    graph = defaultdict(set); routes = []
-    for v in root.findall('vehicle'):
-        r = v.find('route')
-        if r is None: continue
-        edges = [e for e in r.get('edges', '').split() if e in lengths]
-        if len(edges) < 2: continue
-        routes.append(edges)
-        for i in range(len(edges)-1): graph[edges[i]].add(edges[i+1])
-    print(f"  {len(routes)} routes, {len(graph)} graph nodes.")
+    # Routes provide OD samples; the graph always comes from legal .net.xml connections.
+    network = build_network(NET_PATH)
+    graph = {edge: set(neighbors) for edge, neighbors in network.adjacency.items()}
+    root = ET.parse(path).getroot()
+    named = {r.get('id'): r.get('edges', '').split() for r in root.findall('route')}
+    routes = []
+    for vehicle in root.findall('vehicle'):
+        route = vehicle.find('route')
+        edges = route.get('edges', '').split() if route is not None else named.get(vehicle.get('route'), [])
+        if len(edges) >= 2 and all(edge in lengths for edge in edges):
+            routes.append(edges)
+    print(f"  {len(routes)} OD samples, {len(graph)} legal graph nodes.")
     return graph, routes
+
 
 def load_congestion(path):
     """Load real congestion from trajectories CSV — vehicles per edge."""

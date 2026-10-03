@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 28,
+  "totalBatches": 2,
+  "exportsByPath": {
+    "config/settings.py": [],
+    "convert_trajectories.py": [
+      "convert"
+    ],
+    "data/.gitkeep": [],
+    "data/simulation/.gitkeep": [],
+    "data/simulation/download_data.py": [],
+    "data/simulation/simulation.sumocfg": [],
+    "docs/benchmark.py": [
+      "load_network",
+      "load_routes",
+      "load_congestion",
+      "tt",
+      "dijkstra",
+      "bellman_ford",
+      "astar",
+      "_bfs_path",
+      "aco_solve",
+      "aco_solve_shared",
+      "run_benchmark",
+      "save",
+      "chart_bar",
+      "chart_box",
+      "chart_scatter",
+      "chart_gap",
+      "chart_success",
+      "chart_summary",
+      "main"
+    ],
+    "run_server.py": [],
+    "src/backend/__init__.py": [],
+    "src/backend/api/__init__.py": [],
+    "src/backend/api/main.py": [
+      "SimData",
+      "load_data",
+      "get_meta",
+      "get_vehicles",
+      "get_optimization",
+      "get_driver_advice",
+      "get_edges",
+      "get_random_trip",
+      "get_network_geometry",
+      "get_route_plan",
+      "get_pheromones",
+      "get_convergence"
+    ],
+    "src/backend/core/__init__.py": [],
+    "src/backend/core/driver_model.py": [
+      "DriverModel"
+    ],
+    "src/backend/core/traffic_engine.py": [
+      "TrafficEngine"
+    ],
+    "src/backend/optimization/__init__.py": [],
+    "src/backend/optimization/aco_engine.py": [
+      "ACOEngine"
+    ],
+    "src/backend/optimization/pso_engine.py": [
+      "PSOEngine"
+    ],
+    "src/frontend/assets/js/app.js": [],
+    "tmp/pdfs/build_study_guide.py": [
+      "P",
+      "bullet",
+      "section",
+      "mini_table",
+      "Diagram",
+      "header_footer",
+      "add_title",
+      "add_overview",
+      "add_architecture",
+      "add_stack",
+      "add_scalability",
+      "add_aws",
+      "add_prod",
+      "add_workflow",
+      "add_gotchas",
+      "add_cheat_sheet",
+      "build"
+    ]
+  },
+  "batches": [
+    {
+      "batchIndex": 1,
+      "files": [
+        {
+          "path": "README.md",
+          "language": "markdown",
+          "sizeLines": 138,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "aco_its_project_explanation.md",
+          "language": "markdown",
+          "sizeLines": 415,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "requirements.txt",
+          "language": "txt",
+          "sizeLines": 5,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        "README.md": [],
+        "aco_its_project_explanation.md": [],
+        "requirements.txt": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 2,
+      "files": [
+        {
+          "path": ".ua/config.json",
+          "language": "json",
+          "sizeLines": 3,
+          "fileCategory": "config"
+        },
+        {
+          "path": ".ua/tmp/ua-scan-files.json",
+          "language": "json",
+          "sizeLines": 191,
+          "fileCategory": "config"
+        },
+        {
+          "path": "config/settings.py",
+          "language": "python",
+          "sizeLines": 40,
+          "fileCategory": "code"
+        },
+        {
+          "path": "convert_trajectories.py",
+          "language": "python",
+          "sizeLines": 48,
+          "fileCategory": "code"
+        },
+        {
+          "path": "data/.gitkeep",
+          "language": "unknown",
+          "sizeLines": 0,
+          "fileCategory": "code"
+        },
+        {
+          "path": "data/simulation/.gitkeep",
+          "language": "unknown",
+          "sizeLines": 0,
+          "fileCategory": "code"
+        },
+        {
+          "path": "data/simulation/README.txt",
+          "language": "txt",
+          "sizeLines": 1,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "data/simulation/download_data.py",
+          "language": "python",
+          "sizeLines": 9,
+          "fileCategory": "code"
+        },
+        {
+          "path": "data/simulation/simulation.sumocfg",
+          "language": "sumocfg",
+          "sizeLines": 22,
+          "fileCategory": "code"
+        },
+        {
+          "path": "docs/algorithm_comparison.md",
+          "language": "markdown",
+          "sizeLines": 101,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/benchmark.py",
+          "language": "python",
+          "sizeLines": 491,
+          "fileCategory": "code"
+        },
+        {
+          "path": "run_server.py",
+          "language": "python",
+          "sizeLines": 19,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/backend/__init__.py",
+          "language": "python",
+          "sizeLines": 1,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/backend/api/__init__.py",
+          "language": "python",
+          "sizeLines": 1,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/backend/api/main.py",
+          "language": "python",
+          "sizeLines": 329,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/backend/core/__init__.py",
+          "language": "python",
+          "sizeLines": 1,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/backend/core/driver_model.py",
+          "language": "python",
+          "sizeLines": 79,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/backend/core/traffic_engine.py",
+          "language": "python",
+          "sizeLines": 273,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/backend/optimization/__init__.py",
+          "language": "python",
+          "sizeLines": 1,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/backend/optimization/aco_engine.py",
+          "language": "python",
+          "sizeLines": 169,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/backend/optimization/pso_engine.py",
+          "language": "python",
+          "sizeLines": 130,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/frontend/assets/css/style.css",
+          "language": "css",
+          "sizeLines": 460,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "src/frontend/assets/js/app.js",
+          "language": "javascript",
+          "sizeLines": 703,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/frontend/index.html",
+          "language": "html",
+          "sizeLines": 115,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "tmp/pdfs/build_study_guide.py",
+          "language": "python",
+          "sizeLines": 527,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        ".ua/config.json": [],
+        ".ua/tmp/ua-scan-files.json": [],
+        "config/settings.py": [],
+        "convert_trajectories.py": [],
+        "data/.gitkeep": [],
+        "data/simulation/.gitkeep": [],
+        "data/simulation/README.txt": [],
+        "data/simulation/download_data.py": [],
+        "data/simulation/simulation.sumocfg": [],
+        "docs/algorithm_comparison.md": [],
+        "docs/benchmark.py": [],
+        "run_server.py": [],
+        "src/backend/__init__.py": [],
+        "src/backend/api/__init__.py": [],
+        "src/backend/api/main.py": [],
+        "src/backend/core/__init__.py": [],
+        "src/backend/core/driver_model.py": [],
+        "src/backend/core/traffic_engine.py": [],
+        "src/backend/optimization/__init__.py": [],
+        "src/backend/optimization/aco_engine.py": [],
+        "src/backend/optimization/pso_engine.py": [],
+        "src/frontend/assets/css/style.css": [],
+        "src/frontend/assets/js/app.js": [],
+        "src/frontend/index.html": [],
+        "tmp/pdfs/build_study_guide.py": []
+      },
+      "neighborMap": {}
+    }
+  ]
+}

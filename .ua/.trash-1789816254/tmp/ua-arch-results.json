@@ -1,0 +1,280 @@
+{
+  "scriptCompleted": true,
+  "commonPathPrefix": "",
+  "directoryGroups": {
+    "root": [
+      "document:README.md",
+      "document:aco_its_project_explanation.md",
+      "document:requirements.txt",
+      "file:convert_trajectories.py",
+      "file:run_server.py"
+    ],
+    ".ua": [
+      "config:.ua/config.json",
+      "config:.ua/tmp/ua-scan-files.json"
+    ],
+    "config": [
+      "file:config/settings.py"
+    ],
+    "data": [
+      "file:data/.gitkeep",
+      "file:data/simulation/.gitkeep",
+      "document:data/simulation/README.txt",
+      "file:data/simulation/download_data.py",
+      "file:data/simulation/simulation.sumocfg"
+    ],
+    "docs": [
+      "document:docs/algorithm_comparison.md",
+      "file:docs/benchmark.py"
+    ],
+    "src": [
+      "file:src/backend/__init__.py",
+      "file:src/backend/api/__init__.py",
+      "file:src/backend/api/main.py",
+      "file:src/backend/core/__init__.py",
+      "file:src/backend/core/driver_model.py",
+      "file:src/backend/core/traffic_engine.py",
+      "file:src/backend/optimization/__init__.py",
+      "file:src/backend/optimization/aco_engine.py",
+      "file:src/backend/optimization/pso_engine.py",
+      "file:src/frontend/assets/css/style.css",
+      "file:src/frontend/assets/js/app.js",
+      "file:src/frontend/index.html"
+    ],
+    "tmp": [
+      "file:tmp/pdfs/build_study_guide.py"
+    ]
+  },
+  "nodeTypeGroups": {
+    "document": [
+      "document:README.md",
+      "document:aco_its_project_explanation.md",
+      "document:requirements.txt",
+      "document:data/simulation/README.txt",
+      "document:docs/algorithm_comparison.md"
+    ],
+    "config": [
+      "config:.ua/config.json",
+      "config:.ua/tmp/ua-scan-files.json"
+    ],
+    "file": [
+      "file:config/settings.py",
+      "file:convert_trajectories.py",
+      "file:data/.gitkeep",
+      "file:data/simulation/.gitkeep",
+      "file:data/simulation/download_data.py",
+      "file:data/simulation/simulation.sumocfg",
+      "file:docs/benchmark.py",
+      "file:run_server.py",
+      "file:src/backend/__init__.py",
+      "file:src/backend/api/__init__.py",
+      "file:src/backend/api/main.py",
+      "file:src/backend/core/__init__.py",
+      "file:src/backend/core/driver_model.py",
+      "file:src/backend/core/traffic_engine.py",
+      "file:src/backend/optimization/__init__.py",
+      "file:src/backend/optimization/aco_engine.py",
+      "file:src/backend/optimization/pso_engine.py",
+      "file:src/frontend/assets/css/style.css",
+      "file:src/frontend/assets/js/app.js",
+      "file:src/frontend/index.html",
+      "file:tmp/pdfs/build_study_guide.py"
+    ]
+  },
+  "crossCategoryEdges": [
+    {
+      "fromType": "document",
+      "toType": "document",
+      "edgeType": "documents",
+      "count": 2
+    },
+    {
+      "fromType": "document",
+      "toType": "document",
+      "edgeType": "related",
+      "count": 1
+    },
+    {
+      "fromType": "document",
+      "toType": "file",
+      "edgeType": "documents",
+      "count": 2
+    },
+    {
+      "fromType": "file",
+      "toType": "file",
+      "edgeType": "depends_on",
+      "count": 7
+    }
+  ],
+  "interGroupImports": [],
+  "intraGroupDensity": {
+    "root": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    ".ua": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "config": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "data": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "docs": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "src": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "tmp": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    }
+  },
+  "patternMatches": {
+    "root": null,
+    ".ua": null,
+    "config": "config",
+    "data": "data",
+    "docs": "documentation",
+    "src": null,
+    "tmp": null
+  },
+  "filePatternMatches": {
+    "document:README.md": "documentation",
+    "document:aco_its_project_explanation.md": "documentation",
+    "document:docs/algorithm_comparison.md": "documentation",
+    "file:src/backend/__init__.py": "entry",
+    "file:src/backend/api/__init__.py": "entry",
+    "file:src/backend/core/__init__.py": "entry",
+    "file:src/backend/optimization/__init__.py": "entry"
+  },
+  "deploymentTopology": {
+    "hasDockerfile": false,
+    "hasCompose": false,
+    "hasK8s": false,
+    "hasTerraform": false,
+    "hasCI": false,
+    "infraFiles": []
+  },
+  "dataPipeline": {
+    "schemaFiles": [],
+    "migrationFiles": [],
+    "dataModelFiles": [
+      "data/.gitkeep",
+      "data/simulation/.gitkeep",
+      "data/simulation/README.txt",
+      "data/simulation/download_data.py",
+      "data/simulation/simulation.sumocfg"
+    ],
+    "apiHandlerFiles": [
+      "docs/algorithm_comparison.md",
+      "docs/benchmark.py",
+      "src/backend/api/__init__.py",
+      "src/backend/api/main.py",
+      "src/backend/optimization/aco_engine.py"
+    ]
+  },
+  "docCoverage": {
+    "groupsWithDocs": 4,
+    "totalGroups": 7,
+    "coverageRatio": 0.5714285714285714,
+    "undocumentedGroups": [
+      ".ua",
+      "src",
+      "tmp"
+    ]
+  },
+  "dependencyDirection": [],
+  "fileStats": {
+    "totalFileNodes": 28,
+    "filesPerGroup": {
+      "root": 5,
+      ".ua": 2,
+      "config": 1,
+      "data": 5,
+      "docs": 2,
+      "src": 12,
+      "tmp": 1
+    },
+    "nodeTypeCounts": {
+      "document": 5,
+      "config": 2,
+      "file": 21
+    }
+  },
+  "fileFanIn": {
+    "document:README.md": 0,
+    "document:aco_its_project_explanation.md": 0,
+    "document:requirements.txt": 0,
+    "config:.ua/config.json": 0,
+    "config:.ua/tmp/ua-scan-files.json": 0,
+    "file:config/settings.py": 0,
+    "file:convert_trajectories.py": 0,
+    "file:data/.gitkeep": 0,
+    "file:data/simulation/.gitkeep": 0,
+    "document:data/simulation/README.txt": 0,
+    "file:data/simulation/download_data.py": 0,
+    "file:data/simulation/simulation.sumocfg": 0,
+    "document:docs/algorithm_comparison.md": 0,
+    "file:docs/benchmark.py": 0,
+    "file:run_server.py": 0,
+    "file:src/backend/__init__.py": 0,
+    "file:src/backend/api/__init__.py": 0,
+    "file:src/backend/api/main.py": 0,
+    "file:src/backend/core/__init__.py": 0,
+    "file:src/backend/core/driver_model.py": 0,
+    "file:src/backend/core/traffic_engine.py": 0,
+    "file:src/backend/optimization/__init__.py": 0,
+    "file:src/backend/optimization/aco_engine.py": 0,
+    "file:src/backend/optimization/pso_engine.py": 0,
+    "file:src/frontend/assets/css/style.css": 0,
+    "file:src/frontend/assets/js/app.js": 0,
+    "file:src/frontend/index.html": 0,
+    "file:tmp/pdfs/build_study_guide.py": 0
+  },
+  "fileFanOut": {
+    "document:README.md": 0,
+    "document:aco_its_project_explanation.md": 0,
+    "document:requirements.txt": 0,
+    "config:.ua/config.json": 0,
+    "config:.ua/tmp/ua-scan-files.json": 0,
+    "file:config/settings.py": 0,
+    "file:convert_trajectories.py": 0,
+    "file:data/.gitkeep": 0,
+    "file:data/simulation/.gitkeep": 0,
+    "document:data/simulation/README.txt": 0,
+    "file:data/simulation/download_data.py": 0,
+    "file:data/simulation/simulation.sumocfg": 0,
+    "document:docs/algorithm_comparison.md": 0,
+    "file:docs/benchmark.py": 0,
+    "file:run_server.py": 0,
+    "file:src/backend/__init__.py": 0,
+    "file:src/backend/api/__init__.py": 0,
+    "file:src/backend/api/main.py": 0,
+    "file:src/backend/core/__init__.py": 0,
+    "file:src/backend/core/driver_model.py": 0,
+    "file:src/backend/core/traffic_engine.py": 0,
+    "file:src/backend/optimization/__init__.py": 0,
+    "file:src/backend/optimization/aco_engine.py": 0,
+    "file:src/backend/optimization/pso_engine.py": 0,
+    "file:src/frontend/assets/css/style.css": 0,
+    "file:src/frontend/assets/js/app.js": 0,
+    "file:src/frontend/index.html": 0,
+    "file:tmp/pdfs/build_study_guide.py": 0
+  }
+}

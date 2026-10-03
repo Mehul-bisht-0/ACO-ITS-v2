@@ -1,0 +1,412 @@
+"""All SUMO interaction is owned by the thread that calls open/step/close."""
+from dataclasses import asdict
+import logging
+import os
+from pathlib import Path
+import threading
+import time
+import uuid
+import socket
+import subprocess
+import json
+import math
+
+from src.backend.core.driver_model import DriverModel
+from src.backend.metrics.evaluator import RunMetrics
+from src.backend.network.graph_builder import build_network, scenario_paths
+from src.backend.network.traffic_state import estimate_state
+from src.backend.optimization.aco_engine import ACOEngine
+from src.backend.controller.routing_controller import RoutingPolicy
+from src.backend.sumo.runtime import sumo_binary, sumo_modules
+from src.backend.v2x.communication import CommunicationLayer
+from src.backend.v2x.messages import VehicleStatusMessage, TrafficEventMessage, RouteRecommendationMessage
+
+LOG = logging.getLogger(__name__)
+
+
+class TraCIController:
+    def __init__(self, config, mode='aco'):
+        self.config = config.validate()
+        if mode not in ('aco', 'baseline'):
+            raise ValueError('Controller mode must be aco or baseline')
+        self.mode = mode
+        self.metrics = RunMetrics(config, mode)
+        self.connection = None
+        self.owner = None
+        self._stdout = None
+        self._process = None
+        self.now = 0.0
+        self.status = 'ready'
+        self.error = None
+        self._closed = False
+        self.pending = None
+        try:
+            self.scenario, net_path, self.begin, scenario_end = scenario_paths(config.sumocfg)
+            self.horizon = config.max_time if config.max_time is not None else (
+                scenario_end + config.drain_seconds if scenario_end is not None and scenario_end >= 0 else None)
+            if self.horizon is None:
+                raise ValueError('Scenario has no finite end; supply --max-time')
+            if self.horizon <= self.begin:
+                raise ValueError('Run horizon must be later than the scenario begin time')
+            self.network = build_network(net_path)
+            self.aco = ACOEngine(config.aco, config.seed)
+            self.aco.set_network(self.network)
+            self.edge_lengths = self.aco.edge_length
+            self.edge_geoms = self.aco.edge_geoms
+            self.driver = DriverModel(self)
+            self.states = {edge: estimate_state(road, {'count': 0, 'travel_time': road.free_flow_time},
+                                               None, config.routing) for edge, road in self.network.roads.items()}
+            self.policy = RoutingPolicy(config.routing)
+            self.vehicles = {}
+            self._vehicle_info = {}
+            self._active = set()
+            self._teleporting = set()
+            self._next_evaluation = self.begin
+            self._next_communication = self.begin
+            self.now = self.begin
+            self.broker = CommunicationLayer(config.v2x, config.seed, self.metrics.event) if config.v2x.enabled else None
+            self.received_status = {}
+            self.received_events = {}
+            self._v2x_results = {}
+            self._recommendation_count = 0
+            if self.broker:
+                self.broker.subscribe(VehicleStatusMessage, self._receive_status)
+                self.broker.subscribe(TrafficEventMessage, self._receive_event)
+                self.broker.subscribe(RouteRecommendationMessage, self._receive_route)
+        except Exception as exc:
+            self.metrics.finalize('failed', str(exc))
+            raise
+
+    def _assert_owner(self):
+        if self.owner != threading.get_ident():
+            raise RuntimeError('TraCI may only be accessed by its owning controller thread')
+
+    def open(self):
+        if self.connection is not None:
+            raise RuntimeError('Controller already connected')
+        self.owner = threading.get_ident()
+        try:
+            self.traci, _ = sumo_modules()
+            self.constants = self.traci.constants
+            self.label = uuid.uuid4().hex
+            directory = self.metrics.directory
+            command = [sumo_binary(self.config.gui, self.config.binary), '-c', str(self.scenario),
+                       '--seed', str(self.config.seed), '--step-length', str(self.config.step_length),
+                       '--end', str(self.horizon), '--output-prefix', str(directory) + os.sep,
+                       '--tripinfo-output', 'tripinfo.xml', '--tripinfo-output.write-unfinished', 'true',
+                       '--summary-output', 'summary.xml', '--fcd-output', 'fcd.xml' if self.config.fcd else os.devnull,
+                       '--log', 'sumo.log', '--error-log', 'sumo-errors.log', '--no-step-log', 'true']
+            self.metrics.event('start', command=command)
+            self._stdout = (directory / 'sumo.stdout.log').open('w', encoding='utf-8')
+            with socket.socket() as listener:
+                listener.bind(('127.0.0.1', 0))
+                port = listener.getsockname()[1]
+            self._process = subprocess.Popen(command + ['--remote-port', str(port)],
+                                             stdout=self._stdout, stderr=subprocess.STDOUT)
+            self.connection = self.traci.connect(port, numRetries=self.config.connection_retries,
+                                                 proc=self._process)
+            (directory / 'run_metadata.json').write_text(json.dumps({
+                'sumo_version': self.connection.getVersion(), 'scenario': str(self.scenario),
+                'legal_road_edges': len(self.network.roads),
+                'legal_connections': sum(map(len, self.network.adjacency.values())),
+                'horizon': self.horizon, 'vehicle_class': self.network.vehicle_class}, indent=2), encoding='utf-8')
+            self._edge_vars = {self.constants.LAST_STEP_VEHICLE_NUMBER: 'count',
+                               self.constants.LAST_STEP_MEAN_SPEED: 'mean_speed',
+                               self.constants.LAST_STEP_OCCUPANCY: 'occupancy',
+                               self.constants.LAST_STEP_VEHICLE_HALTING_NUMBER: 'halting',
+                               self.constants.VAR_CURRENT_TRAVELTIME: 'travel_time'}
+            for edge in self.network.roads:
+                self.connection.edge.subscribe(edge, tuple(self._edge_vars))
+            self._vehicle_vars = (self.constants.VAR_POSITION, self.constants.VAR_SPEED,
+                                  self.constants.VAR_ROAD_ID, self.constants.VAR_LANE_ID,
+                                  self.constants.VAR_ROUTE_INDEX, self.constants.VAR_EDGES,
+                                  self.constants.VAR_DISTANCE, self.constants.VAR_ACCUMULATED_WAITING_TIME)
+            self.pending = self.connection.simulation.getMinExpectedNumber()
+            self.metrics.pending = self.pending
+            self.status = 'running'
+            self.metrics.status = 'running'
+        except Exception as exc:
+            self.status, self.error = 'failed', str(exc)
+            self.close()
+            raise RuntimeError(f'SUMO startup/connection failed: {exc}') from exc
+
+    def _subscribe_vehicle(self, vehicle_id):
+        domain = self.connection.vehicle
+        try:
+            vehicle_class = domain.getVehicleClass(vehicle_id)
+            constrained = bool(domain.getStops(vehicle_id) or domain.getVia(vehicle_id))
+            self._vehicle_info[vehicle_id] = {'class': vehicle_class, 'constrained': constrained}
+            domain.subscribe(vehicle_id, self._vehicle_vars)
+            if vehicle_class != self.network.vehicle_class:
+                self.metrics.counters['skipped_unsupported_class'] += 1
+            elif constrained:
+                self.metrics.counters['skipped_constrained_trip'] += 1
+        except self.traci.TraCIException as exc:
+            self.metrics.event('vehicle_read_error', vehicle_id=vehicle_id, message=str(exc))
+
+    def _read_state(self):
+        domain, c = self.connection, self.constants
+        departed = domain.simulation.getDepartedIDList()
+        arrived = domain.simulation.getArrivedIDList()
+        teleporting = domain.simulation.getStartingTeleportIDList()
+        self._teleporting.update(teleporting)
+        self._teleporting.difference_update(domain.simulation.getEndingTeleportIDList())
+        active = set(domain.vehicle.getIDList())
+        removed = self._active - active - set(arrived) - self._teleporting
+        for vehicle_id in sorted(active - set(self._vehicle_info)):
+            self._subscribe_vehicle(vehicle_id)
+        edge_results = domain.edge.getAllSubscriptionResults()
+        for edge, road in self.network.roads.items():
+            observations = edge_results.get(edge)
+            raw = {name: observations.get(variable) for variable, name in self._edge_vars.items()} if observations else {}
+            self.states[edge] = estimate_state(road, raw, self.states.get(edge), self.config.routing)
+            if observations is None:
+                self.metrics.counters['missing_edge_observations'] += 1
+        self.aco.update_costs(self.states)
+        vehicles = {}
+        for vehicle_id, values in domain.vehicle.getAllSubscriptionResults().items():
+            if vehicle_id not in active or vehicle_id not in self._vehicle_info:
+                continue
+            if (any(variable not in values for variable in self._vehicle_vars)
+                    or values[c.VAR_SPEED] < 0 or not values[c.VAR_ROAD_ID]
+                    or not all(math.isfinite(value) for value in values[c.VAR_POSITION])):
+                self.metrics.counters['invalid_vehicle_observations'] += 1
+                continue
+            edge = values[c.VAR_ROAD_ID]
+            state = self.states.get(edge)
+            x, y = values[c.VAR_POSITION]
+            route = list(values[c.VAR_EDGES])
+            index = values[c.VAR_ROUTE_INDEX]
+            vehicles[vehicle_id] = {'id': vehicle_id, 'x': x, 'y': y, 'speed': values[c.VAR_SPEED],
+                                    'edge': edge, 'lane': values[c.VAR_LANE_ID], 'route': route,
+                                    'route_index': index, 'destination': route[-1] if route else None,
+                                    'distance': values[c.VAR_DISTANCE],
+                                    'waiting': values[c.VAR_ACCUMULATED_WAITING_TIME],
+                                    'lane_density': state.count if state else 0,
+                                    'congestion': 'High' if state and state.congestion >= 0.7 else
+                                                  'Medium' if state and state.congestion >= 0.3 else 'Low',
+                                    **self._vehicle_info[vehicle_id]}
+        self.vehicles = vehicles
+        for vehicle_id in set(self._vehicle_info) - active - self._teleporting:
+            self._vehicle_info.pop(vehicle_id, None)
+        self._active = active
+        self.metrics.observe(self.now, list(vehicles.values()), self.states, departed, arrived, removed, teleporting)
+
+    def _reject(self, vehicle_id, route, reason):
+        self.metrics.counters['rejected_routes'] += 1
+        self.metrics.decision(vehicle_id=vehicle_id, path=list(route), outcome='rejected', reason=reason)
+        LOG.warning('Route rejected at %.1f for %s: %s', self.now, vehicle_id, reason)
+        return {'status': 'rejected', 'reason': reason}
+
+    def apply_route(self, vehicle_id, route):
+        self._assert_owner()
+        domain = self.connection.vehicle
+        try:
+            if vehicle_id not in domain.getIDList():
+                return self._reject(vehicle_id, route, 'vehicle_left_simulation')
+            origin = domain.getRoadID(vehicle_id)
+            current = domain.getRoute(vehicle_id)
+            if domain.getVehicleClass(vehicle_id) != self.network.vehicle_class:
+                return self._reject(vehicle_id, route, 'unsupported_class')
+            if domain.getStops(vehicle_id) or domain.getVia(vehicle_id):
+                return self._reject(vehicle_id, route, 'constrained_trip')
+            reason = self.network.validate_route(route, origin, current[-1] if current else None)
+            if reason:
+                return self._reject(vehicle_id, route, reason)
+            index = domain.getRouteIndex(vehicle_id)
+            remaining = list(current[index:])
+            old_cost, new_cost = self.aco.path_cost(remaining), self.aco.path_cost(route)
+            if list(route) == remaining or new_cost >= old_cost * (1 - self.config.routing.min_improvement):
+                self.metrics.counters['unchanged_routes'] += 1
+                return {'status': 'unchanged', 'reason': 'insufficient_improvement'}
+            domain.setRoute(vehicle_id, list(route))
+            applied = list(domain.getRoute(vehicle_id))
+            self.metrics.counters['reroutes'] += 1
+            self.metrics.decision(vehicle_id=vehicle_id, path=applied, outcome='applied',
+                                  previous_cost=old_cost, routing_cost=new_cost)
+            if vehicle_id in self.vehicles:
+                self.vehicles[vehicle_id]['route'] = applied
+                self.vehicles[vehicle_id]['route_index'] = domain.getRouteIndex(vehicle_id)
+            return {'status': 'applied', 'path': applied}
+        except self.traci.TraCIException as exc:
+            return self._reject(vehicle_id, route, 'sumo_rejection:' + str(exc))
+
+    def search_vehicle(self, vehicle_id, budget=None):
+        vehicle = self.vehicles.get(vehicle_id)
+        if vehicle is None:
+            return {'status': 'rejected', 'reason': 'vehicle_not_active'}
+        if vehicle['class'] != self.network.vehicle_class or vehicle['constrained']:
+            return {'status': 'rejected', 'reason': 'unsupported_or_constrained_trip'}
+        if vehicle['edge'] not in self.network.roads:
+            return {'status': 'rejected', 'reason': 'vehicle_in_intersection_or_off_network'}
+        result = self.aco.search(vehicle['edge'], vehicle['destination'], budget)
+        self.metrics.search(result)
+        self.metrics.decision(vehicle_id=vehicle_id, outcome='search', **asdict(result),
+                              origin_observation=asdict(self.states[vehicle['edge']])
+                              if vehicle['edge'] in self.states else None)
+        if not result.path:
+            return {'status': 'failed', 'reason': result.failure_reason}
+        return self._recommend(vehicle_id, result)
+
+    def _recommend(self, vehicle_id, result):
+        if self.broker:
+            self._recommendation_count += 1
+            recommendation_id = str(self._recommendation_count)
+            message = RouteRecommendationMessage(vehicle_id, self.now, result.path, result.estimated_time, recommendation_id)
+            sent = self.broker.send(message, self.now)
+            self.broker.advance(self.now)
+            outcome = self._v2x_results.pop(recommendation_id, None)
+            return outcome[1] if outcome else {'status': 'queued' if sent else 'dropped',
+                                               'recommendation_id': recommendation_id,
+                                               'recommendation_time': self.now}
+        return self.apply_route(vehicle_id, result.path)
+
+    def _receive_status(self, message):
+        self.received_status[message.vehicle_id] = message
+
+    def _receive_event(self, message):
+        self.received_events[message.edge_id] = message
+
+    def _receive_route(self, message):
+        outcome = self.apply_route(message.vehicle_id, message.recommended_route)
+        self._v2x_results[message.recommendation_id] = (message.timestamp, outcome)
+        return outcome
+
+    def _communicate(self):
+        if not self.broker:
+            return
+        # Publish at routing epochs to keep communication proportional to policy work.
+        if self.now >= self._next_communication:
+            for vehicle in self.vehicles.values():
+                self.broker.send(VehicleStatusMessage(vehicle['id'], self.now,
+                                 (vehicle['x'], vehicle['y']), vehicle['speed'], vehicle['edge'],
+                                 vehicle['destination']), self.now)
+            for edge, state in self.states.items():
+                if state.congestion >= self.config.routing.congestion_trigger:
+                    self.broker.send(TrafficEventMessage(edge, state.congestion, 'congestion', self.now), self.now)
+            self._next_communication = self.now + self.config.routing.evaluation_interval
+        self.broker.advance(self.now)
+        self.received_status = {key: value for key, value in self.received_status.items()
+                                if key in self.vehicles and self.now - value.timestamp <= self.config.v2x.lifetime}
+        self.received_events = {key: value for key, value in self.received_events.items()
+                               if self.now - value.timestamp <= self.config.v2x.lifetime}
+        self._v2x_results = {key: value for key, value in self._v2x_results.items()
+                            if self.now - value[0] <= 2 * self.config.v2x.lifetime}
+
+    def _evaluate(self):
+        self.aco.begin_epoch(self.now)
+        started = time.perf_counter()
+        candidates = self.policy.candidates(list(self.vehicles.values()), self.now, self.network, self.states, self.aco)
+        for _, vehicle, _, ratio in candidates[:self.config.routing.max_searches]:
+            budget = self.config.routing.evaluation_budget - (time.perf_counter() - started)
+            if budget <= 0:
+                break
+            self.policy.evaluated(vehicle['id'], self.now, ratio)
+            self.search_vehicle(vehicle['id'], budget)
+
+    def step(self):
+        self._assert_owner()
+        if self.status != 'running':
+            return False
+        try:
+            if self.pending == 0:
+                self.status = 'completed'
+                return False
+            if self.now >= self.horizon:
+                self.status = 'truncated'
+                return False
+            self.connection.simulationStep()
+            self.now = self.connection.simulation.getTime()
+            self._read_state()
+            self._communicate()
+            if self.mode == 'aco' and self.now >= self._next_evaluation:
+                self._evaluate()
+                self._next_evaluation = self.now + self.config.routing.evaluation_interval
+            self.pending = self.connection.simulation.getMinExpectedNumber()
+            self.metrics.pending = self.pending
+            if self.pending == 0:
+                self.status = 'completed'
+            elif self.now >= self.horizon:
+                self.status = 'truncated'
+            self.metrics.status = self.status
+            return self.status == 'running'
+        except Exception as exc:
+            self.status, self.error = 'failed', str(exc)
+            self.metrics.event('controller_error', message=str(exc))
+            raise
+
+    def preview(self, origin, destination):
+        # A separate optimizer prevents previews changing controller pheromones/RNG.
+        preview = ACOEngine(self.config.aco, self.config.seed)
+        preview.set_network(self.network)
+        preview.pheromone.update(self.aco.pheromone)
+        preview.update_costs(self.states)
+        result = preview.search(origin, destination)
+        if not result.path:
+            return {'error': result.failure_reason}
+        path = list(result.path)
+        details = [{'edge': edge, 'length_m': self.edge_lengths[edge],
+                    'speed_kmh': self.states[edge].mean_speed * 3.6,
+                    'congestion': 'High' if self.states[edge].congestion >= 0.7 else
+                                  'Medium' if self.states[edge].congestion >= 0.3 else 'Low',
+                    'vehicles_on_edge': self.states[edge].count} for edge in path]
+        return {'origin': origin, 'destination': destination, 'path': path,
+                'total_distance_m': sum(self.edge_lengths[edge] for edge in path),
+                'total_eta_seconds': result.estimated_time, 'routing_cost': result.routing_cost,
+                'edges_count': len(path), 'instructions': self.driver.generate_instructions(path),
+                'edge_details': details, 'preview': True}
+
+    def snapshot(self):
+        return {'mode': 'live', 'status': self.status, 'error': self.error, 'time': self.now,
+                'time_min': self.begin, 'time_max': self.horizon, 'bounds': self.network.bounds,
+                'vehicles': list(self.vehicles.values()), 'metrics': self.metrics.snapshot(),
+                'edge_times': dict(self.aco.edge_times),
+                'pheromones': self.aco.get_pheromone_snapshot(),
+                'v2x': self.broker.snapshot() if self.broker else {'enabled': False, 'events': []}}
+
+    def close(self):
+        if self._closed:
+            return self.metrics.snapshot()
+        if self.connection is not None:
+            self._assert_owner()
+            try:
+                # Bound process waiting ourselves, including failed connections.
+                self.connection.close(wait=False)
+            except Exception as exc:
+                self.status, self.error = 'failed', str(exc)
+            self.connection = None
+        if self._stdout is not None:
+            if self._process is not None and self._process.poll() is None:
+                try:
+                    self._process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    self._process.terminate()
+                    try:
+                        self._process.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        self._process.kill()
+                        self._process.wait(timeout=5)
+            self._stdout.close()
+        if self.status in ('running', 'ready'):
+            self.status = 'stopped'
+        self.metrics.time = self.now
+        if self.broker:
+            self.broker.finish()
+            for name, count in self.broker.counters.items():
+                self.metrics.counters['v2x_' + name] = count
+        self._closed = True
+        return self.metrics.finalize(self.status, self.error, self.pending)
+
+    def run(self):
+        try:
+            self.open()
+            while self.step():
+                pass
+        except KeyboardInterrupt:
+            self.status = 'stopped'
+        except Exception as exc:
+            self.status, self.error = 'failed', str(exc)
+            self.metrics.event('run_failed', message=str(exc))
+        finally:
+            result = self.close()
+        return result

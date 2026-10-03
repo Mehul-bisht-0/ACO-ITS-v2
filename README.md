@@ -1,137 +1,161 @@
-# ACO-ITS — Ant Colony Optimization for Intelligent Transportation Systems
+# ACO-ITS v2 — Live SUMO + TraCI + ACO
 
-A real-time traffic optimization and navigation system that uses **bio-inspired algorithms** (Ant Colony Optimization and Particle Swarm Optimization) to dynamically route vehicles through congested urban road networks.
-
-Built on top of a real SUMO (Simulation of Urban Mobility) traffic simulation with ~5,000+ road edges and thousands of vehicles.
-
-![Dashboard Preview](docs/figures/09_summary_table.png)
-
----
-
-## Features
-
-- **ACO-Based Route Planning** — Ant Colony Optimization finds low-congestion routes by depositing pheromones on preferred edges, adapting to real-time traffic density.
-- **PSO Signal Optimization** — Particle Swarm Optimization tunes traffic signal green-phase durations to minimize waiting time at junctions.
-- **Interactive Dashboard** — Full-screen canvas-based map with real-time vehicle rendering, congestion heatmaps, and turn-by-turn navigation.
-- **V2V Communication Simulation** — Vehicles within communication radius share congestion alerts via toast notifications.
-- **Dynamic Speed & Congestion HUD** — Speedometer, congestion gauge, and lane tracker update in real-time as the ACO vehicle navigates.
-- **Historical Fallback Routing** — If ACO fails to converge, the system falls back to proven historical routes from the dataset.
-
----
-
-## Project Structure
+This upgrade extends the existing ACO-ITS project. SUMO runs step by step while Python reads live traffic, searches legal routes with ACO, validates recommendations, and applies qualifying changes through TraCI. The existing dashboard, historical replay, navigation instructions, advisory PSO, and offline benchmarks remain available.
 
 ```
-ACO-for-ITS/
-├── run_server.py                    # Entry point — starts the FastAPI server
-├── convert_trajectories.py          # Utility: converts SUMO XML → CSV
-├── requirements.txt                 # Python dependencies
-├── config/
-│   └── settings.py                  # Hyperparameters (ACO, PSO, server, thresholds)
-├── src/
-│   ├── backend/
-│   │   ├── api/
-│   │   │   └── main.py              # FastAPI endpoints & route-planning logic
-│   │   ├── core/
-│   │   │   ├── traffic_engine.py    # Data loading, vehicle lookup, optimization orchestrator
-│   │   │   └── driver_model.py      # Turn-by-turn instruction generator
-│   │   └── optimization/
-│   │       ├── aco_engine.py        # Ant Colony Optimization engine
-│   │       └── pso_engine.py        # Particle Swarm Optimization engine
-│   └── frontend/
-│       ├── index.html               # Single-page dashboard
-│       └── assets/
-│           ├── css/style.css        # Dark-themed glassmorphism UI
-│           └── js/app.js            # Canvas rendering, API polling, animation loop
-├── data/
-│   └── simulation/                  # SUMO simulation files (see Dataset Setup)
-│       ├── network.net.xml          # Road network topology
-│       ├── routes.rou.xml           # Vehicle route definitions
-│       ├── simulation.sumocfg       # SUMO configuration
-│       └── trajectories_full.csv    # Vehicle position data (~880 MB)
-└── docs/
-    ├── algorithm_comparison.md      # ACO vs Dijkstra vs Bellman-Ford vs A* benchmark
-    ├── benchmark.py                 # Benchmark runner script
-    └── figures/                     # Benchmark charts (9 PNG figures)
+SUMO .net.xml → legal road graph → ACO
+SUMO ↔ TraCI ↔ Python controller ↔ ACO
+                         ↕
+             optional simulated V2X broker
 ```
 
----
+Live routing does **not** read recorded trajectory CSVs. The V2X broker models application messages, simulation-time delay, loss, and expiry; it does not implement ITS-G5 radio or claim ETSI compliance.
 
-## Quick Start
+See [the implementation guide](docs/v2_implementation.md) for architecture, algorithms, file inventory, verification results, and limitations.
 
-### 1. Install Dependencies
+## Setup
 
-```bash
-pip install -r requirements.txt
+1. Install **Python 3.10 or newer** (tested with 3.12), and enable its executable on PATH. On Windows, enable the Python installer's PATH option. Confirm `python --version` and `python -m pip --version`.
+2. Install **Eclipse SUMO 1.26.x**, including `sumo`, `sumo-gui`, and `netconvert`. The requirements pin the TraCI/sumolib minor release to match this binary. If using another SUMO version, use its matching Python tools/packages and revalidate.
+3. Add SUMO's `bin` directory to PATH. Set `SUMO_HOME` to the installation directory when using its bundled Python tools. Pip-installed `traci`/`sumolib` also work without `SUMO_HOME`.
+4. Create a virtual environment and install the requirements:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+sumo --version
+python -c "import traci, sumolib; print(traci.__file__); print(sumolib.__file__)"
 ```
 
-### 2. Download Simulation Data
+Example SUMO setup for the installation present in this workspace:
 
-The simulation dataset (~880 MB) is hosted on Google Drive:
+```powershell
+$env:SUMO_HOME = 'C:\Program Files (x86)\Eclipse\Sumo'
+$env:PATH = "$env:SUMO_HOME\bin;$env:PATH"
+```
 
-```bash
-pip install gdown
+The default scenario uses `data/simulation/simulation.sumocfg`, `network.net.xml`, and `routes.rou.xml`. The network and demand files exist in this working copy but are ignored by Git due to size. On another checkout, supply them or download the original dataset:
+
+```powershell
+python -m pip install gdown
 python data/simulation/download_data.py
 ```
 
-Or download manually from:  
-[Google Drive → Simulation Data](https://drive.google.com/drive/folders/13Aykv4V9Rd1UEsP-ixmJH9NTULcAAC4W?usp=sharing)
+Historical replay additionally requires `trajectories_full.csv`. Live mode does not need it, FCD recordings, or previous trip results.
 
-Place all files in `data/simulation/`.
+## Run
 
-### 3. Start the Server
+From the repository root:
 
-```bash
+```powershell
+# Live routing, as fast as the simulator/controller can run
+python main.py
+
+# Short smoke check; reports unfinished trips explicitly
+python main.py --max-time 120
+
+# Show SUMO's native GUI
+python main.py --gui
+
+# Original input routes, with no Python rerouting
+python main.py --mode baseline
+
+# Sequential original-route baseline and ACO runs
+python main.py --mode compare --max-time 120
+
+# Enable simulated message delivery before route application
+python main.py --v2x
+
+# Existing dashboard, live and initially paused
 python run_server.py
+
+# Existing dashboard in historical playback mode
+python run_server.py --replay
 ```
 
-The dashboard will be available at **http://localhost:8000**.
+Open [the dashboard](http://127.0.0.1:8000). In live mode, Play/Pause controls SUMO, the speed selector controls pacing, and historical seeking is disabled. Select an active vehicle to see its actual route and navigation advice. **Preview Route** draws a proposed path without moving a vehicle; **Request ACO reroute** queues a live routing decision. Ghost animation and random proximity-demo alerts are restricted to historical replay.
 
----
+The server uses one worker and no auto-reload to preserve sole ownership of TraCI. Restart it to begin another simulation after completion or Stop. CLI runs are unpaced; dashboard runs default to 1×. Requested dashboard speed is an upper target, limited by controller computation.
 
-## API Endpoints
+The original demand inserts 24,000 vehicles until 7,200 seconds. Default runs drain until SUMO has no expected traffic or the 10,800-second safety cap is reached. `--max-time` is an absolute simulation-time cap and overrides draining.
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/meta` | GET | Network bounds and time range |
-| `/api/vehicles?timestep=T` | GET | All vehicle positions at timestep T |
-| `/api/edges` | GET | List of valid edge IDs for routing |
-| `/api/random-trip` | GET | Random connected origin-destination pair |
-| `/api/route-plan?origin=X&destination=Y&timestep=T` | GET | ACO-optimized route with instructions |
-| `/api/driver-advice/{vehicle_id}?timestep=T` | GET | Turn-by-turn advice for a specific vehicle |
-| `/api/network-geometry` | GET | Full road network polyline shapes |
-| `/api/optimize?timestep=T` | GET | Run ACO + PSO optimization cycle |
-| `/api/pheromones` | GET | Current ACO pheromone levels |
-| `/api/convergence` | GET | PSO convergence history |
+## Configuration
 
----
+Defaults are centralized in `config/settings.py`. The old replay/PSO constants remain. JSON configuration merges with defaults; relative paths in JSON are relative to the JSON file. Relative scenario/output paths supplied by CLI are relative to the repository root.
 
-## Algorithm Details
+```powershell
+python main.py --config config/live.example.json --max-time 120
+python main.py --sumocfg path/to/scenario.sumocfg --seed 42 --output-dir data/output
+python main.py --set aco.ants=40 --set routing.vehicle_interval=60
+python main.py --v2x --set v2x.delay=1.0 --set v2x.loss=0.1
+python run_server.py --v2x --speed 2 --max-time 120
+```
 
-### Ant Colony Optimization (ACO)
-- **Purpose**: Route selection through congested networks
-- **Mechanism**: Ants traverse the road graph probabilistically, favoring edges with high pheromone and low congestion
-- **Hyperparameters**: α=1.0, β=2.0, evaporation=0.1, Q=100, 20 ants per cycle
+Use `python main.py --help` or `python run_server.py --help` for all flags. `--binary` selects an executable explicitly; `--fcd` enables otherwise suppressed FCD output. Never confuse weighted routing cost/predicted ETA with measured trip duration.
 
-### Particle Swarm Optimization (PSO)
-- **Purpose**: Traffic signal timing optimization
-- **Mechanism**: Particles represent green-phase duration configurations across junctions; the swarm minimizes total vehicle waiting time
-- **Hyperparameters**: 15 particles, w=0.5, c1=c2=1.5, phase range 10–60s
+## Results
 
-See [docs/algorithm_comparison.md](docs/algorithm_comparison.md) for a detailed benchmark against Dijkstra, Bellman-Ford, and A*.
+Each run creates a unique directory under `data/output/`:
 
----
+| Artifact | Content |
+|---|---|
+| `config.json`, `run_metadata.json` | Resolved parameters, SUMO version, topology size, horizon |
+| `tripinfo.xml`, `summary.xml` | Actual SUMO trip and simulation output |
+| `traffic_steps.csv` | Live counts, speed, congestion, halting counts, reroute totals |
+| `routing_decisions.jsonl` | Searches, timing, predicted costs, raw origin observation, applied/rejected routes |
+| `events.jsonl` | Startup, errors, and V2X message outcomes |
+| `metrics.json` | Measured aggregates, counters, completion/truncation/failure status |
+| `comparison.json` | Baseline/ACO summaries and measured differences, in the ACO run directory |
+| `sumo*.log` | Simulator diagnostics |
 
-## Technologies
+Completed-trip travel time, waiting time, distance, and trip speed come from SUMO trip output. Unfinished, removed, and teleported vehicles are reported separately. A capped comparison may have different completed populations; inspect completion counts before interpreting averages. No performance gain is assumed.
 
-| Layer | Technology |
-|-------|------------|
-| Backend | Python 3.10+, FastAPI, Pandas, NumPy |
-| Frontend | Vanilla HTML5, CSS3, JavaScript (Canvas API) |
-| Simulation | SUMO (Simulation of Urban Mobility) |
-| Algorithms | ACO (Ant Colony Optimization), PSO (Particle Swarm Optimization) |
+All simulator output files receive the run-directory prefix, including outputs requested by the scenario. Existing recorded trajectory, summary, and trip files are preserved.
 
----
+## API
+
+| Endpoint | Behavior |
+|---|---|
+| `GET /api/meta` | Mode, lifecycle, simulator time, horizon, network bounds |
+| `GET /api/vehicles?timestep=T` | Live snapshot; historical time selection only in replay |
+| `GET /api/driver-advice/{id}` | Actual remaining route and turn instructions |
+| `GET /api/route-plan?origin=A&destination=B` | Read-only route preview |
+| `GET /api/network-geometry`, `/api/edges`, `/api/random-trip` | Map and legal OD selection |
+| `GET /api/optimize` | Latest live summary; original advisory optimization in replay |
+| `GET /api/pheromones`, `/api/convergence` | ACO display; PSO convergence in replay |
+| `POST /api/simulation/control` | JSON action: `resume`, `pause`, `stop`, or `speed` with numeric `speed` |
+| `POST /api/vehicles/{id}/reroute` | Queued routing request |
+| `GET /api/requests/{id}` | Bounded request history; pending/completed/failed and result |
+| `GET /api/metrics`, `/api/v2x` | Measured metrics and simulated communication outcomes |
+
+Queued requests return HTTP 202 and a request ID. Delayed V2X reroute requests remain pending until application, rejection, or expiry. Communication progresses with simulation time, so a delayed recommendation cannot be delivered while the simulation is paused. Live-only mutations return HTTP 409 in replay mode.
+
+## Tests
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m unittest discover -s tests -v
+```
+
+The integration suite runs the installed SUMO and generates a small deterministic network with `netconvert` in temporary directories. It tests legal connectivity, manual and ACO route changes, dynamic costs, backtracking, deadlines, eligibility/cooldowns, failure cleanup, actual metrics, dashboard APIs, replay, and V2X delivery/loss/expiry. No recorded dataset is needed for these tests.
+
+The existing [historical benchmark](docs/algorithm_comparison.md) and `python docs/benchmark.py` remain available. Their costs are modeled from recorded data, and their preserved figures are not v2 simulation results. The benchmark now builds legal topology from the SUMO network.
+
+## This workspace's interpreter
+
+During implementation, `python` was absent from PATH and the `py` launcher pointed at an inaccessible Windows Store installation. Tests used Codex's bundled Python and web dependencies installed only into ignored `.test-deps/`, without changing the system Python.
+
+Until normal Python setup is repaired, this PowerShell command runs the implementation in this workspace:
+
+```powershell
+$pythonExe = "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
+$env:PYTHONPATH = "$PWD\.test-deps"
+& $pythonExe main.py --max-time 120
+& $pythonExe run_server.py
+```
+
+The portable setup above remains the recommended installation for another machine.
 
 ## License
 

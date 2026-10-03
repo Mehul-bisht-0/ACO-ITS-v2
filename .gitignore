@@ -31,3 +31,9 @@ desktop.ini
 
 # ── Logs ──
 *.log
+
+# Live run artifacts and local test dependency installation
+data/output/
+.test-deps/
+.test-output/
+.venv/

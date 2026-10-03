@@ -1,169 +1,224 @@
-"""
-ACO Engine - Ant Colony Optimization for route selection.
-Operates on a road graph built from trajectory data.
-Each edge has a pheromone level; ants probabilistically
-choose paths favoring low-congestion, high-pheromone edges.
-"""
-import numpy as np
-import random
+"""Shared ACO for legal SUMO routes and replay; failed walks never become routes."""
 from collections import defaultdict
+from dataclasses import dataclass
+import heapq
+import math
+import random
+import time
 
-# ACO Hyperparameters
-ALPHA = 1.0        # pheromone importance
-BETA = 2.0         # heuristic (1/travel_time) importance
-EVAPORATION = 0.1  # pheromone evaporation rate per timestep
-Q = 100.0          # pheromone deposit constant
-N_ANTS = 20        # ants per optimization cycle
-INIT_PHEROMONE = 1.0
+from config.settings import ACOConfig, BASE_SPEED, CONGESTION_SPEED_PENALTY
+
+
+@dataclass(frozen=True)
+class RouteSearchResult:
+    path: tuple = ()
+    estimated_time: float | None = None
+    routing_cost: float | None = None
+    computation_time: float = 0.0
+    failure_reason: str | None = None
+
+    def as_legacy(self):
+        return {'path': list(self.path), 'estimated_time': self.estimated_time,
+                'routing_cost': self.routing_cost, 'edges_count': len(self.path),
+                'computation_time': self.computation_time}
 
 
 class ACOEngine:
-    def __init__(self):
-        # pheromone[edge_id] -> float
-        self.pheromone = defaultdict(lambda: INIT_PHEROMONE)
-        # delta pheromone deposited THIS cycle only (resets each cycle)
+    def __init__(self, config=None, seed=42):
+        self.config = config or ACOConfig()
+        self.rng = random.Random(seed)
+        self.pheromone = defaultdict(lambda: self.config.initial_pheromone)
         self.pheromone_delta = defaultdict(float)
-        # graph[from_edge] -> list of to_edges (adjacency built from routes)
         self.graph = defaultdict(set)
-        # edge_length[edge_id] -> float (meters)
+        self.reverse_graph = defaultdict(set)
         self.edge_length = {}
-        # edge_geoms[edge_id] -> ((startX, startY), (endX, endY))
         self.edge_geoms = {}
-        # current congestion: edge_id -> vehicle count
         self.edge_congestion = defaultdict(int)
-        # best routes found: (origin, dest) -> list of edges
+        self.edge_times = {}
+        self.edge_costs = {}
         self.best_routes = {}
+        self._epoch = None
 
-    def build_graph_from_routes(self, routes: list[list[str]], edge_lengths: dict, edge_geoms: dict):
-        """Build adjacency graph from pre-computed route edge sequences."""
+    def set_network(self, network):
+        self.graph = {edge: set(neighbors) for edge, neighbors in network.adjacency.items()}
+        self.edge_length = {edge: road.length for edge, road in network.roads.items()}
+        self.edge_geoms = {edge: (road.shape[0], road.shape[-1])
+                           for edge, road in network.roads.items() if road.shape}
+        self.edge_times = {edge: road.free_flow_time for edge, road in network.roads.items()}
+        self.edge_costs = dict(self.edge_times)
+        self.pheromone.clear()
+        self.pheromone.update({edge: self.config.initial_pheromone for edge in self.graph})
+        self._index_reverse()
+
+    def _index_reverse(self):
+        self.reverse_graph = defaultdict(set)
+        for source, neighbors in self.graph.items():
+            for target in neighbors:
+                self.reverse_graph[target].add(source)
+
+    def build_graph_from_routes(self, routes, edge_lengths, edge_geoms):
+        """Compatibility for external offline callers; live/replay use set_network."""
         self.edge_length.update(edge_lengths)
         self.edge_geoms.update(edge_geoms)
-        for route_edges in routes:
-            for i in range(len(route_edges) - 1):
-                self.graph[route_edges[i]].add(route_edges[i + 1])
+        for edge in edge_lengths:
+            self.graph.setdefault(edge, set())
+        for route in routes:
+            for source, target in zip(route, route[1:]):
+                self.graph[source].add(target)
+        self._index_reverse()
 
-    def update_congestion(self, vehicles: list[dict]):
-        """Update edge congestion counts from current vehicle states."""
+    def update_congestion(self, vehicles):
+        """Historical replay only. Live mode supplies TraCI costs to update_costs."""
+        self.edge_times.clear()
+        self.edge_costs.clear()
         self.edge_congestion.clear()
-        for v in vehicles:
-            lane = v.get('lane', '')
-            # lane format is "edge_id_laneindex", strip lane index
-            edge_id = '_'.join(lane.split('_')[:-1]) if '_' in lane else lane
-            self.edge_congestion[edge_id] += 1
+        for vehicle in vehicles:
+            lane = str(vehicle.get('lane', ''))
+            edge = vehicle.get('edge') or lane.rsplit('_', 1)[0]
+            self.edge_congestion[edge] += 1
 
-    def _travel_time(self, edge_id: str) -> float:
-        """Heuristic: estimated travel time based on length and congestion."""
-        length = self.edge_length.get(edge_id, 100.0)
-        congestion = self.edge_congestion.get(edge_id, 0)
-        # base speed 13.89 m/s (50 km/h), penalized by congestion
-        speed = max(1.0, 13.89 - congestion * 1.5)
-        return length / speed
+    def update_costs(self, states):
+        self.edge_times = {edge: state.travel_time for edge, state in states.items()}
+        self.edge_costs = {edge: state.cost for edge, state in states.items()}
+        self.edge_congestion = defaultdict(int, {edge: state.count for edge, state in states.items()})
 
-    def _heuristic(self, u: str, goal: str) -> float:
-        if u not in self.edge_geoms or goal not in self.edge_geoms:
+    def _travel_time(self, edge):
+        if edge in self.edge_times:
+            return self.edge_times[edge]
+        speed = max(1.0, BASE_SPEED - self.edge_congestion.get(edge, 0) * CONGESTION_SPEED_PENALTY)
+        return self.edge_length.get(edge, 100.0) / speed
+
+    def cost(self, edge):
+        return self.edge_costs.get(edge, self._travel_time(edge))
+
+    def path_cost(self, path):
+        return sum(self.cost(edge) for edge in path)
+
+    def _heuristic(self, edge, goal):
+        if edge not in self.edge_geoms or goal not in self.edge_geoms:
             return 0.0
-        import math
-        ux, uy = self.edge_geoms[u][0]
-        gx, gy = self.edge_geoms[goal][0]
-        return math.sqrt((ux - gx)**2 + (uy - gy)**2) / 13.89
+        return math.dist(self.edge_geoms[edge][0], self.edge_geoms[goal][0]) / BASE_SPEED
 
-    def _ant_walk(self, start_edge: str, end_edge: str, max_steps: int = 200) -> list[str]:
-        """Single ant traversal from start to end edge."""
-        path = [start_edge]
-        current = start_edge
-        visited = {start_edge}
+    def _guidance(self, goal, deadline):
+        distances = {goal: 0.0}
+        queue = [(0.0, goal)]
+        while queue:
+            if time.perf_counter() >= deadline:
+                return None
+            distance, target = heapq.heappop(queue)
+            if distance != distances[target]:
+                continue
+            for source in self.reverse_graph.get(target, ()):
+                candidate = distance + self.cost(target)
+                if candidate < distances.get(source, math.inf):
+                    distances[source] = candidate
+                    heapq.heappush(queue, (candidate, source))
+        return distances
 
-        for _ in range(max_steps):
+    def _ant_walk(self, start_edge, end_edge, max_steps=None, *, guidance=None, deadline=math.inf):
+        if start_edge not in self.graph or end_edge not in self.graph:
+            return []
+        path, visited, attempted = [start_edge], {start_edge}, [set()]
+        limit = self.config.max_expansions if max_steps is None else max_steps
+        for _ in range(limit):
+            if time.perf_counter() >= deadline:
+                return []
+            current = path[-1]
             if current == end_edge:
-                break
-            neighbors = list(self.graph.get(current, []))
-            neighbors = [n for n in neighbors if n not in visited]
-            if not neighbors:
-                break
+                return path
+            candidates = sorted(edge for edge in self.graph.get(current, ())
+                                if edge not in visited and edge not in attempted[-1]
+                                and (guidance is None or edge in guidance))
+            if not candidates:
+                removed = path.pop()
+                visited.remove(removed)
+                attempted.pop()
+                if not path:
+                    return []
+                continue
+            # Log scores avoid overflow for large pheromone levels or exponents.
+            scores = [self.config.alpha * math.log(max(1e-12, self.pheromone[edge]))
+                      - self.config.beta * math.log(max(0.01, self.cost(edge)
+                        + (guidance[edge] if guidance is not None else self._heuristic(edge, end_edge))))
+                      for edge in candidates]
+            largest = max(scores)
+            weights = [math.exp(score - largest) for score in scores]
+            selected = self.rng.choices(candidates, weights=weights, k=1)[0]
+            attempted[-1].add(selected)
+            path.append(selected)
+            visited.add(selected)
+            attempted.append(set())
+        return []
 
-            # Probability based on pheromone and heuristic
-            scores = []
-            for n in neighbors:
-                tau = self.pheromone[n] ** ALPHA
-                est_rem = self._travel_time(n) + self._heuristic(n, end_edge)
-                eta = (1.0 / max(0.1, est_rem)) ** BETA
-                scores.append(tau * eta)
-
-            total = sum(scores)
-            if total == 0:
-                next_edge = random.choice(neighbors)
-            else:
-                probs = [s / total for s in scores]
-                next_edge = random.choices(neighbors, weights=probs, k=1)[0]
-
-            path.append(next_edge)
-            visited.add(next_edge)
-            current = next_edge
-
-        return path
+    def begin_epoch(self, epoch):
+        if epoch != self._epoch:
+            self.evaporate()
+            self.pheromone_delta.clear()
+            self._epoch = epoch
 
     def evaporate(self):
-        """Apply pheromone evaporation to all edges."""
-        for edge in list(self.pheromone.keys()):
-            self.pheromone[edge] *= (1 - EVAPORATION)
-            if self.pheromone[edge] < 0.01:
-                self.pheromone[edge] = 0.01
+        for edge in list(self.pheromone):
+            self.pheromone[edge] = max(0.01, self.pheromone[edge] * (1 - self.config.evaporation))
 
-    def deposit(self, path: list[str], cost: float):
-        """Deposit pheromone on a path inversely proportional to cost."""
-        if cost <= 0:
+    def deposit(self, path, cost):
+        if cost <= 0 or not math.isfinite(cost):
             return
-        deposit_amount = Q / cost
         for edge in path:
-            self.pheromone[edge] += deposit_amount
-            self.pheromone_delta[edge] += deposit_amount  # track this cycle's gain
+            amount = self.config.q / cost
+            self.pheromone[edge] += amount
+            self.pheromone_delta[edge] += amount
 
-    def optimize(self, od_pairs: list[tuple[str, str]]) -> dict:
-        """
-        Run ACO for a set of origin-destination edge pairs.
-        Returns best routes found this cycle.
-        """
-        self.evaporate()
-        self.pheromone_delta.clear()  # reset delta at start of each cycle
+    def search(self, origin, destination, budget=None):
+        started = time.perf_counter()
+        deadline = started + (self.config.search_seconds if budget is None
+                              else min(budget, self.config.search_seconds))
+        def failed(reason):
+            return RouteSearchResult(computation_time=time.perf_counter() - started, failure_reason=reason)
+        if origin not in self.graph or destination not in self.graph:
+            return failed('unknown_edge')
+        if origin == destination:
+            return RouteSearchResult((origin,), self._travel_time(origin), self.cost(origin),
+                                     time.perf_counter() - started)
+        guidance = self._guidance(destination, deadline)
+        if guidance is None:
+            return failed('time_budget')
+        if origin not in guidance:
+            return failed('unreachable_destination')
+        best, best_cost = (), math.inf
+        for _ in range(self.config.iterations):
+            iteration_best, iteration_cost = (), math.inf
+            for _ in range(self.config.ants):
+                if time.perf_counter() >= deadline:
+                    break
+                path = self._ant_walk(origin, destination, guidance=guidance, deadline=deadline)
+                if path:
+                    cost = self.path_cost(path)
+                    if cost < iteration_cost:
+                        iteration_best, iteration_cost = tuple(path), cost
+                    if cost < best_cost:
+                        best, best_cost = tuple(path), cost
+            if iteration_best:
+                self.deposit(iteration_best, iteration_cost)
+            if time.perf_counter() >= deadline:
+                break
+        if not best:
+            return failed('time_budget' if time.perf_counter() >= deadline else 'ant_budget')
+        self.best_routes[(origin, destination)] = list(best)
+        return RouteSearchResult(best, sum(self._travel_time(edge) for edge in best), best_cost,
+                                 time.perf_counter() - started)
+
+    def optimize(self, od_pairs):
+        self.begin_epoch(0 if self._epoch is None else self._epoch + 1)
         results = {}
-
-        for (origin, dest) in od_pairs[:10]:  # cap to avoid blocking
-            best_path = None
-            best_cost = float('inf')
-
-            for _ in range(N_ANTS):
-                path = self._ant_walk(origin, dest)
-                cost = sum(self._travel_time(e) for e in path)
-                if cost < best_cost:
-                    best_cost = cost
-                    best_path = path
-
-            if best_path:
-                self.deposit(best_path, best_cost)
-                results[(origin, dest)] = {
-                    "path": best_path,
-                    "estimated_time": round(best_cost, 2),
-                    "edges_count": len(best_path)
-                }
-                self.best_routes[(origin, dest)] = best_path
-
+        for origin, destination in od_pairs[:10]:
+            result = self.search(origin, destination)
+            if result.path:
+                results[(origin, destination)] = result.as_legacy()
         return results
 
-    def get_pheromone_snapshot(self, top_n: int = 20) -> list[dict]:
-        """
-        Return top N edges by pheromone delta (gained THIS cycle).
-        This reflects which edges ants are actively choosing RIGHT NOW,
-        not which edges have accumulated the most over all time.
-        Falls back to absolute pheromone if no delta exists yet.
-        """
+    def get_pheromone_snapshot(self, top_n=20):
         source = self.pheromone_delta if any(self.pheromone_delta.values()) else self.pheromone
-        sorted_edges = sorted(source.items(), key=lambda x: x[1], reverse=True)
-        max_val = sorted_edges[0][1] if sorted_edges else 1.0
-        return [
-            {
-                "edge": e,
-                "pheromone": round(self.pheromone[e], 3),   # absolute (for display value)
-                "intensity": round(v / max_val, 3)           # relative 0-1 (for bar width)
-            }
-            for e, v in sorted_edges[:top_n]
-        ]
+        ordered = sorted(source.items(), key=lambda item: item[1], reverse=True)[:top_n]
+        maximum = ordered[0][1] if ordered else 1.0
+        return [{'edge': edge, 'pheromone': round(self.pheromone[edge], 3),
+                 'intensity': round(value / max(maximum, 1e-12), 3)} for edge, value in ordered]

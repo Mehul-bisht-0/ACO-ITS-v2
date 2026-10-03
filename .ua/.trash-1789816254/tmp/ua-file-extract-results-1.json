@@ -1,0 +1,343 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 2,
+  "filesSkipped": [
+    "requirements.txt"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 2,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "results": [
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 138,
+      "nonEmptyLines": 103,
+      "sections": [
+        {
+          "heading": "ACO-ITS — Ant Colony Optimization for Intelligent Transportation Systems",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Features",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Project Structure",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "Quick Start",
+          "level": 2,
+          "line": 60
+        },
+        {
+          "heading": "1. Install Dependencies",
+          "level": 3,
+          "line": 62
+        },
+        {
+          "heading": "2. Download Simulation Data",
+          "level": 3,
+          "line": 68
+        },
+        {
+          "heading": "3. Start the Server",
+          "level": 3,
+          "line": 82
+        },
+        {
+          "heading": "API Endpoints",
+          "level": 2,
+          "line": 92
+        },
+        {
+          "heading": "Algorithm Details",
+          "level": 2,
+          "line": 109
+        },
+        {
+          "heading": "Ant Colony Optimization (ACO)",
+          "level": 3,
+          "line": 111
+        },
+        {
+          "heading": "Particle Swarm Optimization (PSO)",
+          "level": 3,
+          "line": 116
+        },
+        {
+          "heading": "Technologies",
+          "level": 2,
+          "line": 125
+        },
+        {
+          "heading": "License",
+          "level": 2,
+          "line": 136
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 13
+      }
+    },
+    {
+      "path": "aco_its_project_explanation.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 415,
+      "nonEmptyLines": 305,
+      "sections": [
+        {
+          "heading": "ACO-ITS: Complete Project Explanation",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Table of Contents",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "What Is ACO-ITS?",
+          "level": 2,
+          "line": 16
+        },
+        {
+          "heading": "Production Pipeline & Data Loading",
+          "level": 2,
+          "line": 29
+        },
+        {
+          "heading": "Step 1: Server Startup — `run_server.py`",
+          "level": 3,
+          "line": 31
+        },
+        {
+          "heading": "Step 2: FastAPI App Initialization — `main.py`",
+          "level": 3,
+          "line": 39
+        },
+        {
+          "heading": "Step 3: Data Loading — `@app.on_event(\"startup\")`",
+          "level": 3,
+          "line": 45
+        },
+        {
+          "heading": "File 1: `trajectories_full.csv` (~880 MB) — **CSV**",
+          "level": 4,
+          "line": 49
+        },
+        {
+          "heading": "File 2: `network.net.xml` — **XML**",
+          "level": 4,
+          "line": 60
+        },
+        {
+          "heading": "File 3: `routes.rou.xml` — **XML**",
+          "level": 4,
+          "line": 72
+        },
+        {
+          "heading": "Summary: Which Format Is Used For What",
+          "level": 3,
+          "line": 82
+        },
+        {
+          "heading": "How Files Are Connected",
+          "level": 2,
+          "line": 95
+        },
+        {
+          "heading": "File Dependency Chain",
+          "level": 3,
+          "line": 120
+        },
+        {
+          "heading": "API Endpoints & Why They Are Necessary",
+          "level": 2,
+          "line": 134
+        },
+        {
+          "heading": "Are the APIs necessary?",
+          "level": 3,
+          "line": 136
+        },
+        {
+          "heading": "Endpoint Reference",
+          "level": 3,
+          "line": 140
+        },
+        {
+          "heading": "ACO Engine — Step-by-Step",
+          "level": 2,
+          "line": 157
+        },
+        {
+          "heading": "Location: [aco_engine.py](file:///c:/Users/Mehul%20Bisht/Desktop/ACO-ITS/ACO-for-ITS/src/backend/optimization/aco_engine.py)",
+          "level": 3,
+          "line": 159
+        },
+        {
+          "heading": "Hyperparameters",
+          "level": 3,
+          "line": 161
+        },
+        {
+          "heading": "Step-by-Step Execution",
+          "level": 3,
+          "line": 172
+        },
+        {
+          "heading": "How `_travel_time` Works",
+          "level": 3,
+          "line": 225
+        },
+        {
+          "heading": "How `_heuristic` Works",
+          "level": 3,
+          "line": 234
+        },
+        {
+          "heading": "PSO Engine — Where & How It Is Used",
+          "level": 2,
+          "line": 245
+        },
+        {
+          "heading": "Location: [pso_engine.py](file:///c:/Users/Mehul%20Bisht/Desktop/ACO-ITS/ACO-for-ITS/src/backend/optimization/pso_engine.py)",
+          "level": 3,
+          "line": 247
+        },
+        {
+          "heading": "Where PSO Is Called",
+          "level": 3,
+          "line": 249
+        },
+        {
+          "heading": "What PSO Optimizes",
+          "level": 3,
+          "line": 264
+        },
+        {
+          "heading": "Hyperparameters",
+          "level": 3,
+          "line": 268
+        },
+        {
+          "heading": "Step-by-Step Execution",
+          "level": 3,
+          "line": 280
+        },
+        {
+          "heading": "PSO Output Example",
+          "level": 3,
+          "line": 310
+        },
+        {
+          "heading": "Why Use ACO When Dijkstra / A* Exist?",
+          "level": 2,
+          "line": 323
+        },
+        {
+          "heading": "The Core Problem with Dijkstra / A*",
+          "level": 3,
+          "line": 325
+        },
+        {
+          "heading": "ACO's Advantage: Multi-Agent Awareness",
+          "level": 3,
+          "line": 331
+        },
+        {
+          "heading": "Benchmark Results (from this project)",
+          "level": 3,
+          "line": 341
+        },
+        {
+          "heading": "When to Use What",
+          "level": 3,
+          "line": 352
+        },
+        {
+          "heading": "Novelty of This Project",
+          "level": 2,
+          "line": 363
+        },
+        {
+          "heading": "1. Dual Bio-Inspired Optimization",
+          "level": 3,
+          "line": 365
+        },
+        {
+          "heading": "2. Real SUMO Simulation Data",
+          "level": 3,
+          "line": 371
+        },
+        {
+          "heading": "3. Real-Time Closed-Loop System",
+          "level": 3,
+          "line": 374
+        },
+        {
+          "heading": "4. Congestion-Aware Heuristic",
+          "level": 3,
+          "line": 377
+        },
+        {
+          "heading": "5. V2V Communication Simulation",
+          "level": 3,
+          "line": 380
+        },
+        {
+          "heading": "6. Historical Fallback Routing",
+          "level": 3,
+          "line": 383
+        },
+        {
+          "heading": "How to Use It",
+          "level": 2,
+          "line": 388
+        },
+        {
+          "heading": "Setup",
+          "level": 3,
+          "line": 390
+        },
+        {
+          "heading": "Using the Dashboard (http://localhost:8000)",
+          "level": 3,
+          "line": 403
+        },
+        {
+          "heading": "Running the Benchmark",
+          "level": 3,
+          "line": 411
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 45
+      }
+    }
+  ]
+}

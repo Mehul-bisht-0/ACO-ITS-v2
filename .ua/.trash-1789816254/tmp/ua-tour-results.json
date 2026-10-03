@@ -1,0 +1,753 @@
+{
+  "scriptCompleted": true,
+  "entryPointCandidates": [
+    {
+      "id": "document:README.md",
+      "score": 5,
+      "name": "README.md",
+      "summary": "Project overview and quick-start guide for the ACO-ITS traffic optimization system, covering its bio-inspired routing and signal-control features, repository layout, setup workflow, REST API, and technology stack."
+    },
+    {
+      "id": "file:src/backend/api/main.py",
+      "score": 4,
+      "name": "main.py",
+      "summary": "Defines the FastAPI server, loads SUMO data into shared optimization services, exposes traffic and navigation endpoints, and serves the frontend dashboard."
+    },
+    {
+      "id": "file:src/frontend/assets/js/app.js",
+      "score": 3,
+      "name": "app.js",
+      "summary": "Runs the interactive driver HUD, polling backend APIs, interpolating vehicle motion, rendering the road network on canvas, planning routes, and managing playback and connection state."
+    },
+    {
+      "id": "document:aco_its_project_explanation.md",
+      "score": 2,
+      "name": "aco_its_project_explanation.md",
+      "summary": "Detailed architecture and algorithm guide explaining the production data pipeline, component dependencies, API responsibilities, ACO and PSO execution, benchmark tradeoffs, project novelty, and operating instructions."
+    },
+    {
+      "id": "file:config/settings.py",
+      "score": 2,
+      "name": "settings.py",
+      "summary": "Centralizes ACO, PSO, simulation, server, data-path, congestion, and speed constants used to configure the traffic optimization system."
+    }
+  ],
+  "fanInRanking": [
+    {
+      "id": "class:src/backend/api/main.py:SimData",
+      "fanIn": 2,
+      "name": "SimData"
+    },
+    {
+      "id": "class:src/backend/core/driver_model.py:DriverModel",
+      "fanIn": 2,
+      "name": "DriverModel"
+    },
+    {
+      "id": "class:src/backend/core/traffic_engine.py:TrafficEngine",
+      "fanIn": 2,
+      "name": "TrafficEngine"
+    },
+    {
+      "id": "class:src/backend/optimization/aco_engine.py:ACOEngine",
+      "fanIn": 2,
+      "name": "ACOEngine"
+    },
+    {
+      "id": "class:src/backend/optimization/pso_engine.py:PSOEngine",
+      "fanIn": 2,
+      "name": "PSOEngine"
+    },
+    {
+      "id": "class:tmp/pdfs/build_study_guide.py:Diagram",
+      "fanIn": 2,
+      "name": "Diagram"
+    },
+    {
+      "id": "document:requirements.txt",
+      "fanIn": 2,
+      "name": "requirements.txt"
+    },
+    {
+      "id": "function:convert_trajectories.py:convert",
+      "fanIn": 2,
+      "name": "convert"
+    },
+    {
+      "id": "function:docs/benchmark.py:_bfs_path",
+      "fanIn": 2,
+      "name": "_bfs_path"
+    },
+    {
+      "id": "function:docs/benchmark.py:aco_solve",
+      "fanIn": 2,
+      "name": "aco_solve"
+    },
+    {
+      "id": "function:docs/benchmark.py:aco_solve_shared",
+      "fanIn": 2,
+      "name": "aco_solve_shared"
+    },
+    {
+      "id": "function:docs/benchmark.py:astar",
+      "fanIn": 2,
+      "name": "astar"
+    },
+    {
+      "id": "function:docs/benchmark.py:bellman_ford",
+      "fanIn": 2,
+      "name": "bellman_ford"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_bar",
+      "fanIn": 2,
+      "name": "chart_bar"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_box",
+      "fanIn": 2,
+      "name": "chart_box"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_gap",
+      "fanIn": 2,
+      "name": "chart_gap"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_scatter",
+      "fanIn": 2,
+      "name": "chart_scatter"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_success",
+      "fanIn": 2,
+      "name": "chart_success"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_summary",
+      "fanIn": 2,
+      "name": "chart_summary"
+    },
+    {
+      "id": "function:docs/benchmark.py:dijkstra",
+      "fanIn": 2,
+      "name": "dijkstra"
+    }
+  ],
+  "fanOutRanking": [
+    {
+      "id": "file:docs/benchmark.py",
+      "fanOut": 38,
+      "name": "benchmark.py"
+    },
+    {
+      "id": "file:tmp/pdfs/build_study_guide.py",
+      "fanOut": 34,
+      "name": "build_study_guide.py"
+    },
+    {
+      "id": "file:src/backend/api/main.py",
+      "fanOut": 26,
+      "name": "main.py"
+    },
+    {
+      "id": "file:src/backend/core/traffic_engine.py",
+      "fanOut": 4,
+      "name": "traffic_engine.py"
+    },
+    {
+      "id": "document:aco_its_project_explanation.md",
+      "fanOut": 2,
+      "name": "aco_its_project_explanation.md"
+    },
+    {
+      "id": "file:convert_trajectories.py",
+      "fanOut": 2,
+      "name": "convert_trajectories.py"
+    },
+    {
+      "id": "file:src/backend/core/driver_model.py",
+      "fanOut": 2,
+      "name": "driver_model.py"
+    },
+    {
+      "id": "file:src/backend/optimization/aco_engine.py",
+      "fanOut": 2,
+      "name": "aco_engine.py"
+    },
+    {
+      "id": "file:src/backend/optimization/pso_engine.py",
+      "fanOut": 2,
+      "name": "pso_engine.py"
+    },
+    {
+      "id": "file:src/frontend/index.html",
+      "fanOut": 2,
+      "name": "index.html"
+    },
+    {
+      "id": "document:data/simulation/README.txt",
+      "fanOut": 1,
+      "name": "README.txt"
+    },
+    {
+      "id": "document:docs/algorithm_comparison.md",
+      "fanOut": 1,
+      "name": "algorithm_comparison.md"
+    },
+    {
+      "id": "document:README.md",
+      "fanOut": 1,
+      "name": "README.md"
+    },
+    {
+      "id": "file:src/frontend/assets/js/app.js",
+      "fanOut": 1,
+      "name": "app.js"
+    },
+    {
+      "id": "class:src/backend/api/main.py:SimData",
+      "fanOut": 0,
+      "name": "SimData"
+    },
+    {
+      "id": "class:src/backend/core/driver_model.py:DriverModel",
+      "fanOut": 0,
+      "name": "DriverModel"
+    },
+    {
+      "id": "class:src/backend/core/traffic_engine.py:TrafficEngine",
+      "fanOut": 0,
+      "name": "TrafficEngine"
+    },
+    {
+      "id": "class:src/backend/optimization/aco_engine.py:ACOEngine",
+      "fanOut": 0,
+      "name": "ACOEngine"
+    },
+    {
+      "id": "class:src/backend/optimization/pso_engine.py:PSOEngine",
+      "fanOut": 0,
+      "name": "PSOEngine"
+    },
+    {
+      "id": "class:tmp/pdfs/build_study_guide.py:Diagram",
+      "fanOut": 0,
+      "name": "Diagram"
+    }
+  ],
+  "bfsTraversal": {
+    "startNode": "file:run_server.py",
+    "order": [
+      "file:run_server.py"
+    ],
+    "depthMap": {
+      "file:run_server.py": 0
+    },
+    "byDepth": {
+      "0": [
+        "file:run_server.py"
+      ]
+    }
+  },
+  "nonCodeFiles": {
+    "documentation": [
+      {
+        "id": "document:README.md",
+        "name": "README.md",
+        "type": "document",
+        "summary": "Project overview and quick-start guide for the ACO-ITS traffic optimization system, covering its bio-inspired routing and signal-control features, repository layout, setup workflow, REST API, and technology stack."
+      },
+      {
+        "id": "document:aco_its_project_explanation.md",
+        "name": "aco_its_project_explanation.md",
+        "type": "document",
+        "summary": "Detailed architecture and algorithm guide explaining the production data pipeline, component dependencies, API responsibilities, ACO and PSO execution, benchmark tradeoffs, project novelty, and operating instructions."
+      },
+      {
+        "id": "document:requirements.txt",
+        "name": "requirements.txt",
+        "type": "document",
+        "summary": "Minimal Python runtime dependency list for the FastAPI server, Uvicorn hosting, Pandas and NumPy data processing, and multipart request support."
+      },
+      {
+        "id": "document:data/simulation/README.txt",
+        "name": "README.txt",
+        "type": "document",
+        "summary": "Directs users to place downloaded SUMO simulation files in this directory."
+      },
+      {
+        "id": "document:docs/algorithm_comparison.md",
+        "name": "algorithm_comparison.md",
+        "type": "document",
+        "summary": "Reports a reproducible congestion-aware comparison of ACO, Dijkstra, Bellman-Ford, and A* on the SUMO network, including performance tables, charts, and ITS tradeoffs."
+      }
+    ],
+    "infrastructure": [],
+    "data": [],
+    "config": [
+      {
+        "id": "config:.ua/config.json",
+        "name": "config.json",
+        "type": "config",
+        "summary": "Selects English as the output language for Understand-Anything analysis artifacts."
+      },
+      {
+        "id": "config:.ua/tmp/ua-scan-files.json",
+        "name": "ua-scan-files.json",
+        "type": "config",
+        "summary": "Generated project scan inventory recording discovered files, language statistics, ignore decisions, and scanner metadata for graph construction."
+      }
+    ]
+  },
+  "clusters": [],
+  "layers": {
+    "count": 7,
+    "list": [
+      {
+        "id": "layer:api",
+        "name": "API and Application Entry Layer",
+        "description": "Bootstraps the Uvicorn-hosted FastAPI application and exposes traffic, navigation, optimization, and dashboard endpoints."
+      },
+      {
+        "id": "layer:service",
+        "name": "Traffic Service Layer",
+        "description": "Coordinates SUMO traffic replay and converts optimized road paths into congestion-aware driver guidance."
+      },
+      {
+        "id": "layer:optimization",
+        "name": "Optimization Engine Layer",
+        "description": "Implements the ACO routing and PSO signal-timing algorithms used to optimize live traffic conditions."
+      },
+      {
+        "id": "layer:ui",
+        "name": "Driver Dashboard Layer",
+        "description": "Provides the responsive browser dashboard, canvas map, route-planning controls, live API polling, and driver guidance presentation."
+      },
+      {
+        "id": "layer:data",
+        "name": "Simulation Data Layer",
+        "description": "Acquires, preserves, configures, and transforms SUMO simulation datasets and generated vehicle trajectories."
+      },
+      {
+        "id": "layer:config",
+        "name": "Configuration and Tooling Layer",
+        "description": "Defines runtime dependencies, optimization and simulation parameters, and metadata used by the repository analysis tooling."
+      },
+      {
+        "id": "layer:documentation",
+        "name": "Documentation and Evaluation Layer",
+        "description": "Explains the system architecture and algorithms, benchmarks routing strategies on SUMO data, and produces supporting study material."
+      }
+    ]
+  },
+  "nodeSummaryIndex": {
+    "document:README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Project overview and quick-start guide for the ACO-ITS traffic optimization system, covering its bio-inspired routing and signal-control features, repository layout, setup workflow, REST API, and technology stack."
+    },
+    "document:aco_its_project_explanation.md": {
+      "name": "aco_its_project_explanation.md",
+      "type": "document",
+      "summary": "Detailed architecture and algorithm guide explaining the production data pipeline, component dependencies, API responsibilities, ACO and PSO execution, benchmark tradeoffs, project novelty, and operating instructions."
+    },
+    "document:requirements.txt": {
+      "name": "requirements.txt",
+      "type": "document",
+      "summary": "Minimal Python runtime dependency list for the FastAPI server, Uvicorn hosting, Pandas and NumPy data processing, and multipart request support."
+    },
+    "config:.ua/config.json": {
+      "name": "config.json",
+      "type": "config",
+      "summary": "Selects English as the output language for Understand-Anything analysis artifacts."
+    },
+    "config:.ua/tmp/ua-scan-files.json": {
+      "name": "ua-scan-files.json",
+      "type": "config",
+      "summary": "Generated project scan inventory recording discovered files, language statistics, ignore decisions, and scanner metadata for graph construction."
+    },
+    "file:config/settings.py": {
+      "name": "settings.py",
+      "type": "file",
+      "summary": "Centralizes ACO, PSO, simulation, server, data-path, congestion, and speed constants used to configure the traffic optimization system."
+    },
+    "file:convert_trajectories.py": {
+      "name": "convert_trajectories.py",
+      "type": "file",
+      "summary": "Streams SUMO FCD trajectory XML and converts vehicle positions into a semicolon-delimited CSV while clearing parsed elements to limit memory use."
+    },
+    "function:convert_trajectories.py:convert": {
+      "name": "convert",
+      "type": "function",
+      "summary": "Incrementally parses SUMO trajectory XML and writes timestamped vehicle coordinates, lane, and speed records to semicolon-delimited CSV."
+    },
+    "file:data/.gitkeep": {
+      "name": ".gitkeep",
+      "type": "file",
+      "summary": "Keeps the project data directory present in version control before datasets are downloaded or generated."
+    },
+    "file:data/simulation/.gitkeep": {
+      "name": ".gitkeep",
+      "type": "file",
+      "summary": "Keeps the SUMO simulation data directory present in version control before large simulation assets are obtained."
+    },
+    "document:data/simulation/README.txt": {
+      "name": "README.txt",
+      "type": "document",
+      "summary": "Directs users to place downloaded SUMO simulation files in this directory."
+    },
+    "file:data/simulation/download_data.py": {
+      "name": "download_data.py",
+      "type": "file",
+      "summary": "Downloads the shared SUMO simulation dataset folder from Google Drive into the simulation data directory."
+    },
+    "file:data/simulation/simulation.sumocfg": {
+      "name": "simulation.sumocfg",
+      "type": "file",
+      "summary": "Configures a two-hour SUMO run using the network and route XML inputs, producing trajectory, trip, and summary outputs with collision warnings."
+    },
+    "document:docs/algorithm_comparison.md": {
+      "name": "algorithm_comparison.md",
+      "type": "document",
+      "summary": "Reports a reproducible congestion-aware comparison of ACO, Dijkstra, Bellman-Ford, and A* on the SUMO network, including performance tables, charts, and ITS tradeoffs."
+    },
+    "file:docs/benchmark.py": {
+      "name": "benchmark.py",
+      "type": "file",
+      "summary": "Runs congestion-aware route benchmarks for ACO, Dijkstra, Bellman-Ford, and A* on real SUMO data, evaluates system-level route overlap, and renders comparison charts."
+    },
+    "function:docs/benchmark.py:load_network": {
+      "name": "load_network",
+      "type": "function",
+      "summary": "Parses SUMO network XML into edge lengths and geometric centroids used by routing algorithms."
+    },
+    "function:docs/benchmark.py:load_routes": {
+      "name": "load_routes",
+      "type": "function",
+      "summary": "Parses vehicle routes into directed edge adjacency and a collection of valid historical routes."
+    },
+    "function:docs/benchmark.py:load_congestion": {
+      "name": "load_congestion",
+      "type": "function",
+      "summary": "Samples real trajectory timesteps and aggregates vehicles per road edge into congestion snapshots."
+    },
+    "function:docs/benchmark.py:tt": {
+      "name": "tt",
+      "type": "function",
+      "summary": "Calculates edge travel time from length and a quadratic congestion penalty."
+    },
+    "function:docs/benchmark.py:dijkstra": {
+      "name": "dijkstra",
+      "type": "function",
+      "summary": "Finds a minimum congestion-weighted path with heap-based Dijkstra search."
+    },
+    "function:docs/benchmark.py:bellman_ford": {
+      "name": "bellman_ford",
+      "type": "function",
+      "summary": "Restricts the reachable subgraph, relaxes its edges, and reconstructs a congestion-weighted Bellman-Ford path."
+    },
+    "function:docs/benchmark.py:astar": {
+      "name": "astar",
+      "type": "function",
+      "summary": "Finds a congestion-weighted route using Euclidean travel-time estimates as the A* heuristic."
+    },
+    "function:docs/benchmark.py:_bfs_path": {
+      "name": "_bfs_path",
+      "type": "function",
+      "summary": "Finds any reachable path with bounded breadth-first search to seed ACO pheromone."
+    },
+    "function:docs/benchmark.py:aco_solve": {
+      "name": "aco_solve",
+      "type": "function",
+      "summary": "Runs an independently initialized, BFS-seeded ant colony search with evaporation, backtracking, and elite reinforcement."
+    },
+    "function:docs/benchmark.py:aco_solve_shared": {
+      "name": "aco_solve_shared",
+      "type": "function",
+      "summary": "Runs ACO while retaining a shared pheromone map across origin-destination queries to accumulate routing knowledge."
+    },
+    "function:docs/benchmark.py:run_benchmark": {
+      "name": "run_benchmark",
+      "type": "function",
+      "summary": "Times four routing algorithms over real origin-destination pairs and evaluates their aggregate congestion impact when routes overlap."
+    },
+    "function:docs/benchmark.py:save": {
+      "name": "save",
+      "type": "function",
+      "summary": "Writes a Matplotlib figure to the benchmark figures directory and closes it."
+    },
+    "function:docs/benchmark.py:chart_bar": {
+      "name": "chart_bar",
+      "type": "function",
+      "summary": "Renders a bar chart with dispersion error bars for a selected benchmark metric."
+    },
+    "function:docs/benchmark.py:chart_box": {
+      "name": "chart_box",
+      "type": "function",
+      "summary": "Renders per-algorithm box plots for a selected benchmark metric."
+    },
+    "function:docs/benchmark.py:chart_scatter": {
+      "name": "chart_scatter",
+      "type": "function",
+      "summary": "Plots execution time against congestion-aware path cost for each routing algorithm."
+    },
+    "function:docs/benchmark.py:chart_gap": {
+      "name": "chart_gap",
+      "type": "function",
+      "summary": "Visualizes ACO path-cost overhead relative to Dijkstra for each origin-destination pair."
+    },
+    "function:docs/benchmark.py:chart_success": {
+      "name": "chart_success",
+      "type": "function",
+      "summary": "Charts the percentage of origin-destination pairs solved by each algorithm."
+    },
+    "function:docs/benchmark.py:chart_summary": {
+      "name": "chart_summary",
+      "type": "function",
+      "summary": "Renders a styled table summarizing timing, cost, path length, and success metrics."
+    },
+    "function:docs/benchmark.py:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Loads benchmark inputs, selects reproducible origin-destination pairs, runs comparisons, prints results, and generates all charts."
+    },
+    "file:run_server.py": {
+      "name": "run_server.py",
+      "type": "file",
+      "summary": "Bootstraps the FastAPI application with Uvicorn after adding the project core, optimization, and configuration directories to the Python import path."
+    },
+    "file:src/backend/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Marks the backend directory as a Python package."
+    },
+    "file:src/backend/api/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Marks the backend API directory as a Python package."
+    },
+    "file:src/backend/api/main.py": {
+      "name": "main.py",
+      "type": "file",
+      "summary": "Defines the FastAPI server, loads SUMO data into shared optimization services, exposes traffic and navigation endpoints, and serves the frontend dashboard."
+    },
+    "function:src/backend/api/main.py:load_data": {
+      "name": "load_data",
+      "type": "function",
+      "summary": "Loads trajectories, network geometry, and historical routes at server startup, then publishes simulation bounds through shared state."
+    },
+    "function:src/backend/api/main.py:get_meta": {
+      "name": "get_meta",
+      "type": "function",
+      "summary": "Returns loaded simulation time bounds and map coordinate extents for frontend initialization."
+    },
+    "function:src/backend/api/main.py:get_vehicles": {
+      "name": "get_vehicles",
+      "type": "function",
+      "summary": "Returns formatted vehicle states at the simulation timestep nearest the requested value."
+    },
+    "function:src/backend/api/main.py:get_optimization": {
+      "name": "get_optimization",
+      "type": "function",
+      "summary": "Runs the combined ACO and PSO optimization cycle for a requested timestep."
+    },
+    "function:src/backend/api/main.py:get_driver_advice": {
+      "name": "get_driver_advice",
+      "type": "function",
+      "summary": "Finds a vehicle, optimizes its remaining route when possible, and returns turn-by-turn guidance with a historical-route fallback."
+    },
+    "function:src/backend/api/main.py:get_edges": {
+      "name": "get_edges",
+      "type": "function",
+      "summary": "Returns sorted non-internal network edge identifiers for route-planner selection."
+    },
+    "function:src/backend/api/main.py:get_random_trip": {
+      "name": "get_random_trip",
+      "type": "function",
+      "summary": "Selects a connected origin-destination pair from historical routes."
+    },
+    "function:src/backend/api/main.py:get_network_geometry": {
+      "name": "get_network_geometry",
+      "type": "function",
+      "summary": "Serializes non-internal road polylines, lengths, and map bounds for canvas rendering."
+    },
+    "function:src/backend/api/main.py:get_route_plan": {
+      "name": "get_route_plan",
+      "type": "function",
+      "summary": "Validates an origin and destination, applies current congestion, searches for an ACO route, and returns guidance plus per-edge metrics."
+    },
+    "function:src/backend/api/main.py:get_pheromones": {
+      "name": "get_pheromones",
+      "type": "function",
+      "summary": "Returns the strongest current ACO pheromone changes for visualization."
+    },
+    "function:src/backend/api/main.py:get_convergence": {
+      "name": "get_convergence",
+      "type": "function",
+      "summary": "Returns PSO fitness history and the current finite convergence score."
+    },
+    "class:src/backend/api/main.py:SimData": {
+      "name": "SimData",
+      "type": "class",
+      "summary": "Stores process-wide trajectory availability, time bounds, and coordinate bounds shared by API handlers."
+    },
+    "file:src/backend/core/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Marks the traffic core directory as a Python package."
+    },
+    "file:src/backend/core/driver_model.py": {
+      "name": "driver_model.py",
+      "type": "file",
+      "summary": "Transforms optimized edge paths into turn-by-turn driver instructions by combining road geometry, lengths, and congestion-aware travel times."
+    },
+    "class:src/backend/core/driver_model.py:DriverModel": {
+      "name": "DriverModel",
+      "type": "class",
+      "summary": "Generates turn-by-turn instructions and classifies turns from consecutive road-edge geometry vectors."
+    },
+    "file:src/backend/core/traffic_engine.py": {
+      "name": "traffic_engine.py",
+      "type": "file",
+      "summary": "Orchestrates SUMO trajectory replay, network and route ingestion, ACO route optimization, PSO signal timing, and per-timestep traffic responses."
+    },
+    "class:src/backend/core/traffic_engine.py:TrafficEngine": {
+      "name": "TrafficEngine",
+      "type": "class",
+      "summary": "Coordinates simulation datasets, road topology, current vehicle states, and the ACO and PSO engines used for live optimization."
+    },
+    "file:src/backend/optimization/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Marks the optimization engine directory as a Python package."
+    },
+    "file:src/backend/optimization/aco_engine.py": {
+      "name": "aco_engine.py",
+      "type": "file",
+      "summary": "Implements congestion-aware Ant Colony Optimization over a route-derived road graph with pheromone evaporation, deposition, heuristic exploration, and route snapshots."
+    },
+    "class:src/backend/optimization/aco_engine.py:ACOEngine": {
+      "name": "ACOEngine",
+      "type": "class",
+      "summary": "Maintains the road graph, congestion, pheromone state, and probabilistic ant search used to optimize routes."
+    },
+    "file:src/backend/optimization/pso_engine.py": {
+      "name": "pso_engine.py",
+      "type": "file",
+      "summary": "Implements Particle Swarm Optimization for traffic-signal green phases using junction congestion as the fitness signal and retaining convergence history."
+    },
+    "class:src/backend/optimization/pso_engine.py:PSOEngine": {
+      "name": "PSOEngine",
+      "type": "class",
+      "summary": "Maintains the signal-timing swarm, personal and global optima, junction congestion, and convergence history."
+    },
+    "file:src/frontend/assets/css/style.css": {
+      "name": "style.css",
+      "type": "file",
+      "summary": "Defines the responsive glass-panel HUD, map overlays, navigation panels, playback controls, gauges, connection states, and animations for the driver dashboard."
+    },
+    "file:src/frontend/assets/js/app.js": {
+      "name": "app.js",
+      "type": "file",
+      "summary": "Runs the interactive driver HUD, polling backend APIs, interpolating vehicle motion, rendering the road network on canvas, planning routes, and managing playback and connection state."
+    },
+    "file:src/frontend/index.html": {
+      "name": "index.html",
+      "type": "file",
+      "summary": "Provides the single-page driver navigation dashboard structure with canvas map, route planner, turn guidance, map controls, congestion gauge, playback controls, and reconnect overlay."
+    },
+    "file:tmp/pdfs/build_study_guide.py": {
+      "name": "build_study_guide.py",
+      "type": "file",
+      "summary": "Builds a styled PDF interview study guide for the codebase using ReportLab, including architecture diagrams, deployment flows, tables, and operational guidance."
+    },
+    "function:tmp/pdfs/build_study_guide.py:P": {
+      "name": "P",
+      "type": "function",
+      "summary": "Creates a ReportLab paragraph using a named project style."
+    },
+    "function:tmp/pdfs/build_study_guide.py:bullet": {
+      "name": "bullet",
+      "type": "function",
+      "summary": "Creates a compact bullet paragraph for study-guide lists."
+    },
+    "function:tmp/pdfs/build_study_guide.py:section": {
+      "name": "section",
+      "type": "function",
+      "summary": "Creates a section heading, divider, and spacing block for the PDF."
+    },
+    "function:tmp/pdfs/build_study_guide.py:mini_table": {
+      "name": "mini_table",
+      "type": "function",
+      "summary": "Builds a compact, optionally headed ReportLab table with consistent borders, padding, and typography."
+    },
+    "function:tmp/pdfs/build_study_guide.py:header_footer": {
+      "name": "header_footer",
+      "type": "function",
+      "summary": "Draws recurring page header and footer content on each PDF page."
+    },
+    "function:tmp/pdfs/build_study_guide.py:add_title": {
+      "name": "add_title",
+      "type": "function",
+      "summary": "Adds the study guide title page and high-level project framing."
+    },
+    "function:tmp/pdfs/build_study_guide.py:add_overview": {
+      "name": "add_overview",
+      "type": "function",
+      "summary": "Adds project overview and problem-definition content to the document story."
+    },
+    "function:tmp/pdfs/build_study_guide.py:add_architecture": {
+      "name": "add_architecture",
+      "type": "function",
+      "summary": "Adds architecture explanation and diagrams for the traffic optimization system."
+    },
+    "function:tmp/pdfs/build_study_guide.py:add_stack": {
+      "name": "add_stack",
+      "type": "function",
+      "summary": "Adds a concise technology-stack reference section."
+    },
+    "function:tmp/pdfs/build_study_guide.py:add_scalability": {
+      "name": "add_scalability",
+      "type": "function",
+      "summary": "Adds scalability analysis and operational scaling recommendations."
+    },
+    "function:tmp/pdfs/build_study_guide.py:add_aws": {
+      "name": "add_aws",
+      "type": "function",
+      "summary": "Adds an AWS deployment architecture section and supporting diagram."
+    },
+    "function:tmp/pdfs/build_study_guide.py:add_prod": {
+      "name": "add_prod",
+      "type": "function",
+      "summary": "Adds production-readiness concerns, controls, and deployment guidance."
+    },
+    "function:tmp/pdfs/build_study_guide.py:add_workflow": {
+      "name": "add_workflow",
+      "type": "function",
+      "summary": "Adds an end-to-end request and optimization workflow section."
+    },
+    "function:tmp/pdfs/build_study_guide.py:add_gotchas": {
+      "name": "add_gotchas",
+      "type": "function",
+      "summary": "Adds implementation pitfalls and interview discussion points."
+    },
+    "function:tmp/pdfs/build_study_guide.py:add_cheat_sheet": {
+      "name": "add_cheat_sheet",
+      "type": "function",
+      "summary": "Adds a condensed interview cheat sheet of key concepts and facts."
+    },
+    "function:tmp/pdfs/build_study_guide.py:build": {
+      "name": "build",
+      "type": "function",
+      "summary": "Assembles all study-guide sections and renders the final PDF artifact."
+    },
+    "class:tmp/pdfs/build_study_guide.py:Diagram": {
+      "name": "Diagram",
+      "type": "class",
+      "summary": "Custom ReportLab flowable that renders labeled architecture, sequence, cloud, and deployment diagrams."
+    }
+  },
+  "totalNodes": 81,
+  "totalEdges": 118
+}

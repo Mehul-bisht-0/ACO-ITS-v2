@@ -1,0 +1,33 @@
+{
+  "projectRoot": "C:\\Users\\Mehul Bisht\\Desktop\\ACO-ITS\\ACO-for-ITS",
+  "files": [
+    {"path":".ua/config.json","language":"json","sizeLines":3,"fileCategory":"config"},
+    {"path":".ua/tmp/ua-scan-files.json","language":"json","sizeLines":191,"fileCategory":"config"},
+    {"path":"README.md","language":"markdown","sizeLines":138,"fileCategory":"docs"},
+    {"path":"aco_its_project_explanation.md","language":"markdown","sizeLines":415,"fileCategory":"docs"},
+    {"path":"config/settings.py","language":"python","sizeLines":40,"fileCategory":"code"},
+    {"path":"convert_trajectories.py","language":"python","sizeLines":48,"fileCategory":"code"},
+    {"path":"data/.gitkeep","language":"unknown","sizeLines":0,"fileCategory":"code"},
+    {"path":"data/simulation/.gitkeep","language":"unknown","sizeLines":0,"fileCategory":"code"},
+    {"path":"data/simulation/README.txt","language":"txt","sizeLines":1,"fileCategory":"docs"},
+    {"path":"data/simulation/download_data.py","language":"python","sizeLines":9,"fileCategory":"code"},
+    {"path":"data/simulation/simulation.sumocfg","language":"sumocfg","sizeLines":22,"fileCategory":"code"},
+    {"path":"docs/algorithm_comparison.md","language":"markdown","sizeLines":101,"fileCategory":"docs"},
+    {"path":"docs/benchmark.py","language":"python","sizeLines":491,"fileCategory":"code"},
+    {"path":"requirements.txt","language":"txt","sizeLines":5,"fileCategory":"docs"},
+    {"path":"run_server.py","language":"python","sizeLines":19,"fileCategory":"code"},
+    {"path":"src/backend/__init__.py","language":"python","sizeLines":1,"fileCategory":"code"},
+    {"path":"src/backend/api/__init__.py","language":"python","sizeLines":1,"fileCategory":"code"},
+    {"path":"src/backend/api/main.py","language":"python","sizeLines":329,"fileCategory":"code"},
+    {"path":"src/backend/core/__init__.py","language":"python","sizeLines":1,"fileCategory":"code"},
+    {"path":"src/backend/core/driver_model.py","language":"python","sizeLines":79,"fileCategory":"code"},
+    {"path":"src/backend/core/traffic_engine.py","language":"python","sizeLines":273,"fileCategory":"code"},
+    {"path":"src/backend/optimization/__init__.py","language":"python","sizeLines":1,"fileCategory":"code"},
+    {"path":"src/backend/optimization/aco_engine.py","language":"python","sizeLines":169,"fileCategory":"code"},
+    {"path":"src/backend/optimization/pso_engine.py","language":"python","sizeLines":130,"fileCategory":"code"},
+    {"path":"src/frontend/assets/css/style.css","language":"css","sizeLines":460,"fileCategory":"markup"},
+    {"path":"src/frontend/assets/js/app.js","language":"javascript","sizeLines":703,"fileCategory":"code"},
+    {"path":"src/frontend/index.html","language":"html","sizeLines":115,"fileCategory":"markup"},
+    {"path":"tmp/pdfs/build_study_guide.py","language":"python","sizeLines":527,"fileCategory":"code"}
+  ]
+}

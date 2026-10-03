@@ -1,0 +1,13 @@
+<routes>
+  <vType id="car" vClass="passenger" sigma="0" speedFactor="1"/>
+  <vType id="bus" vClass="bus" sigma="0" speedFactor="1"/>
+  <route id="original" edges="A B C E"/>
+  <vehicle id="v0" type="car" route="original" depart="0" departSpeed="max"/>
+  <vehicle id="v1" type="car" route="original" depart="2" departSpeed="max"/>
+  <vehicle id="v2" type="car" route="original" depart="4" departSpeed="max"/>
+  <vehicle id="v3" type="car" route="original" depart="6" departSpeed="max"/>
+  <vehicle id="bus0" type="bus" route="original" depart="8"/>
+  <vehicle id="stop0" type="car" route="original" depart="10">
+    <stop lane="B_0" endPos="100" duration="10"/>
+  </vehicle>
+</routes>

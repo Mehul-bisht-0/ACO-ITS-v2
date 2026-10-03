@@ -1,4 +1,6 @@
-# Algorithm Comparison: ACO vs Dijkstra vs Bellman-Ford vs A*
+# Historical Algorithm Comparison: ACO vs Dijkstra vs Bellman-Ford vs A*
+
+> These preserved figures describe the original offline experiment. Costs are modeled from recorded traffic counts and hypothetical added loads; they are not measured closed-loop SUMO travel times or evidence of v2 improvements. The updated benchmark uses legal network connectivity, so regenerating figures may change results. Use `python main.py --mode compare` for measured live runs.
 
 > Benchmark run on the real SUMO network: **5,243 edges**, **2,002 nodes**, **30 real vehicle OD pairs**.
 > Travel time weight: Includes an exponential congestion penalty reflecting system-level multi-agent routing dynamics.
