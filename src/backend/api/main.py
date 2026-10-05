@@ -6,7 +6,7 @@ import random
 from types import SimpleNamespace
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -57,8 +57,8 @@ def create_app(config=None, replay=False, speed=1.0):
     app = FastAPI(title='ACO-ITS v2', lifespan=lifespan)
     app.state.service = service
 
-    def snapshot():
-        state = service.snapshot()
+    def snapshot(*fields, vehicle_id=None):
+        state = service.snapshot(*fields, 'bounds', 'error', vehicle_id=vehicle_id)
         if 'bounds' not in state:
             raise HTTPException(503, state.get('error') or 'Controller starting')
         return state
@@ -81,17 +81,22 @@ def create_app(config=None, replay=False, speed=1.0):
             values = {'mode': 'replay', 'status': 'ready', 'time': replay_engine.min_time,
                       'time_min': replay_engine.min_time, 'time_max': replay_engine.max_time}
         else:
-            state = snapshot()
+            state = snapshot('mode', 'status', 'time', 'time_min', 'time_max', 'speed')
             bounds = state['bounds']
             values = {key: state[key] for key in ('mode', 'status', 'time', 'time_min', 'time_max', 'error', 'speed')}
         return {**values, 'x_min': bounds[0], 'y_min': bounds[1], 'x_max': bounds[2], 'y_max': bounds[3]}
 
     @app.get('/api/vehicles')
-    async def vehicles(timestep: float = 0):
+    async def vehicles(timestep: float = 0, compact: bool = False):
         if replay:
             values, closest = replay_vehicles(timestep)
             return {'mode': 'replay', 'timestep': closest, 'vehicles': values}
-        state = snapshot()
+        if compact:
+            frame = service.dashboard_frame()
+            if frame is None:
+                raise HTTPException(503, 'Controller starting')
+            return Response(content=frame, media_type='application/json')
+        state = snapshot('time', 'status', 'vehicles', 'metrics')
         return {'mode': 'live', 'timestep': state['time'], 'status': state['status'],
                 'error': state['error'], 'vehicles': state['vehicles'], 'metrics': state['metrics']}
 
@@ -100,7 +105,7 @@ def create_app(config=None, replay=False, speed=1.0):
         if replay:
             return {'edges': [{'id': edge, 'shape': shape, 'length': replay_engine.edge_lengths[edge]}
                               for edge, shape in replay_engine.edge_shapes.items()]}
-        snapshot()
+        snapshot('bounds')
         return service.geometry
 
     @app.get('/api/edges')
@@ -116,7 +121,7 @@ def create_app(config=None, replay=False, speed=1.0):
                 raise HTTPException(503, 'No original routes loaded')
             route = rng.choice(routes)
         else:
-            state = snapshot()
+            state = snapshot('vehicles')
             routes = [vehicle['route'][vehicle['route_index']:] for vehicle in state['vehicles']
                       if vehicle['class'] == 'passenger' and vehicle['route_index'] >= 0
                       and len(vehicle['route']) - vehicle['route_index'] >= 2 and not vehicle['edge'].startswith(':')]
@@ -171,16 +176,13 @@ def create_app(config=None, replay=False, speed=1.0):
             path = route[route.index(origin):] if origin in route else []
             return {'vehicle_id': vehicle_id, 'origin': origin, 'destination': route[-1] if route else None,
                     'path': path, 'instructions': DriverModel(replay_engine).generate_instructions(path)}
-        state = snapshot()
+        state = snapshot('vehicles', 'edge_times', vehicle_id=vehicle_id)
         vehicle = next((v for v in state['vehicles'] if v['id'] == vehicle_id), None)
         if vehicle is None:
             raise HTTPException(404, 'Vehicle no longer active')
         path = vehicle['route'][max(0, vehicle['route_index']):]
         # Reuse the existing turn generator with immutable snapshot costs/geometry.
-        shapes = {edge['id']: edge for edge in service.geometry['edges']}
-        view = SimpleNamespace(edge_lengths={edge: road['length'] for edge, road in shapes.items()},
-                               edge_geoms={edge: (road['shape'][0], road['shape'][-1])
-                                           for edge, road in shapes.items() if road['shape']},
+        view = SimpleNamespace(**service.driver_geometry,
                                aco=SimpleNamespace(_travel_time=lambda edge: state['edge_times'].get(edge, 0)))
         instructions = DriverModel(view).generate_instructions(path)
         return {'vehicle_id': vehicle_id, 'origin': vehicle['edge'], 'destination': vehicle['destination'],
@@ -190,13 +192,13 @@ def create_app(config=None, replay=False, speed=1.0):
     async def optimize(timestep: float = 0):
         if replay:
             return replay_engine.run_optimization(timestep)
-        state = snapshot()
-        return {'timestep': state['time'], 'vehicle_count': len(state['vehicles']),
+        state = snapshot('time', 'vehicle_count', 'metrics')
+        return {'timestep': state['time'], 'vehicle_count': state['vehicle_count'],
                 'aco': state['metrics']['counters'], 'pso': {'advisory': True, 'automatic_live_actuation': False}}
 
     @app.get('/api/pheromones')
     async def pheromones():
-        return {'pheromones': replay_engine.aco.get_pheromone_snapshot() if replay else snapshot()['pheromones']}
+        return {'pheromones': replay_engine.aco.get_pheromone_snapshot() if replay else snapshot('pheromones')['pheromones']}
 
     @app.get('/api/convergence')
     async def convergence():
@@ -229,11 +231,11 @@ def create_app(config=None, replay=False, speed=1.0):
 
     @app.get('/api/metrics')
     async def metrics():
-        return {'mode': 'replay', 'measured_live_metrics': None} if replay else snapshot()['metrics']
+        return {'mode': 'replay', 'measured_live_metrics': None} if replay else snapshot('metrics')['metrics']
 
     @app.get('/api/v2x')
     async def v2x():
-        return {'enabled': False, 'mode': 'replay', 'events': []} if replay else snapshot()['v2x']
+        return {'enabled': False, 'mode': 'replay', 'events': []} if replay else snapshot('v2x')['v2x']
 
     frontend = PROJECT_ROOT / 'src' / 'frontend'
     app.mount('/', StaticFiles(directory=str(frontend), html=True), name='frontend')

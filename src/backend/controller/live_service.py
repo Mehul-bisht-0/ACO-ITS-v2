@@ -1,6 +1,7 @@
 """Dashboard worker: only this thread touches its controller/TraCI connection."""
 from collections import OrderedDict
 import copy
+import json
 import queue
 import threading
 import time
@@ -25,6 +26,9 @@ class LiveService:
         self.paused = True
         self.finished = False
         self.geometry = None
+        self.driver_geometry = None
+        self._vehicle_index = {}
+        self._dashboard_frame = None
         self._snapshot = {'mode': 'live', 'status': 'starting', 'error': None, 'vehicles': [],
                           'time': 0, 'metrics': {}, 'v2x': {'enabled': False, 'events': []}}
         self.pending_recommendations = {}
@@ -35,20 +39,43 @@ class LiveService:
         if not self.ready.wait(timeout=30):
             self.stop()
             raise RuntimeError('Live controller startup timed out')
-        if self.snapshot()['status'] == 'failed':
-            raise RuntimeError(self.snapshot()['error'])
+        state = self.snapshot('status', 'error')
+        if state['status'] == 'failed':
+            raise RuntimeError(state['error'])
 
-    def snapshot(self):
+    def snapshot(self, *fields, vehicle_id=None):
+        """Copy only requested fields from an immutable published generation."""
         with self.lock:
-            return copy.deepcopy(self._snapshot)
+            state = self._snapshot
+            selected = {key: state[key] for key in fields if key in state} if fields else dict(state)
+            if vehicle_id is not None and 'vehicles' in selected:
+                vehicle = self._vehicle_index.get(vehicle_id)
+                selected['vehicles'] = [vehicle] if vehicle else []
+        return copy.deepcopy(selected)
+
+    def dashboard_frame(self):
+        # JSON is encoded once per publication, shared by both dashboard views.
+        with self.lock:
+            return self._dashboard_frame
 
     def _publish(self):
         snapshot = self.controller.snapshot()
         snapshot['status'] = 'paused' if self.paused and self.controller.status == 'running' else self.controller.status
         snapshot['speed'] = self.speed
         snapshot['metrics']['status'] = snapshot['status']
+        snapshot['vehicle_count'] = len(snapshot['vehicles'])
+        snapshot = copy.deepcopy(snapshot)
+        display_fields = ('id', 'x', 'y', 'speed', 'edge', 'lane', 'route_index',
+                          'destination', 'class', 'constrained', 'congestion', 'lane_density')
+        frame = {'mode': 'live', 'timestep': snapshot['time'], 'status': snapshot['status'],
+                 'error': snapshot['error'], 'metrics': snapshot['metrics'],
+                 'vehicles': [{key: vehicle[key] for key in display_fields} for vehicle in snapshot['vehicles']]}
+        encoded = json.dumps(frame, separators=(',', ':'), allow_nan=False).encode('utf-8')
+        index = {vehicle['id']: vehicle for vehicle in snapshot['vehicles']}
         with self.lock:
-            self._snapshot = copy.deepcopy(snapshot)
+            self._snapshot = snapshot
+            self._vehicle_index = index
+            self._dashboard_frame = encoded
 
     def submit(self, kind, **values):
         if self.thread is None or not self.thread.is_alive() or self.shutdown.is_set():
@@ -88,11 +115,13 @@ class LiveService:
                 self.requests[request_id].update(status='failed' if failed else 'completed', result=result)
 
     def _process_commands(self):
+        changed = False
         for _ in range(5):
             try:
                 request_id, kind, values = self.commands.get_nowait()
             except queue.Empty:
                 break
+            changed = True
             try:
                 if kind == 'preview':
                     result = self.controller.preview(values['origin'], values['destination'])
@@ -133,8 +162,12 @@ class LiveService:
             if outcome is None and (self.finished or self.controller.now - key[1] > self.config.v2x.lifetime):
                 outcome = {'status': 'expired', 'reason': 'recommendation_not_delivered_before_expiry'}
             if outcome is not None:
+                changed = True
                 self._complete(request_id, outcome)
                 self.pending_recommendations.pop(request_id)
+        if changed:
+            self.controller.metrics.flush()
+        return changed
 
     def _run(self):
         try:
@@ -142,29 +175,34 @@ class LiveService:
             self.controller.open()
             self.geometry = {'edges': [{'id': edge, 'shape': road.shape, 'length': road.length}
                                        for edge, road in self.controller.network.roads.items()]}
+            self.driver_geometry = {
+                'edge_lengths': {edge: road.length for edge, road in self.controller.network.roads.items()},
+                'edge_geoms': {edge: (road.shape[0], road.shape[-1])
+                               for edge, road in self.controller.network.roads.items() if road.shape}}
             self._publish()
             self.ready.set()
             next_step = time.monotonic()
             while not self.shutdown.is_set():
                 self.changed.clear()
-                self._process_commands()
+                dirty = self._process_commands()
                 if not self.paused and not self.finished and not self.shutdown.is_set():
                     if time.monotonic() >= next_step:
+                        dirty = True
                         if not self.controller.step():
                             self.finished = True
                             self.controller.close()
                         next_step = time.monotonic() + self.config.step_length / self.speed
                 else:
                     next_step = time.monotonic()
-                self._publish()
+                if dirty:
+                    self._publish()
                 if not self.commands.empty():
                     continue
                 wait = max(0, next_step - time.monotonic()) if not self.paused and not self.finished else 2
                 self.changed.wait(timeout=min(wait, 2))
         except Exception as exc:
             with self.lock:
-                self._snapshot['status'] = 'failed'
-                self._snapshot['error'] = str(exc)
+                self._snapshot = {**self._snapshot, 'status': 'failed', 'error': str(exc)}
         finally:
             if self.controller is not None:
                 self.controller.close()

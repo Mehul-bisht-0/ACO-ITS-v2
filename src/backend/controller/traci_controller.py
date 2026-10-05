@@ -334,6 +334,8 @@ class TraCIController:
             self.status, self.error = 'failed', str(exc)
             self.metrics.event('controller_error', message=str(exc))
             raise
+        finally:
+            self.metrics.flush()
 
     def preview(self, origin, destination):
         # A separate optimizer prevents previews changing controller pheromones/RNG.

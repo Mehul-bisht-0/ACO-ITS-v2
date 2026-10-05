@@ -1,124 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Driver Navigation Dashboard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111919">
+  <title>ACO Drive · Car Dashboard</title>
+  <link rel="stylesheet" href="/assets/css/car.css">
+  <script src="/assets/js/motion.js" defer></script>
+  <script src="/assets/js/car.js" defer></script>
 </head>
 <body>
-    <div id="app">
-        <!-- Full-screen map layer -->
-        <canvas id="nav-map"></canvas>
-        
-        <!-- Legend Overlay -->
-        <div class="overlay bottom-left map-info-overlay" id="map-info-overlay"></div>
-
-        <!-- Top Left overlay: Branding & Status -->
-        <div class="overlay top-left hud-header glass-panel">
-            <div class="hud-brand">
-                <div class="pulse-dot" id="status-dot"></div>
-                <h1>Driver HUD</h1>
-            </div>
-            <div class="hud-badges">
-                <div class="badge">Vehicle: <strong id="vehicle-id">—</strong></div>
-                <div class="badge">V2X: <strong id="v2v-status" class="status-online">Off</strong></div>
-                <div class="badge">Mode: <strong id="mode-status">Connecting</strong></div>
-            </div>
-        </div>
-
-        <!-- Left overlay: Route Planner & Navigation Instructions -->
-        <div class="overlay mid-left glass-panel flex-col route-container scrollable-y">
-            <!-- Route Planner -->
-            <div class="route-planner" id="route-planner">
-                <h3>Navigation Planner</h3>
-                <div id="live-vehicle-controls" hidden>
-                    <div class="route-field">
-                        <label>Live SUMO vehicle</label>
-                        <select id="vehicle-select"><option value="">No active vehicles</option></select>
-                    </div>
-                    <button id="reroute-vehicle-btn" class="plan-btn" disabled>Request ACO reroute</button>
-                    <p id="live-metrics" style="font-size:0.8rem"></p>
-                </div>
-                <div class="route-field">
-                    <label>Origin</label>
-                    <select id="origin-select"><option value="">Loading edges...</option></select>
-                </div>
-                <div class="route-field">
-                    <label>Destination</label>
-                    <select id="dest-select"><option value="">Loading edges...</option></select>
-                </div>
-                <button id="plan-route-btn" class="plan-btn">Preview Route</button>
-                <button id="random-trip-btn" class="plan-btn random-btn">🎲 Random Trip</button>
-                <div id="route-result"></div>
-            </div>
-            
-            <hr class="divider">
-            
-            <!-- Immediate Turn Info -->
-            <div class="primary-nav">
-                <div class="nav-icon-wrap" id="nav-icon">📍</div>
-                <div class="nav-details">
-                    <div class="nav-action" id="nav-action">Awaiting Route</div>
-                    <div class="nav-road" id="nav-road">...</div>
-                    <div class="nav-metrics">
-                        <span class="highlight-metric" id="metric-dist">— m</span> 
-                        <span class="muted-metric">• <span id="metric-eta">— s</span></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Steps List for upcoming turns -->
-            <div class="steps-list" id="steps-list"></div>
-        </div>
-
-        <!-- Map Controls overlay -->
-        <div class="overlay mid-right map-controls flex-col">
-            <button id="map-zoom-in" class="map-btn shadow-btn" title="Zoom In">＋</button>
-            <button id="map-zoom-out" class="map-btn shadow-btn" title="Zoom Out">−</button>
-            <button id="map-center" class="map-btn shadow-btn" title="Center on Vehicle">⊕</button>
-        </div>
-
-        <!-- Bottom right overlay: Speed & Congestion Gauge -->
-        <div class="overlay bottom-right glass-panel gauge-container">
-            <div class="speed-display">
-                <div class="speed-value" id="speed-value">0</div>
-                <div class="speed-unit">km/h</div>
-            </div>
-            <div class="congestion-bar-wrap">
-                <div class="congestion-label">
-                    <span>Congestion</span>
-                    <span id="congestion-level" class="fw-bold text-success">—</span>
-                </div>
-                <div class="congestion-bar">
-                    <div class="congestion-fill" id="congestion-fill" style="width:0%"></div>
-                </div>
-            </div>
-            <div class="lane-info" id="lane-info">Waiting for data...</div>
-        </div>
-
-        <!-- Bottom Centered overlay: Playback controls -->
-        <div class="overlay bottom-center glass-panel playback-bar">
-            <button id="play-btn">▶ Play</button>
-            <select id="speed-select">
-                <option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option>
-            </select>
-            <input type="range" id="time-slider" min="0" max="1000" step="0.5" value="0">
-            <span class="time-display" id="time-display">T = 0</span>
-        </div>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M18 20V10a3 3 0 0 0-3-3H4m6-5L4 7l6 5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M6 20V10a3 3 0 0 1 3-3h11m-6-5 6 5-6 5"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="m4 10 2-6h12l2 6M3 10h18v8H3zM6 18v3m12-3v3M6 14h2m8 0h2"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M3 8a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0m-9 4a4 4 0 0 1 6 0"/><circle cx="12" cy="20" r="1"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M5 7v6h14v4M13 5h6v6m-6 0 6-6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <div class="cockpit">
+    <header class="header">
+      <a class="brand" href="/" aria-label="ACO Drive home"><span class="brand-mark"><svg><use href="#i-route"/></svg></span><span>ACO<span class="brand-light"> DRIVE</span></span></a>
+      <div class="header-middle"><span class="live-dot" id="connection-dot"></span><span id="connection-label">Connecting</span><span class="separator">/</span><span id="sim-clock">00:00</span></div>
+      <a class="preview-link" href="/preview.html" target="_blank" rel="noopener">Original dashboard <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="trip-bar">
+      <div class="vehicle-picker"><svg><use href="#i-car"/></svg><div><label for="car-select">YOUR VEHICLE</label><select id="car-select" aria-label="Select your simulated car"><option value="">Waiting for vehicles…</option></select></div></div>
+      <div class="destination"><span class="destination-dot"></span><div><span class="eyebrow">DESTINATION</span><strong id="destination-label">Choose a vehicle to navigate</strong></div></div>
+      <div class="trip-state" id="trip-state">Connecting to live traffic</div>
     </div>
-    
-    <!-- Fullscreen Reconnecting overlay -->
-    <div id="reconnect-overlay" class="reconnect-overlay">
-        <div class="reconnect-spinner"></div>
-        <h2>Connecting to Server...</h2>
-        <p id="reconnect-msg">Connecting to the ACO-ITS server</p>
-    </div>
-
-    <!-- Alert container (replaces the panel with a floating toast notification approach) -->
-    <div id="v2v-toast-container" class="toast-container"></div>
-
-    <script src="assets/js/app.js"></script>
+    <main class="main-grid">
+      <section class="navigation-map" aria-label="Live navigation map">
+        <canvas id="car-map" aria-label="Road network and your vehicle's actual remaining route"></canvas>
+        <div class="map-heading"><span class="live-dot"></span> LIVE NAVIGATION <span class="map-tag">SUMO</span></div>
+        <div class="next-turn" id="next-turn">
+          <span class="turn-symbol"><svg id="turn-icon"><use href="#i-arrow"/></svg></span>
+          <div><span class="eyebrow" id="turn-kicker">YOUR ROUTE</span><h1 id="turn-action">Ready when you are</h1><p id="turn-road">Select a live vehicle above</p></div>
+          <strong id="turn-distance">—</strong>
+        </div>
+        <div class="map-empty" id="map-empty">Loading road network…</div>
+        <div class="map-tools"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="follow-car" aria-label="Follow vehicle" class="active"><svg><use href="#i-target"/></svg></button><button id="fit-route" aria-label="Fit remaining route"><svg><use href="#i-route"/></svg></button></div>
+        <div class="map-legend"><span><i class="route-key"></i>Your applied route</span><span><i class="traffic-key"></i>Live traffic</span></div>
+        <div class="route-summary">
+          <div><span class="eyebrow">ESTIMATED REMAINING</span><div class="summary-values"><strong id="eta-value">—</strong><span id="distance-value">—</span></div></div>
+          <span class="route-status"><svg><use href="#i-check"/></svg><span id="route-state">Actual vehicle route</span></span>
+        </div>
+      </section>
+      <aside class="driver-panel" aria-label="Driver information">
+        <section class="speed-card">
+          <div class="card-heading"><span class="eyebrow">CURRENT SPEED</span><svg><use href="#i-car"/></svg></div>
+          <div class="speed-dial"><svg viewBox="0 0 240 145" aria-hidden="true"><path class="dial-track" d="M24 122a96 96 0 0 1 192 0"/><path id="dial-fill" d="M24 122a96 96 0 0 1 192 0" pathLength="100"/></svg><div class="speed-reading"><strong id="car-speed">—</strong><span>km/h</span></div></div>
+          <div class="road-condition"><span id="traffic-dot" class="condition-dot"></span><span id="traffic-label">Waiting for traffic data</span></div>
+        </section>
+        <section class="communication-card">
+          <div class="card-heading"><span class="eyebrow">V2X CONNECTION</span><svg><use href="#i-signal"/></svg></div>
+          <h2 id="v2x-title">Connecting…</h2><p id="v2x-description">Vehicle and infrastructure messages</p>
+          <div class="comms-stats"><div><strong id="delivered-count">—</strong><span>delivered</span></div><div><strong id="lost-count">—</strong><span>dropped / expired</span></div></div>
+          <div class="comms-foot"><span class="live-dot" id="v2x-dot"></span><span>Software-simulated V2X</span></div>
+        </section>
+        <section class="upcoming-card">
+          <div class="card-heading"><span class="eyebrow">UP NEXT</span><span class="small-label">On your route</span></div>
+          <ol id="upcoming-turns"><li class="empty-step">Your next turns will appear here.</li></ol>
+        </section>
+      </aside>
+    </main>
+    <footer class="bottom-grid">
+      <section class="traffic-message" aria-label="Relevant traffic message"><span class="message-icon"><svg><use href="#i-signal"/></svg></span><div><span class="eyebrow">CONNECTED ROAD</span><strong id="road-message">Listening for route-relevant messages</strong><p id="message-detail">Only delivered messages for your vehicle or remaining route appear here.</p></div></section>
+      <section class="route-assist"><div><span class="eyebrow">ROUTE ASSIST</span><p id="assist-detail">Check alternatives using current traffic</p></div><button id="check-route" disabled><svg><use href="#i-route"/></svg><span>Check route</span></button></section>
+    </footer>
+    <div class="page-foot"><span>ACO-ITS / Car cockpit</span><span id="observation-note">Live simulation · Navigation estimates</span><a href="/preview.html" target="_blank" rel="noopener">Simulation controls ↗</a></div>
+    <p id="feedback" role="status" aria-live="polite" hidden></p>
+  </div>
 </body>
 </html>

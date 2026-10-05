@@ -45,6 +45,10 @@ class APITests(unittest.TestCase):
                 advice = client.get('/api/driver-advice/' + vehicle_id).json()
                 self.assertTrue(advice['path'])
                 self.assertTrue(advice['instructions'])
+                compact = client.get('/api/vehicles?compact=true').json()
+                self.assertEqual(compact['vehicles'][0]['id'], vehicle_id)
+                self.assertNotIn('route', compact['vehicles'][0])
+                self.assertTrue(client.get('/api/vehicles').json()['vehicles'][0]['route'])
                 reroute = client.post('/api/vehicles/' + vehicle_id + '/reroute').json()
                 self.assertIn(self.completed(client, reroute['request_id'])['result']['status'], ('applied', 'unchanged'))
                 with self.assertRaises(RuntimeError):

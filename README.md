@@ -67,14 +67,16 @@ python main.py --mode compare --max-time 120
 # Enable simulated message delivery before route application
 python main.py --v2x
 
-# Existing dashboard, live and initially paused
+# Car dashboard and original dashboard preview, live and initially paused
 python run_server.py
 
 # Existing dashboard in historical playback mode
 python run_server.py --replay
 ```
 
-Open [the dashboard](http://127.0.0.1:8000). In live mode, Play/Pause controls SUMO, the speed selector controls pacing, and historical seeking is disabled. Select an active vehicle to see its actual route and navigation advice. **Preview Route** draws a proposed path without moving a vehicle; **Request ACO reroute** queues a live routing decision. Ghost animation and random proximity-demo alerts are restricted to historical replay.
+Open [the car dashboard](http://127.0.0.1:8000) for a driver-focused cockpit with live speed, the selected passenger vehicle's applied route, upcoming turns, estimated remaining distance/time, and route-relevant delivered V2X messages. **Check route** queues a routing request through the existing controller; the map continues to show the actual vehicle route. The displayed navigation distances are estimates based on road geometry, and message counters cover the whole simulated network. A selected car stays selected when its trip ends; choose another car to continue. This is a simulated cockpit, not an interface to a physical car.
+
+The [original dashboard preview](http://127.0.0.1:8000/preview.html) is preserved separately, including its planner, map, replay, and simulation controls. Both views connect to the same server and simulation. Use its Play/Pause and speed controls to start/manage the run. **Preview Route** draws a proposed path without moving a vehicle; **Request ACO reroute** queues a live routing decision. Historical seeking, ghost animation, and random proximity-demo alerts are restricted to replay. When running with `--replay`, use this original preview for playback.
 
 The server uses one worker and no auto-reload to preserve sole ownership of TraCI. Restart it to begin another simulation after completion or Stop. CLI runs are unpaced; dashboard runs default to 1×. Requested dashboard speed is an upper target, limited by controller computation.
 

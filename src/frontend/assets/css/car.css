@@ -1,0 +1,953 @@
+:root{
+  color-scheme:dark;
+  --bg:#101717;
+  --panel:#1b2424;
+  --line:#303c3b;
+  --muted:#93a4a2;
+  --text:#eef4f0;
+  --mint:#b8f4cb;
+  --amber:#f0c37b;
+  --red:#f49c8e;
+  font-family:Inter,"Segoe UI",Arial,sans-serif
+}
+
+*{
+  box-sizing:border-box
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-size:14px
+}
+
+button,select{
+  font:inherit
+}
+
+button,a,select{
+  -webkit-tap-highlight-color:transparent
+}
+
+button,a{
+  touch-action:manipulation
+}
+
+a{
+  color:inherit;
+  text-decoration:none
+}
+
+button{
+  cursor:pointer
+}
+
+button:disabled{
+  opacity:.4;
+  cursor:not-allowed
+}
+
+button:focus-visible,a:focus-visible,select:focus-visible{
+  outline:2px solid var(--mint);
+  outline-offset:5px
+}
+
+svg{
+  width:24px;
+  height:24px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex-shrink:0
+}
+
+.symbols{
+  position:absolute;
+  width:0;
+  height:0;
+  overflow:hidden
+}
+
+.cockpit{
+  max-width:1600px;
+  margin:auto;
+  padding:0 36px 16px
+}
+
+.header{
+  height:86px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  gap:20px
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:700;
+  font-size:21px;
+  letter-spacing:1.2px
+}
+
+.brand-light{
+  font-weight:400;
+  color:var(--muted)
+}
+
+.brand-mark{
+  display:grid;
+  place-items:center;
+  background:var(--mint);
+  color:var(--bg);
+  border-radius:11px;
+  width:39px;
+  height:39px
+}
+
+.header-middle{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--muted);
+  font-size:12px
+}
+
+.live-dot{
+  display:inline-block;
+  background:var(--mint);
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  box-shadow:0 0 0 4px #b8f4cb0c;
+  flex-shrink:0
+}
+
+.live-dot.offline{
+  background:var(--amber);
+  box-shadow:none
+}
+
+.separator{
+  margin:0 7px;
+  color:#4d5b58
+}
+
+#sim-clock{
+  font-variant-numeric:tabular-nums;
+  color:var(--text)
+}
+
+.preview-link{
+  font-size:12px;
+  color:var(--muted);
+  padding:10px 0
+}
+
+.preview-link span{
+  color:var(--mint);
+  font-size:19px;
+  margin-left:10px
+}
+
+.trip-bar{
+  min-height:94px;
+  display:flex;
+  align-items:center;
+  gap:32px
+}
+
+.eyebrow,.vehicle-picker label{
+  display:block;
+  font-size:10px;
+  letter-spacing:1.6px;
+  font-weight:600;
+  color:var(--muted)
+}
+
+.vehicle-picker{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding-right:32px;
+  border-right:1px solid var(--line)
+}
+
+.vehicle-picker>svg{
+  color:var(--mint)
+}
+
+.vehicle-picker select{
+  background:var(--bg);
+  color:var(--text);
+  border:0;
+  min-width:165px;
+  max-width:230px;
+  padding:5px 24px 0 0;
+  font-size:14px
+}
+
+.destination{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0
+}
+
+.destination strong{
+  display:block;
+  font-size:14px;
+  font-weight:500;
+  margin-top:7px;
+  max-width:370px;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  overflow:hidden
+}
+
+.destination-dot{
+  width:10px;
+  height:10px;
+  border:2px solid var(--mint);
+  border-radius:50%
+}
+
+.trip-state{
+  margin-left:auto;
+  color:var(--muted);
+  font-size:12px
+}
+
+.main-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 295px;
+  gap:20px
+}
+
+.navigation-map{
+  position:relative;
+  overflow:hidden;
+  min-height:570px;
+  height:auto;
+  max-height:800px;
+  background:#202c2b;
+  border:1px solid var(--line);
+  border-radius:18px
+}
+
+#car-map{
+  display:block;
+  width:100%;
+  height:100%;
+  cursor:grab;
+  touch-action:none
+}
+
+#car-map:active{
+  cursor:grabbing
+}
+
+.map-heading{
+  position:absolute;
+  top:22px;
+  left:26px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:1.2px;
+  color:#c4d0cb
+}
+
+.map-tag{
+  margin-left:7px;
+  padding:4px 6px;
+  background:#ffffff08;
+  border:1px solid #ffffff12;
+  border-radius:4px;
+  color:#9eaead;
+  font-size:9px
+}
+
+.next-turn{
+  position:absolute;
+  left:22px;
+  right:22px;
+  top:60px;
+  max-width:550px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:18px 20px;
+  border-radius:12px;
+  background:#141f1ff2;
+  border:1px solid #3c4d48;
+  box-shadow:0 8px 25px #0002;
+  pointer-events:none
+}
+
+.turn-symbol{
+  display:grid;
+  place-items:center;
+  min-width:54px;
+  height:54px;
+  background:var(--mint);
+  color:#163222;
+  border-radius:10px
+}
+
+.turn-symbol svg{
+  width:34px;
+  height:34px;
+  stroke-width:2
+}
+
+.next-turn h1{
+  font-size:22px;
+  font-weight:550;
+  letter-spacing:-.6px;
+  margin:5px 0
+}
+
+.next-turn p{
+  margin:0;
+  font-size:12px;
+  color:var(--muted)
+}
+
+.next-turn>strong{
+  margin-left:auto;
+  white-space:nowrap;
+  font-size:19px;
+  font-weight:500;
+  color:var(--mint)
+}
+
+.map-empty{
+  position:absolute;
+  top:55%;
+  left:25px;
+  right:25px;
+  text-align:center;
+  font-size:14px;
+  color:var(--muted);
+  pointer-events:none
+}
+
+.map-tools{
+  position:absolute;
+  right:20px;
+  bottom:120px;
+  display:flex;
+  flex-direction:column;
+  gap:7px
+}
+
+.map-tools button{
+  width:42px;
+  height:42px;
+  border:1px solid #42534d;
+  background:#162221ee;
+  border-radius:10px;
+  color:var(--text);
+  font-size:24px;
+  display:grid;
+  place-items:center
+}
+
+.map-tools button.active{
+  color:var(--mint);
+  border-color:#789f83
+}
+
+.map-tools svg{
+  width:19px;
+  height:19px
+}
+
+.map-legend{
+  position:absolute;
+  bottom:113px;
+  left:25px;
+  display:flex;
+  gap:18px;
+  color:#a4b5ae;
+  font-size:10px
+}
+
+.map-legend span{
+  display:flex;
+  align-items:center;
+  gap:7px
+}
+
+.map-legend i{
+  display:inline-block
+}
+
+.route-key{
+  width:16px;
+  height:3px;
+  background:var(--mint);
+  border-radius:5px
+}
+
+.traffic-key{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#899c96
+}
+
+.route-summary{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#172221f5;
+  border-top:1px solid #384a43;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:20px 26px
+}
+
+.summary-values{
+  display:flex;
+  align-items:baseline;
+  gap:20px;
+  margin-top:7px
+}
+
+.summary-values strong{
+  font-size:26px;
+  font-weight:500;
+  letter-spacing:-1px
+}
+
+.summary-values>span{
+  font-size:14px;
+  color:var(--muted)
+}
+
+.route-status{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  color:var(--mint)
+}
+
+.route-status svg{
+  width:16px;
+  height:16px
+}
+
+.driver-panel{
+  display:flex;
+  flex-direction:column;
+  gap:16px
+}
+
+.speed-card,.communication-card,.upcoming-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px
+}
+
+.card-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px
+}
+
+.card-heading>svg{
+  width:18px;
+  height:18px;
+  color:var(--muted)
+}
+
+.speed-dial{
+  position:relative;
+  height:147px;
+  margin-top:12px
+}
+
+.speed-dial>svg{
+  width:100%;
+  height:100%;
+  stroke-width:7
+}
+
+.dial-track{
+  stroke:#33413e
+}
+
+#dial-fill{
+  stroke:var(--mint);
+  stroke-dasharray:0 100;
+  transition:stroke .3s ease;
+}
+
+.speed-reading{
+  position:absolute;
+  inset:31px 0 0;
+  display:flex;
+  flex-direction:column;
+  align-items:center
+}
+
+.speed-reading strong{
+  font-size:66px;
+  font-weight:450;
+  letter-spacing:-4px;
+  line-height:1.1;
+  font-variant-numeric:tabular-nums
+}
+
+.speed-reading>span{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:6px
+}
+
+.road-condition{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  color:#bccac2;
+  font-size:12px;
+  padding-top:7px
+}
+
+.condition-dot{
+  background:var(--mint);
+  width:6px;
+  height:6px;
+  border-radius:50%
+}
+
+.communication-card h2{
+  margin:15px 0 6px;
+  font-size:22px;
+  font-weight:500;
+  letter-spacing:-.5px
+}
+
+.communication-card p{
+  margin:0;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.5
+}
+
+.comms-stats{
+  display:flex;
+  gap:30px;
+  margin:18px 0
+}
+
+.comms-stats strong{
+  display:block;
+  font-size:21px;
+  font-weight:500
+}
+
+.comms-stats span{
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  margin-top:4px
+}
+
+.comms-foot{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding-top:13px;
+  border-top:1px solid var(--line);
+  font-size:10px;
+  color:var(--muted)
+}
+
+.upcoming-card{
+  flex:1;
+  min-height:150px
+}
+
+.small-label{
+  font-size:9px;
+  color:var(--muted)
+}
+
+#upcoming-turns{
+  list-style:none;
+  padding:0;
+  margin:15px 0 0
+}
+
+#upcoming-turns li{
+  animation: cockpit-enter .24s ease-out both;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid #303c3b7a
+}
+
+#upcoming-turns li:last-child{
+  border:0
+}
+
+#upcoming-turns svg{
+  width:19px;
+  height:19px;
+  color:var(--mint)
+}
+
+.step-description{
+  min-width:0;
+  flex:1
+}
+
+.step-description strong{
+  display:block;
+  font-size:12px;
+  font-weight:500
+}
+
+.step-description small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:4px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap
+}
+
+.step-distance{
+  color:var(--muted);
+  font-size:10px;
+  white-space:nowrap
+}
+
+#upcoming-turns .empty-step{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7
+}
+
+.bottom-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(330px,.6fr);
+  gap:20px;
+  margin-top:20px
+}
+
+.traffic-message,.route-assist{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:19px 22px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--panel);
+  min-height:99px
+}
+
+.message-icon{
+  display:grid;
+  place-items:center;
+  background:#b8f4cb0d;
+  color:var(--mint);
+  min-width:42px;
+  height:42px;
+  border-radius:11px
+}
+
+.traffic-message>div{
+  min-width:0
+}
+
+.traffic-message strong{
+  display:block;
+  margin:6px 0;
+  font-size:13px;
+  font-weight:500
+}
+
+.traffic-message p,.route-assist p{
+  margin:0;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.5
+}
+
+.route-assist{
+  justify-content:space-between;
+  gap:12px
+}
+
+.route-assist p{
+  margin-top:8px
+}
+
+.route-assist button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:13px 16px;
+  border:0;
+  border-radius:9px;
+  background:var(--mint);
+  color:#1d3526;
+  white-space:nowrap;
+  font-size:12px;
+  font-weight:600;
+  min-height:44px
+}
+
+.route-assist button svg{
+  width:17px;
+  height:17px
+}
+
+.page-foot{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:#728480;
+  font-size:10px;
+  margin-top:19px
+}
+
+.page-foot a{
+  color:#a2b4ab
+}
+
+#feedback{
+  animation: feedback-enter .24s ease-out both;
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:15px 22px;
+  border:1px solid #597963;
+  border-radius:10px;
+  background:#1d2d25;
+  color:var(--text);
+  box-shadow:0 5px 30px #0005;
+  max-width:90vw;
+  z-index:30
+}
+
+@media(min-width:1500px){
+  .navigation-map{
+    min-height:620px
+  }
+  .speed-dial{
+    height:167px
+  }
+  .communication-card{
+    padding:24px 20px
+  }
+}
+
+@media(max-width:1050px){
+  .cockpit{
+    padding:0 22px 16px
+  }
+  .main-grid{
+    grid-template-columns:minmax(0,1fr) 250px;
+    gap:14px
+  }
+  .next-turn{
+    gap:12px;
+    padding:15px;
+    left:15px;
+    right:15px
+  }
+  .next-turn h1{
+    font-size:18px
+  }
+  .turn-symbol{
+    min-width:43px;
+    height:47px
+  }
+  .next-turn>strong{
+    font-size:15px
+  }
+  .driver-panel{
+    gap:12px
+  }
+  .speed-card,.communication-card,.upcoming-card{
+    padding:17px
+  }
+  .trip-bar{
+    gap:18px
+  }
+  .vehicle-picker{
+    padding-right:18px
+  }
+  .bottom-grid{
+    gap:14px
+  }
+  .route-status{
+    display:none
+  }
+}
+
+@media(max-width:760px){
+  .cockpit{
+    padding:0 14px 16px
+  }
+  .header{
+    height:70px;
+    gap:10px
+  }
+  .brand{
+    font-size:16px;
+    gap:8px
+  }
+  .brand-mark{
+    width:32px;
+    height:32px
+  }
+  .header-middle{
+    display:none
+  }
+  .preview-link{
+    font-size:10px
+  }
+  .trip-bar{
+    flex-wrap:wrap;
+    gap:12px;
+    min-height:100px;
+    padding:15px 0
+  }
+  .vehicle-picker{
+    padding-right:12px
+  }
+  .vehicle-picker select{
+    min-width:120px;
+    font-size:12px
+  }
+  .destination{
+    flex:1
+  }
+  .destination strong{
+    max-width:200px;
+    font-size:12px
+  }
+  .trip-state{
+    width:100%;
+    font-size:10px;
+    margin:0
+  }
+  .main-grid{
+    grid-template-columns:1fr
+  }
+  .navigation-map{
+    min-height:440px;
+    height:57vh
+  }
+  .driver-panel{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px
+  }
+  .upcoming-card{
+    grid-column:1/-1
+  }
+  .speed-dial{
+    height:125px
+  }
+  .speed-reading{
+    inset:28px 0 0
+  }
+  .speed-reading strong{
+    font-size:54px
+  }
+  .speed-card,.communication-card{
+    padding:16px 12px
+  }
+  .comms-stats{
+    gap:18px
+  }
+  .bottom-grid{
+    grid-template-columns:1fr;
+    gap:12px;
+    margin-top:12px
+  }
+  .page-foot{
+    flex-wrap:wrap
+  }
+  .page-foot>span:nth-child(2){
+    display:none
+  }
+  .next-turn{
+    top:55px
+  }
+  .next-turn h1{
+    font-size:16px
+  }
+  .next-turn p{
+    font-size:10px
+  }
+  .next-turn>strong{
+    font-size:13px
+  }
+  .eyebrow{
+    font-size:9px
+  }
+  .map-heading{
+    left:18px
+  }
+  .route-summary{
+    padding:17px 20px
+  }
+  .map-tools{
+    right:15px
+  }
+  .map-legend{
+    gap:12px;
+    font-size:9px;
+    left:18px
+  }
+  .traffic-message,.route-assist{
+    padding:17px
+  }
+  .communication-card h2{
+    font-size:19px
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important
+  }
+}
+
+@keyframes cockpit-enter {
+  from { opacity:.6; transform:translateY(4px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes feedback-enter {
+  from { opacity:0; transform:translate(-50%,6px); }
+  to { opacity:1; transform:translate(-50%,0); }
+}
+

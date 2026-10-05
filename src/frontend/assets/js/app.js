@@ -8,10 +8,13 @@
 
   // ── Config ──
   const API_BASE = window.location.origin;
-  const POLL_INTERVAL_MS = 800;   // how often we hit the API
-  const INTERP_MS = 800;          // interpolation window = same as poll
+  const POLL_INTERVAL_MS = 1000;   // match the default SUMO tick
   const COMM_RADIUS_M = 150;
   const MAX_STEPS_SHOWN = 6;
+  const {VehicleMotion, Camera, RoadLayer, FrameStats, FrameGate, reducedMotion, syncOptions, advanceGhost} = window.ACODashboard;
+  const motion = new VehicleMotion(), mapCamera = new Camera(), frames = new FrameStats();
+  const frameGate = new FrameGate();
+  let roadLayer = null;
 
   // ── State ──
   const state = {
@@ -26,19 +29,15 @@
     driverId: null, driverVehicle: null,
     vehicles: [], instructions: [],
 
-    // ── Smooth interpolation ──
-    vehicleFrom: {},    // id -> {x, y}  start of current lerp
-    vehicleTo:   {},    // id -> {x, y, speed, congestion, lane}  target
-    interpStartMs: 0,   // Date.now() when this lerp began
-
     xMin: 0, xMax: 100, yMin: 0, yMax: 100,
-    networkEdges: [], networkLoaded: false,
+    networkEdges: [], networkLoaded: false, roadById: new Map(),
     edgesList: [], plannedRoute: null, plannedRouteShapes: [], driverRouteShapes: [],
 
     mapZoom: 1.0, mapOffsetX: 0, mapOffsetY: 0,
     mapDragging: false, mapDragStartX: 0, mapDragStartY: 0,
     mapDragOffsetStartX: 0, mapDragOffsetStartY: 0,
     autoCenter: true,
+    manualCenter: null,
 
     // canvas resize cache
     _canvasW: 0, _canvasH: 0,
@@ -52,14 +51,6 @@
 
   let pollTimer = null;
   const dom = {};
-
-  // ── Easing ──
-  function easeInOut(t) {
-    t = Math.max(0, Math.min(1, t));
-    return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
-  }
-
-  function lerp(a, b, t) { return a + (b - a) * t; }
 
   const $ = (sel) => document.querySelector(sel);
 
@@ -187,6 +178,8 @@
     try {
       const data = await apiGet('/api/network-geometry');
       state.networkEdges = data.edges || [];
+      state.roadById = new Map(state.networkEdges.map(edge => [edge.id, edge.shape]));
+      roadLayer = new RoadLayer(state.networkEdges);
       state.networkLoaded = true;
     } catch (e) { console.warn(e.message); }
   }
@@ -212,7 +205,8 @@
 
   async function fetchVehicles() {
     try {
-      const data = await apiGet('/api/vehicles?timestep=' + Math.floor(state.currentTime));
+      const data = await apiGet('/api/vehicles?compact=true&timestep=' + Math.floor(state.currentTime));
+      if (data.timestep !== motion.version) frameGate.invalidate();
       const incoming = data.vehicles || [];
       if (state.mode === 'live') {
         state.currentTime = data.timestep;
@@ -227,11 +221,9 @@
         const key = ids.join('|');
         if (key !== state._vehicleOptions) {
           state._vehicleOptions = key;
-          dom.vehicleSelect.replaceChildren();
-          if (!ids.length) dom.vehicleSelect.add(new Option('No active vehicles', ''));
-          for (const id of ids) dom.vehicleSelect.add(new Option(id, id));
           if (!ids.includes(state.driverId)) state.driverId = ids[0] || null;
-          dom.vehicleSelect.value = state.driverId || '';
+          syncOptions(dom.vehicleSelect, ids.length ? ids.map(id => ({value: id, label: id})) :
+            [{value: '', label: 'No active vehicles'}], state.driverId || '');
         }
         state.driverVehicle = incoming.find(v => String(v.id) === state.driverId) || null;
         dom.rerouteVehicleBtn.disabled = !state.driverVehicle;
@@ -242,33 +234,8 @@
       }
       setConnected(true);
 
-      // ── Snapshot current interpolated positions as the new "from" ──
-      const now = Date.now();
-      const alpha = easeInOut(Math.min(1, (now - state.interpStartMs) / INTERP_MS));
-
-      const newFrom = {};
-      const newTo   = {};
-      for (const v of incoming) {
-        const id = String(v.id);
-        const from = state.vehicleFrom[id];
-        const to   = state.vehicleTo[id];
-        if (from && to) {
-          // Capture where we are RIGHT NOW (mid-lerp) as the new start
-          newFrom[id] = { x: lerp(from.x, to.x, alpha), y: lerp(from.y, to.y, alpha) };
-        } else {
-          // First time seeing this vehicle — start at target (no lerp needed)
-          newFrom[id] = { x: v.x, y: v.y };
-        }
-        newTo[id] = v;
-      }
-      state.vehicleFrom   = newFrom;
-      state.vehicleTo     = newTo;
-      state.interpStartMs = now;
-
-      // Rebuild flat vehicles list for V2V / UI (use current interpolated pos)
+      motion.update(incoming, data.timestep, performance.now());
       state.vehicles = incoming;
-
-      // Removed auto-select of the first vehicle (blue dot)
     } catch (e) { setConnected(false); }
   }
 
@@ -281,10 +248,8 @@
       
       state.driverRouteShapes = [];
       if (data.path && data.path.length > 0) {
-        const edgeMap = {};
-        for (const edge of state.networkEdges) edgeMap[edge.id] = edge.shape;
         for (const edgeId of data.path) {
-          if (edgeMap[edgeId]) state.driverRouteShapes.push({ id: edgeId, shape: edgeMap[edgeId] });
+          if (state.roadById.has(edgeId)) state.driverRouteShapes.push({ id: edgeId, shape: state.roadById.get(edgeId) });
         }
       }
     } catch (e) { console.warn('Fetch advice failed'); }
@@ -301,10 +266,8 @@
       if (!data.error) {
         state.plannedRoute = data;
         state.plannedRouteShapes = [];
-        const edgeMap = {};
-        for (const edge of state.networkEdges) edgeMap[edge.id] = edge.shape;
         for (const edgeId of data.path) {
-          if (edgeMap[edgeId]) state.plannedRouteShapes.push({ id: edgeId, shape: edgeMap[edgeId] });
+          if (state.roadById.has(edgeId)) state.plannedRouteShapes.push({ id: edgeId, shape: state.roadById.get(edgeId) });
         }
         dom.routeResult.innerHTML = `<div style="color:var(--success); font-size: 0.8rem; text-align:center; padding: 5px;">Route Acquired: ${data.total_distance_m}m ETA: ${data.total_eta_seconds}s</div>`;
         
@@ -372,6 +335,8 @@
     el.className = `toast ${severity}`;
     el.textContent = `T=${state.currentTime.toFixed(1)}: ${msg}`;
     dom.toastContainer.appendChild(el);
+    // Traffic bursts should not create dozens of simultaneous animated DOM nodes.
+    while (dom.toastContainer.children.length > 3) dom.toastContainer.firstElementChild.remove();
     setTimeout(() => {
       el.style.animation = 'toastFade 0.3s ease-in forwards';
       setTimeout(() => el.remove(), 300);
@@ -417,9 +382,7 @@
         setText(dom.metricDist, p.distance_m + ' m');
         setText(dom.metricEta,  p.eta_seconds + ' s');
         // Briefly highlight primary card so user notices the change
-        dom.navAction.classList.remove('nav-flash');
-        void dom.navAction.offsetWidth;   // reflow trick to restart animation
-        dom.navAction.classList.add('nav-flash');
+        if (!reducedMotion()) dom.navAction.animate([{opacity: .55}, {opacity: 1}], {duration: 250});
       }
     } else {
       if (state._lastPrimary !== '') {
@@ -431,9 +394,7 @@
 
     // ── Speed / congestion gauge ──
     if (state.driverVehicle) {
-      const kmh  = Math.round(state.driverVehicle.speed * 3.6);
       const cong = state.driverVehicle.congestion || 'Low';
-      setText(dom.speedValue, kmh);
       if (dom.congestionLevel.textContent !== cong) {
         dom.congestionLevel.textContent = cong;
         dom.congestionLevel.className = 'fw-bold ' +
@@ -463,14 +424,15 @@
     }
   }
 
-  function renderMap() {
+  function renderMap(now = performance.now()) {
+    const started = performance.now();
     const canvas = dom.navMapCanvas;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
     // ── Resize only when needed (avoid thrash every rAF frame) ──
     const rect = canvas.parentElement.getBoundingClientRect();
-    const dpr  = window.devicePixelRatio || 1;
+    const dpr  = Math.min(window.devicePixelRatio || 1, 1.5);
     const cw   = Math.round(rect.width  * dpr);
     const ch   = Math.round(rect.height * dpr);
     if (canvas.width !== cw || canvas.height !== ch) {
@@ -485,42 +447,22 @@
     ctx.clearRect(0, 0, w, h);
     if (!state.metaLoaded || !state.networkLoaded) return;
 
-    // ── Compute interpolation alpha (0→1) with easing ──
-    const alpha = easeInOut(Math.min(1, (Date.now() - state.interpStartMs) / INTERP_MS));
-
-    // ── Build smoothed position map for this frame ──
-    const smoothed = {};   // id -> {x, y, data}
-    for (const id in state.vehicleTo) {
-      const from = state.vehicleFrom[id] || state.vehicleTo[id];
-      const to   = state.vehicleTo[id];
-      smoothed[id] = {
-        x:         lerp(from.x, to.x, alpha),
-        y:         lerp(from.y, to.y, alpha),
-        speed:     to.speed,
-        congestion: to.congestion,
-        lane:      to.lane,
-      };
-    }
-
-    // ── Map projection ──
-    const netW = state.xMax - state.xMin, netH = state.yMax - state.yMin;
-    const baseScale = Math.min(w / netW, h / netH);
-
-    // Center on smoothed driver position for truly smooth auto-center
-    let centerX, centerY;
     const driverId = state.driverId ? String(state.driverId) : null;
-    const driverSmooth = driverId ? smoothed[driverId] : null;
-    if (state.autoCenter && driverSmooth) {
-      centerX = driverSmooth.x; centerY = driverSmooth.y;
-    } else {
-      centerX = (state.xMin + state.xMax) / 2 + state.mapOffsetX / (baseScale * state.mapZoom);
-      centerY = (state.yMin + state.yMax) / 2 - state.mapOffsetY / (baseScale * state.mapZoom);
-    }
-
-    const zoom  = state.mapZoom;
-    const scale = baseScale * zoom;
-    const sx = (x) => w / 2 + (x - centerX) * scale;
-    const sy = (y) => h / 2 - (y - centerY) * scale;
+    const driverSmooth = driverId ? motion.get(driverId, now) : null;
+    const netW = Math.max(1, state.xMax - state.xMin), netH = Math.max(1, state.yMax - state.yMin);
+    const baseScale = Math.min(w / netW, h / netH);
+    const manual = state.manualCenter || {x: (state.xMin + state.xMax) / 2, y: (state.yMin + state.yMax) / 2};
+    const target = state.autoCenter && driverSmooth ? driverSmooth : {
+      x: manual.x - state.mapOffsetX / (baseScale * state.mapZoom),
+      y: manual.y + state.mapOffsetY / (baseScale * state.mapZoom),
+    };
+    const view = mapCamera.update({x: target.x, y: target.y, scale: baseScale * state.mapZoom}, now, state.mapDragging);
+    const scale = view.scale, zoom = scale / baseScale;
+    state.baseScale = baseScale;
+    const sx = x => w / 2 + (x - view.x) * scale;
+    const sy = y => h / 2 - (y - view.y) * scale;
+    const speed = state.driverId === 'ACO Agent' ? state.driverVehicle?.speed : driverSmooth?.speed;
+    setText(dom.speedValue, speed === undefined ? '—' : Math.round(speed * 3.6));
 
     // ── Grid ──
     ctx.strokeStyle = 'rgba(56,189,248,0.05)';
@@ -533,23 +475,10 @@
     for (let y = offY; y < h; y += gridSize) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
     ctx.stroke();
 
-    // ── Road network ──
-    ctx.lineWidth = Math.max(2, 2 * zoom);
+    // Reuse the rasterized network while the camera moves within its overscan margin.
+    roadLayer?.draw(ctx, {...view, w, h, dpr}, 'rgba(71, 85, 105, 0.55)', Math.max(2, Math.min(6, 2 * zoom)));
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    for (const edge of state.networkEdges) {
-      const shape = edge.shape;
-      if (!shape || shape.length < 2) continue;
-      const firstSx = sx(shape[0][0]), firstSy = sy(shape[0][1]);
-      const lastSx  = sx(shape[shape.length - 1][0]), lastSy = sy(shape[shape.length - 1][1]);
-      if (Math.max(firstSx, lastSx) < -50 || Math.min(firstSx, lastSx) > w + 50) continue;
-      if (Math.max(firstSy, lastSy) < -50 || Math.min(firstSy, lastSy) > h + 50) continue;
-      ctx.beginPath();
-      ctx.moveTo(firstSx, firstSy);
-      for (let i = 1; i < shape.length; i++) ctx.lineTo(sx(shape[i][0]), sy(shape[i][1]));
-      ctx.strokeStyle = 'rgba(71, 85, 105, 0.55)';
-      ctx.stroke();
-    }
 
     // ── ACO Planned route ──
     if (state.plannedRouteShapes.length > 0) {
@@ -579,22 +508,22 @@
 
     // ── Vehicles (interpolated positions) ──
     const dotR = Math.max(2, 2.5 * zoom);
-    for (const id in smoothed) {
-      if (id === driverId) continue;
-      const v  = smoothed[id];
+    const traffic = [new Path2D(), new Path2D(), new Path2D()];
+    motion.forEachVisible(now, {...view, w, h}, (v, id) => {
+      if (id === driverId) return;
       const vx = sx(v.x), vy = sy(v.y);
-      if (vx < -10 || vx > w + 10 || vy < -10 || vy > h + 10) continue;
-      ctx.beginPath();
-      ctx.arc(vx, vy, dotR, 0, Math.PI * 2);
-      ctx.fillStyle = v.congestion === 'High' ? '#f87171'
-                    : v.congestion === 'Medium' ? '#fbbf24' : '#64748b';
-      ctx.fill();
-    }
+      if (vx < -10 || vx > w + 10 || vy < -10 || vy > h + 10) return;
+      const path = traffic[v.congestion === 'High' ? 2 : v.congestion === 'Medium' ? 1 : 0];
+      path.moveTo(vx + dotR, vy); path.arc(vx, vy, dotR, 0, Math.PI * 2);
+    });
+    ['#64748b', '#fbbf24', '#f87171'].forEach((color, index) => {
+      ctx.fillStyle = color; ctx.fill(traffic[index]);
+    });
 
     // ── Driver vehicle (interpolated + pulsing ring) ──
     if (driverSmooth) {
       const dx = sx(driverSmooth.x), dy = sy(driverSmooth.y);
-      const pulse = 10 + 4 * Math.sin(Date.now() / 300);
+      const pulse = reducedMotion() ? 12 : 12 + 2 * Math.sin(now / 600);
 
       ctx.beginPath();
       ctx.arc(dx, dy, pulse, 0, Math.PI * 2);
@@ -610,7 +539,7 @@
     // ── ACO Ghost Car (Smart Vehicle) ──
     if (state.acoCar.active) {
       const ax = sx(state.acoCar.x), ay = sy(state.acoCar.y);
-      const pulse = 12 + 4 * Math.sin(Date.now() / 150);
+      const pulse = reducedMotion() ? 14 : 14 + 2 * Math.sin(now / 600);
 
       ctx.beginPath();
       ctx.arc(ax, ay, pulse, 0, Math.PI * 2);
@@ -627,7 +556,8 @@
       ctx.fillText('ACO', ax + 12, ay + 4);
     }
 
-    dom.mapInfoOverlay.textContent = `${state.vehicles.length} vehicles | Zoom: ${zoom.toFixed(1)}x`;
+    setText(dom.mapInfoOverlay, `${state.vehicles.length} vehicles | Zoom: ${zoom.toFixed(1)}x`);
+    frames.record(canvas, now, performance.now() - started);
   }
 
   // ── Start/Events ──
@@ -654,19 +584,23 @@
     const data = await apiGet('/api/v2x');
     state.v2xEnabled = data.enabled;
     dom.v2vStatusBadge.textContent = data.enabled ? 'Simulated' : 'Off';
+    let trafficCount = 0, lastTraffic = null, lastRejected = null;
     for (const event of data.events || []) {
       if (event.id <= state.lastV2XEvent) continue;
       state.lastV2XEvent = event.id;
       if (event.outcome === 'delivered' && event.type === 'TrafficEventMessage') {
-        showToast(`Congestion message: ${event.message.edge_id}`, 'warn');
+        trafficCount++;
+        lastTraffic = event.message.edge_id;
       } else if (event.outcome === 'rejected' && event.type === 'RouteRecommendationMessage') {
-        showToast(`Route message rejected: ${event.reason}`, 'warn');
+        lastRejected = event.reason;
       }
     }
+    if (trafficCount) showToast(`${trafficCount} congestion message${trafficCount === 1 ? '' : 's'} received · Road ${lastTraffic}`, 'warn');
+    if (lastRejected) showToast(`Route message rejected: ${lastRejected}`, 'warn');
   }
 
   async function poll() {
-    if (polling) return;
+    if (polling || document.hidden) return;
     polling = true;
     try {
       if (!state.metaLoaded) { const ok = await fetchMeta(); if (!ok) return; }
@@ -683,50 +617,16 @@
 
   // Playback clock runs inside rAF so time advances at true 60fps
   function mapAnimLoop(nowMs) {
-    if (state.isPlaying && state.metaLoaded && state.mode === 'replay') {
-      const dt = state.lastFrameMs > 0 ? (nowMs - state.lastFrameMs) / 1000 : 0;
+    if (state.isPlaying && state.metaLoaded && state.mode === 'replay' && !document.hidden) {
+      const dt = state.lastFrameMs > 0 ? Math.min(.1, (nowMs - state.lastFrameMs) / 1000) : 0;
       state.currentTime += dt * state.speedMult;
       
-      // ── Move the ACO Ghost Car ──
+      // Keep replay movement continuous across vertices and road boundaries.
       if (state.acoCar.active && state.plannedRouteShapes.length > 0) {
-          const route = state.plannedRouteShapes;
-          let seg = state.acoCar.currentSeg;
-          if (seg < route.length) {
-              const shape = route[seg].shape;
-              let pIdx = Math.floor(state.acoCar.progress);
-              
-              if (pIdx < shape.length - 1) {
-                  const currentDetails = state.acoCar.edgeDetails && state.acoCar.edgeDetails[seg] ? state.acoCar.edgeDetails[seg] : null;
-                  const speedKmh = currentDetails ? currentDetails.speed_kmh : 65;
-                  const speedMps = speedKmh / 3.6;
-                  const congestion = currentDetails ? currentDetails.congestion : "Low";
-                  
-                  if (state.driverId === "ACO Agent") {
-                     state.driverVehicle = {
-                         speed: speedMps,
-                         congestion: congestion,
-                         lane: currentDetails ? currentDetails.edge : "ACO Optimized Path"
-                     };
-                  }
-
-                  const p1 = shape[pIdx];
-                  const p2 = shape[pIdx + 1];
-                  const pFrac = state.acoCar.progress - pIdx;
-                  state.acoCar.x = lerp(p1[0], p2[0], pFrac);
-                  state.acoCar.y = lerp(p1[1], p2[1], pFrac);
-                  
-                  const dx = p2[0] - p1[0], dy = p2[1] - p1[1];
-                  const distP = Math.sqrt(dx*dx + dy*dy) || 1;
-                  const fracPerSec = speedMps / distP;
-                  
-                  state.acoCar.progress += (dt * state.speedMult * fracPerSec);
-              } else {
-                  state.acoCar.currentSeg++;
-                  state.acoCar.progress = 0;
-              }
-          } else {
-              state.acoCar.active = false; // Reached destination!
-          }
+        advanceGhost(state.acoCar, state.plannedRouteShapes, dt * state.speedMult);
+        if (state.driverId === 'ACO Agent') state.driverVehicle = {
+          speed: state.acoCar.speed, congestion: state.acoCar.congestion, lane: state.acoCar.lane,
+        };
       }
 
       if (state.currentTime > state.maxTime) {
@@ -738,12 +638,20 @@
       dom.timeSlider.value = state.currentTime;
     }
     state.lastFrameMs = state.isPlaying ? nowMs : 0;
-    renderMap();
+    if (frameGate.shouldRender(nowMs, motion.isAnimating(nowMs) || !mapCamera.settled || state.mapDragging ||
+        (state.isPlaying && state.mode === 'replay'), document.hidden)) renderMap(nowMs);
     requestAnimationFrame(mapAnimLoop);
   }
 
   function init() {
     cacheDom();
+    for (const event of ['pointerdown', 'pointermove', 'wheel', 'click', 'change', 'resize']) {
+      window.addEventListener(event, input => { if (event !== 'pointermove' || input.buttons) frameGate.invalidate(); }, {passive: true});
+    }
+    document.addEventListener('visibilitychange', () => {
+      state.lastFrameMs = 0;
+      if (!document.hidden) { frameGate.invalidate(); poll(); }
+    });
 
     if (dom.playBtn) dom.playBtn.addEventListener('click', async () => {
       if (state.mode === 'live') {
@@ -758,7 +666,10 @@
       }
     });
 
-    if (dom.timeSlider) dom.timeSlider.addEventListener('input', e => state.currentTime = parseFloat(e.target.value));
+    if (dom.timeSlider) dom.timeSlider.addEventListener('input', e => {
+      state.currentTime = parseFloat(e.target.value);
+      motion.clear();
+    });
     if (dom.speedSelect) dom.speedSelect.addEventListener('change', async e => {
       state.speedMult = parseFloat(e.target.value);
       if (state.mode === 'live') {
@@ -786,19 +697,45 @@
 
     if (dom.planRouteBtn) dom.planRouteBtn.addEventListener('click', planRoute);
     if (dom.randomTripBtn) dom.randomTripBtn.addEventListener('click', randomTrip);
-    if (dom.mapZoomIn) dom.mapZoomIn.addEventListener('click', () => { state.mapZoom*=1.3; state.autoCenter=false; });
-    if (dom.mapZoomOut) dom.mapZoomOut.addEventListener('click', () => { state.mapZoom*=0.75; state.autoCenter=false; });
+    function manualMap() {
+      if (state.autoCenter && mapCamera.current) {
+        state.manualCenter = {x: mapCamera.current.x, y: mapCamera.current.y};
+        state.mapOffsetX = 0; state.mapOffsetY = 0;
+      }
+      state.autoCenter = false;
+    }
+    function zoomMap(factor) {
+      manualMap();
+      if (mapCamera.current && state.baseScale) {
+        // Keep the same world position under the viewport center when zooming.
+        state.manualCenter = {x: mapCamera.current.x, y: mapCamera.current.y};
+        state.mapOffsetX = 0; state.mapOffsetY = 0;
+      }
+      state.mapZoom = Math.max(.3, Math.min(30, state.mapZoom * factor));
+    }
+    if (dom.mapZoomIn) dom.mapZoomIn.addEventListener('click', () => zoomMap(1.3));
+    if (dom.mapZoomOut) dom.mapZoomOut.addEventListener('click', () => zoomMap(.75));
     if (dom.mapCenter) dom.mapCenter.addEventListener('click', () => { state.autoCenter=true; state.mapZoom=3.0; state.mapOffsetX=0; state.mapOffsetY=0; });
 
     const cvs = dom.navMapCanvas;
     if (cvs) {
-      cvs.addEventListener('wheel', e => { e.preventDefault(); state.mapZoom *= (e.deltaY>0?0.85:1.18); state.autoCenter=false; }, {passive:false});
-      cvs.addEventListener('mousedown', e => { state.mapDragging=true; state.mapDragStartX=e.clientX; state.mapDragStartY=e.clientY; state.mapDragOffsetStartX=state.mapOffsetX; state.mapDragOffsetStartY=state.mapOffsetY; state.autoCenter=false; });
+      cvs.addEventListener('wheel', e => { e.preventDefault(); zoomMap(e.deltaY > 0 ? .85 : 1.18); }, {passive:false});
+      cvs.addEventListener('pointerdown', e => {
+        manualMap();
+        state.mapDragging=true; state.mapDragStartX=e.clientX; state.mapDragStartY=e.clientY;
+        state.mapDragOffsetStartX=state.mapOffsetX; state.mapDragOffsetStartY=state.mapOffsetY;
+        cvs.setPointerCapture(e.pointerId);
+      });
+      cvs.addEventListener('pointermove', e => {
+        if (!state.mapDragging) return;
+        state.mapOffsetX=state.mapDragOffsetStartX+(e.clientX-state.mapDragStartX);
+        state.mapOffsetY=state.mapDragOffsetStartY+(e.clientY-state.mapDragStartY);
+      });
+      cvs.addEventListener('pointerup', () => { state.mapDragging=false; });
+      cvs.addEventListener('pointercancel', () => { state.mapDragging=false; });
     }
-    window.addEventListener('mousemove', e => { if(!state.mapDragging)return; state.mapOffsetX=state.mapDragOffsetStartX+(e.clientX-state.mapDragStartX); state.mapOffsetY=state.mapDragOffsetStartY+(e.clientY-state.mapDragStartY); });
-    window.addEventListener('mouseup', () => state.mapDragging=false);
 
-    window.addEventListener('resize', renderMap);
+    // Canvas sizing is checked once per animation frame; no extra resize draw is needed.
     
     requestAnimationFrame(mapAnimLoop);
     poll();

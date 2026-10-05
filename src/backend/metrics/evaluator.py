@@ -33,17 +33,21 @@ class RunMetrics:
             'mean_active_edge_congestion', 'halting_vehicles', 'reroutes'])
         self._steps.writeheader()
         self._decisions = (self.directory / 'routing_decisions.jsonl').open('w', encoding='utf-8')
-        self._events = (self.directory / 'events.jsonl').open('w', encoding='utf-8')
+        self._events = (self.directory / 'events.jsonl').open('w', encoding='utf-8', buffering=65536)
         self._closed = False
 
     def event(self, kind, **values):
         if not self._closed:
             self._events.write(json.dumps({'time': self.time, 'kind': kind, **values}, allow_nan=False) + '\n')
-            self._events.flush()
 
     def decision(self, **values):
         self._decisions.write(json.dumps({'time': self.time, **values}, allow_nan=False) + '\n')
-        self._decisions.flush()
+
+    def flush(self):
+        """Persist a simulation tick in batches, including all V2X events."""
+        if not self._closed:
+            for output in (self._step_file, self._decisions, self._events):
+                output.flush()
 
     def search(self, result):
         self.counters['successful_aco_routes' if result.path else 'failed_aco_searches'] += 1
@@ -67,7 +71,6 @@ class RunMetrics:
                               'mean_speed_m_s': mean(speeds), 'mean_active_edge_congestion': congestion,
                               'halting_vehicles': sum(state.halting for state in states.values()),
                               'reroutes': self.counters['reroutes']})
-        self._step_file.flush()
 
     def snapshot(self):
         counters = dict(self.counters)
