@@ -21,6 +21,7 @@ def add_config_arguments(parser):
     parser.add_argument('--step-length', type=float)
     parser.add_argument('--fcd', action='store_true', default=None)
     parser.add_argument('--v2x', action='store_true', default=None)
+    parser.add_argument('--emissions', action='store_true', default=None, help='Record CO2 per trip (SUMO emissions device)')
     parser.add_argument('--set', action='append', default=[], metavar='GROUP.PARAM=JSON',
                         help='Override any setting, e.g. --set aco.ants=40 --set v2x.delay=1.0')
 
@@ -31,7 +32,7 @@ def config_from_args(args):
         path = Path(args.config).resolve()
         supplied = json.loads(path.read_text(encoding='utf-8'))
         for key, value in supplied.items():
-            if key in ('aco', 'routing', 'v2x'):
+            if key in ('aco', 'routing', 'v2x', 'pso'):
                 values[key].update(value)
             else:
                 values[key] = value
@@ -40,7 +41,7 @@ def config_from_args(args):
                 if not isinstance(supplied[key], str):
                     raise ValueError(f'{key} must be a path string')
                 values[key] = str((path.parent / supplied[key]).resolve())
-    for key in ('sumocfg', 'output_dir', 'binary', 'gui', 'seed', 'max_time', 'step_length', 'fcd'):
+    for key in ('sumocfg', 'output_dir', 'binary', 'gui', 'seed', 'max_time', 'step_length', 'fcd', 'emissions'):
         value = getattr(args, key, None)
         if value is not None:
             values[key] = value
@@ -68,7 +69,9 @@ def config_from_args(args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--mode', choices=['aco', 'baseline', 'compare'], default='aco')
+    parser.add_argument('--mode', choices=['aco', 'baseline', 'dijkstra', 'sumo', 'compare'], default='aco',
+                        help='aco: live ACO routing; baseline: original routes; dijkstra: exact shortest-time '
+                             'rerouting; sumo: SUMO built-in rerouting; compare: baseline then aco')
     add_config_arguments(parser)
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s')

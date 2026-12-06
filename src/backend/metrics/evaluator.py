@@ -94,7 +94,7 @@ class RunMetrics:
             return self.snapshot()
         self.status, self.error = status, error
         self.pending = pending
-        durations, waiting, lengths, speeds = [], [], [], []
+        durations, waiting, lengths, speeds, co2 = [], [], [], [], []
         path = self.directory / 'tripinfo.xml'
         if path.exists():
             try:
@@ -108,10 +108,16 @@ class RunMetrics:
                             lengths.append(length)
                             if duration > 0:
                                 speeds.append(length / duration)
+                            emissions = element.find('emissions')
+                            if emissions is not None:
+                                co2.append(float(emissions.get('CO2_abs', '0')))
                         element.clear()
                 self.completed = {'count': len(durations), 'average_travel_time_s': mean(durations),
                                   'average_waiting_time_s': mean(waiting), 'average_route_length_m': mean(lengths),
                                   'average_trip_speed_m_s': mean(speeds)}
+                if co2:
+                    # SUMO reports CO2_abs in milligrams per trip.
+                    self.completed.update(average_co2_g=mean(co2) / 1e3, total_co2_kg=sum(co2) / 1e6)
             except (ET.ParseError, ValueError) as exc:
                 self.event('tripinfo_parse_error', message=str(exc))
         result = self.snapshot()
@@ -126,7 +132,8 @@ class RunMetrics:
 
 
 def compare_runs(baseline, aco, path):
-    names = ('average_travel_time_s', 'average_waiting_time_s', 'average_route_length_m', 'average_trip_speed_m_s')
+    names = ('average_travel_time_s', 'average_waiting_time_s', 'average_route_length_m', 'average_trip_speed_m_s',
+             'average_co2_g')
     differences = {}
     for name in names:
         before = (baseline.get('completed_trip_metrics') or {}).get(name)

@@ -13,6 +13,20 @@ Live routing does **not** read recorded trajectory CSVs. The V2X broker models a
 
 See [the implementation guide](docs/v2_implementation.md) for architecture, algorithms, file inventory, verification results, and limitations.
 
+### Planned changes (two pheromones, ACO–PSO coupling)
+
+Optional, flag-controlled upgrades from the planned-changes one-pager: a repulsive crowding pheromone next to the attractive one, live PSO signal timing with a minimum green, ACO–PSO coupling (PSO greens the roads cars are about to use; ACO counts the expected red-light wait), traffic-adaptive evaporation, a forward-looking forecast pheromone, pheromone per destination or zone, and straight-line ant guidance instead of exact Dijkstra distances. All flags default to off, which reproduces the original behaviour.
+
+```powershell
+# Everything on
+python main.py --config config/aco_pso.example.json --max-time 900
+
+# Baselines and the one-pager's ablations, with CO2, into one summary.csv
+python run_experiments.py --max-time 900
+```
+
+See [docs/planned_changes.md](docs/planned_changes.md) for each flag, the formulas, and results on synthetic test networks.
+
 ## Setup
 
 1. Install **Python 3.10 or newer** (tested with 3.12), and enable its executable on PATH. On Windows, enable the Python installer's PATH option. Confirm `python --version` and `python -m pip --version`.
@@ -60,6 +74,10 @@ python main.py --gui
 
 # Original input routes, with no Python rerouting
 python main.py --mode baseline
+
+# Other baselines: exact shortest-time rerouting, SUMO's built-in rerouting
+python main.py --mode dijkstra
+python main.py --mode sumo
 
 # Sequential original-route baseline and ACO runs
 python main.py --mode compare --max-time 120
@@ -109,6 +127,7 @@ Each run creates a unique directory under `data/output/`:
 | `events.jsonl` | Startup, errors, and V2X message outcomes |
 | `metrics.json` | Measured aggregates, counters, completion/truncation/failure status |
 | `comparison.json` | Baseline/ACO summaries and measured differences, in the ACO run directory |
+| `experiments-*/summary.csv` | One row per `run_experiments.py` variant: travel/waiting time, CO2, arrivals |
 | `sumo*.log` | Simulator diagnostics |
 
 Completed-trip travel time, waiting time, distance, and trip speed come from SUMO trip output. Unfinished, removed, and teleported vehicles are reported separately. A capped comparison may have different completed populations; inspect completion counts before interpreting averages. No performance gain is assumed.
@@ -125,7 +144,7 @@ All simulator output files receive the run-directory prefix, including outputs r
 | `GET /api/route-plan?origin=A&destination=B` | Read-only route preview |
 | `GET /api/network-geometry`, `/api/edges`, `/api/random-trip` | Map and legal OD selection |
 | `GET /api/optimize` | Latest live summary; original advisory optimization in replay |
-| `GET /api/pheromones`, `/api/convergence` | ACO display; PSO convergence in replay |
+| `GET /api/pheromones`, `/api/convergence` | ACO pheromone and crowding display; PSO convergence (live when `pso.enabled`, otherwise replay) |
 | `POST /api/simulation/control` | JSON action: `resume`, `pause`, `stop`, or `speed` with numeric `speed` |
 | `POST /api/vehicles/{id}/reroute` | Queued routing request |
 | `GET /api/requests/{id}` | Bounded request history; pending/completed/failed and result |

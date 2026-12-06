@@ -1,0 +1,63 @@
+{
+  "sumocfg": "../data/simulation/simulation.sumocfg",
+  "output_dir": "../data/output",
+  "seed": 42,
+  "step_length": 1.0,
+  "drain_seconds": 3600.0,
+  "aco": {
+    "alpha": 1.0,
+    "beta": 2.0,
+    "ants": 20,
+    "iterations": 5,
+    "evaporation": 0.1,
+    "max_expansions": 2000,
+    "search_seconds": 0.25,
+    "guidance": "heuristic",
+    "detour_scale": 10.0,
+    "pheromone_scope": "zone",
+    "zone_grid": 4,
+    "crowding": true,
+    "crowding_weight": 1.0,
+    "crowding_cost": 1.0,
+    "crowding_evaporation": 0.05,
+    "adaptive_evaporation": true,
+    "evaporation_min": 0.02,
+    "evaporation_max": 0.3,
+    "volatility_scale": 0.1,
+    "forecast": true,
+    "forecast_horizon": 300.0,
+    "forecast_slot": 30.0,
+    "forecast_cost": 1.0,
+    "signal_wait": true
+  },
+  "routing": {
+    "evaluation_interval": 5.0,
+    "vehicle_interval": 30.0,
+    "max_searches": 10,
+    "evaluation_budget": 1.0,
+    "min_improvement": 0.05,
+    "congestion_weight": 1.0,
+    "smoothing": 0.3,
+    "max_time_ratio": 20.0
+  },
+  "v2x": {
+    "enabled": false,
+    "delay": 0.0,
+    "loss": 0.0,
+    "lifetime": 5.0,
+    "queue_limit": 10000
+  },
+  "emissions": true,
+  "pso": {
+    "enabled": true,
+    "interval": 30.0,
+    "particles": 20,
+    "iterations": 30,
+    "min_green": 10.0,
+    "max_green": 60.0,
+    "lost_time": 2.0,
+    "saturation_flow": 0.5,
+    "residual_weight": 1.0,
+    "aco_forecast": true
+  }
+}

@@ -11,24 +11,29 @@ import subprocess
 import json
 import math
 
+import numpy as np
+
 from src.backend.core.driver_model import DriverModel
 from src.backend.metrics.evaluator import RunMetrics
-from src.backend.network.graph_builder import build_network, scenario_paths
+from src.backend.network.graph_builder import Signal, build_network, scenario_paths
 from src.backend.network.traffic_state import estimate_state
 from src.backend.optimization.aco_engine import ACOEngine
+from src.backend.optimization.signal_pso import SignalPSO, plan_waits
 from src.backend.controller.routing_controller import RoutingPolicy
 from src.backend.sumo.runtime import sumo_binary, sumo_modules
 from src.backend.v2x.communication import CommunicationLayer
 from src.backend.v2x.messages import VehicleStatusMessage, TrafficEventMessage, RouteRecommendationMessage
 
 LOG = logging.getLogger(__name__)
+MODES = ('aco', 'baseline', 'dijkstra', 'sumo')
+ROUTING_MODES = ('aco', 'dijkstra')
 
 
 class TraCIController:
     def __init__(self, config, mode='aco'):
         self.config = config.validate()
-        if mode not in ('aco', 'baseline'):
-            raise ValueError('Controller mode must be aco or baseline')
+        if mode not in MODES:
+            raise ValueError('Controller mode must be one of ' + ', '.join(MODES))
         self.mode = mode
         self.metrics = RunMetrics(config, mode)
         self.connection = None
@@ -51,6 +56,11 @@ class TraCIController:
             self.network = build_network(net_path)
             self.aco = ACOEngine(config.aco, config.seed)
             self.aco.set_network(self.network)
+            # Forecast is also kept when only PSO needs it (coupling without forecast routing cost).
+            self.aco.track_forecast = config.aco.forecast or (config.pso.enabled and config.pso.aco_forecast)
+            self.signals, self.pso, self.signal_plans = {}, None, {}
+            self._signal_phase, self._lane_times = {}, None
+            self._next_signal = self.begin
             self.edge_lengths = self.aco.edge_length
             self.edge_geoms = self.aco.edge_geoms
             self.driver = DriverModel(self)
@@ -96,6 +106,12 @@ class TraCIController:
                        '--tripinfo-output', 'tripinfo.xml', '--tripinfo-output.write-unfinished', 'true',
                        '--summary-output', 'summary.xml', '--fcd-output', 'fcd.xml' if self.config.fcd else os.devnull,
                        '--log', 'sumo.log', '--error-log', 'sumo-errors.log', '--no-step-log', 'true']
+            if self.config.emissions:
+                command += ['--device.emissions.probability', '1']
+            if self.mode == 'sumo':
+                # SUMO's built-in rerouting baseline, at the same per-vehicle interval as ACO.
+                command += ['--device.rerouting.probability', '1',
+                            '--device.rerouting.period', str(self.config.routing.vehicle_interval)]
             self.metrics.event('start', command=command)
             self._stdout = (directory / 'sumo.stdout.log').open('w', encoding='utf-8')
             with socket.socket() as listener:
@@ -121,6 +137,8 @@ class TraCIController:
                                   self.constants.VAR_ROAD_ID, self.constants.VAR_LANE_ID,
                                   self.constants.VAR_ROUTE_INDEX, self.constants.VAR_EDGES,
                                   self.constants.VAR_DISTANCE, self.constants.VAR_ACCUMULATED_WAITING_TIME)
+            if self.config.pso.enabled or self.config.aco.signal_wait:
+                self._load_signals()
             self.pending = self.connection.simulation.getMinExpectedNumber()
             self.metrics.pending = self.pending
             self.status = 'running'
@@ -129,6 +147,70 @@ class TraCIController:
             self.status, self.error = 'failed', str(exc)
             self.close()
             raise RuntimeError(f'SUMO startup/connection failed: {exc}') from exc
+
+    def _load_signals(self):
+        """Read the programs SUMO actually runs (additional files may replace the net's)."""
+        domain, roads = self.connection.trafficlight, self.network.roads
+        for tls in domain.getIDList():
+            program = domain.getProgram(tls)
+            logic = next((item for item in domain.getAllProgramLogics(tls) if item.programID == program), None)
+            if logic is None:
+                continue
+            links = tuple(sorted((index, incoming.rsplit('_', 1)[0], outgoing.rsplit('_', 1)[0], incoming)
+                                 for index, group in enumerate(domain.getControlledLinks(tls))
+                                 for incoming, outgoing, _ in group
+                                 if incoming.rsplit('_', 1)[0] in roads and outgoing.rsplit('_', 1)[0] in roads))
+            if logic.phases and links:
+                self.signals[tls] = Signal(tuple((float(p.duration), p.state) for p in logic.phases), links)
+        self.aco.signal_wait = plan_waits(self.signals)
+        if not self.config.pso.enabled:
+            return
+        self.pso = SignalPSO(self.signals, self.config.pso, self.config.seed)
+        c, lanes = self.constants, self.connection.lane
+        for lane in self.pso.lanes:
+            lanes.subscribe(lane, (c.LAST_STEP_VEHICLE_NUMBER, c.LAST_STEP_VEHICLE_HALTING_NUMBER))
+        for tls in self.pso.ids:
+            domain.subscribe(tls, (c.TL_CURRENT_PHASE,))
+        self._lane_times = np.array([lanes.getLength(lane) / max(1.0, lanes.getMaxSpeed(lane))
+                                     for lane in self.pso.lanes])
+        self.metrics.event('signals_loaded', traffic_lights=len(self.signals), optimized=len(self.pso.ids),
+                           green_phases=len(self.pso.dims), lanes=len(self.pso.lanes))
+
+    def _optimize_signals(self):
+        """PSO over green splits from live lane queues (plus ACO's routed arrivals when coupled)."""
+        c, pso = self.constants, self.pso
+        observed = self.connection.lane.getAllSubscriptionResults()
+        count = np.array([observed.get(lane, {}).get(c.LAST_STEP_VEHICLE_NUMBER, 0) for lane in pso.lanes], float)
+        queue = np.array([observed.get(lane, {}).get(c.LAST_STEP_VEHICLE_HALTING_NUMBER, 0)
+                          for lane in pso.lanes], float)
+        arrival = np.maximum(0.0, count - queue) / np.maximum(self._lane_times, 1.0)
+        if self.config.pso.aco_forecast:
+            if self.mode not in ROUTING_MODES:
+                self.aco.refresh_forecast(self.vehicles.values(), self.now)
+            window = max(2 * self.config.pso.interval, self.config.aco.forecast_slot)
+            for edge, indices in pso.edge_lanes.items():
+                expected = self.aco.expected_arrivals(edge, self.now, self.now + window)
+                if expected:
+                    arrival[indices] += expected / window / len(indices)
+        self.signal_plans = pso.optimize(queue, arrival)
+        self.aco.signal_wait = plan_waits(self.signals, self.signal_plans)
+        self.metrics.counters['pso_runs'] += 1
+
+    def _actuate_signals(self):
+        """Apply planned green times when a green phase starts; yellow/red phases are untouched."""
+        phases = self.connection.trafficlight.getAllSubscriptionResults()
+        key = self.constants.TL_CURRENT_PHASE
+        for tls, plan in self.signal_plans.items():
+            phase = (phases.get(tls) or {}).get(key)
+            if phase is None or phase == self._signal_phase.get(tls):
+                continue
+            self._signal_phase[tls] = phase
+            if phase in self.pso.green_set[tls] and phase < len(plan):
+                try:
+                    self.connection.trafficlight.setPhaseDuration(tls, plan[phase])
+                    self.metrics.counters['signal_phase_adjustments'] += 1
+                except self.traci.TraCIException as exc:
+                    self.metrics.event('signal_error', tls=tls, message=str(exc))
 
     def _subscribe_vehicle(self, vehicle_id):
         domain = self.connection.vehicle
@@ -189,6 +271,7 @@ class TraCIController:
         self.vehicles = vehicles
         for vehicle_id in set(self._vehicle_info) - active - self._teleporting:
             self._vehicle_info.pop(vehicle_id, None)
+            self.aco.release(vehicle_id)
         self._active = active
         self.metrics.observe(self.now, list(vehicles.values()), self.states, departed, arrived, removed, teleporting)
 
@@ -201,6 +284,9 @@ class TraCIController:
     def apply_route(self, vehicle_id, route):
         self._assert_owner()
         domain = self.connection.vehicle
+        remaining = None
+        # A car must not be repelled by its own crowding/forecast deposit.
+        self.aco.release(vehicle_id)
         try:
             if vehicle_id not in domain.getIDList():
                 return self._reject(vehicle_id, route, 'vehicle_left_simulation')
@@ -218,9 +304,11 @@ class TraCIController:
             old_cost, new_cost = self.aco.path_cost(remaining), self.aco.path_cost(route)
             if list(route) == remaining or new_cost >= old_cost * (1 - self.config.routing.min_improvement):
                 self.metrics.counters['unchanged_routes'] += 1
+                self.aco.commit(vehicle_id, remaining, self.now)
                 return {'status': 'unchanged', 'reason': 'insufficient_improvement'}
             domain.setRoute(vehicle_id, list(route))
             applied = list(domain.getRoute(vehicle_id))
+            self.aco.commit(vehicle_id, applied[domain.getRouteIndex(vehicle_id):], self.now)
             self.metrics.counters['reroutes'] += 1
             self.metrics.decision(vehicle_id=vehicle_id, path=applied, outcome='applied',
                                   previous_cost=old_cost, routing_cost=new_cost)
@@ -229,6 +317,8 @@ class TraCIController:
                 self.vehicles[vehicle_id]['route_index'] = domain.getRouteIndex(vehicle_id)
             return {'status': 'applied', 'path': applied}
         except self.traci.TraCIException as exc:
+            if remaining:
+                self.aco.commit(vehicle_id, remaining, self.now)
             return self._reject(vehicle_id, route, 'sumo_rejection:' + str(exc))
 
     def search_vehicle(self, vehicle_id, budget=None):
@@ -239,17 +329,25 @@ class TraCIController:
             return {'status': 'rejected', 'reason': 'unsupported_or_constrained_trip'}
         if vehicle['edge'] not in self.network.roads:
             return {'status': 'rejected', 'reason': 'vehicle_in_intersection_or_off_network'}
-        result = self.aco.search(vehicle['edge'], vehicle['destination'], budget)
+        remaining = vehicle['route'][vehicle['route_index']:]
+        self.aco.release(vehicle_id)
+        if self.mode == 'dijkstra':
+            result = self.aco.shortest_path(vehicle['edge'], vehicle['destination'], budget)
+        else:
+            result = self.aco.search(vehicle['edge'], vehicle['destination'], budget)
         self.metrics.search(result)
         self.metrics.decision(vehicle_id=vehicle_id, outcome='search', **asdict(result),
                               origin_observation=asdict(self.states[vehicle['edge']])
                               if vehicle['edge'] in self.states else None)
         if not result.path:
+            self.aco.commit(vehicle_id, remaining, self.now)
             return {'status': 'failed', 'reason': result.failure_reason}
-        return self._recommend(vehicle_id, result)
+        return self._recommend(vehicle_id, result, remaining)
 
-    def _recommend(self, vehicle_id, result):
+    def _recommend(self, vehicle_id, result, remaining=()):
         if self.broker:
+            # Until a recommendation is delivered the car keeps (and is counted on) its current route.
+            self.aco.commit(vehicle_id, remaining, self.now)
             self._recommendation_count += 1
             recommendation_id = str(self._recommendation_count)
             message = RouteRecommendationMessage(vehicle_id, self.now, result.path, result.estimated_time, recommendation_id)
@@ -295,6 +393,7 @@ class TraCIController:
 
     def _evaluate(self):
         self.aco.begin_epoch(self.now)
+        self.aco.refresh_forecast(self.vehicles.values(), self.now)
         started = time.perf_counter()
         candidates = self.policy.candidates(list(self.vehicles.values()), self.now, self.network, self.states, self.aco)
         for _, vehicle, _, ratio in candidates[:self.config.routing.max_searches]:
@@ -319,9 +418,14 @@ class TraCIController:
             self.now = self.connection.simulation.getTime()
             self._read_state()
             self._communicate()
-            if self.mode == 'aco' and self.now >= self._next_evaluation:
+            if self.mode in ROUTING_MODES and self.now >= self._next_evaluation:
                 self._evaluate()
                 self._next_evaluation = self.now + self.config.routing.evaluation_interval
+            if self.pso is not None:
+                if self.now >= self._next_signal:
+                    self._optimize_signals()
+                    self._next_signal = self.now + self.config.pso.interval
+                self._actuate_signals()
             self.pending = self.connection.simulation.getMinExpectedNumber()
             self.metrics.pending = self.pending
             if self.pending == 0:
@@ -341,8 +445,8 @@ class TraCIController:
         # A separate optimizer prevents previews changing controller pheromones/RNG.
         preview = ACOEngine(self.config.aco, self.config.seed)
         preview.set_network(self.network)
-        preview.pheromone.update(self.aco.pheromone)
         preview.update_costs(self.states)
+        preview.copy_memory(self.aco)
         result = preview.search(origin, destination)
         if not result.path:
             return {'error': result.failure_reason}
@@ -364,6 +468,11 @@ class TraCIController:
                 'vehicles': list(self.vehicles.values()), 'metrics': self.metrics.snapshot(),
                 'edge_times': dict(self.aco.edge_times),
                 'pheromones': self.aco.get_pheromone_snapshot(),
+                'crowding': self.aco.get_crowding_snapshot() if self.config.aco.crowding else [],
+                'pso': {'enabled': self.pso is not None, 'coupled': self.config.pso.aco_forecast,
+                        'junctions': len(self.pso.ids) if self.pso else 0,
+                        'history': list(self.pso.history[-50:]) if self.pso else [],
+                        'current_score': self.pso.last_score if self.pso else None},
                 'v2x': self.broker.snapshot() if self.broker else {'enabled': False, 'events': []}}
 
     def close(self):

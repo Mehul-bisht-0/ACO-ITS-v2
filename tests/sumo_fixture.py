@@ -6,7 +6,7 @@ from src.backend.sumo.runtime import sumo_binary
 FIXTURES = Path(__file__).parent / 'fixtures'
 
 
-def make_scenario(directory):
+def make_scenario(directory, traffic_lights=()):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     netconvert = shutil.which('netconvert')
@@ -16,7 +16,8 @@ def make_scenario(directory):
     subprocess.run([netconvert, '--node-files', str(FIXTURES / 'nodes.nod.xml'),
                     '--edge-files', str(FIXTURES / 'edges.edg.xml'),
                     '--connection-files', str(FIXTURES / 'connections.con.xml'),
-                    '--no-turnarounds', 'true', '--output-file', str(directory / 'network.net.xml')],
+                    '--no-turnarounds', 'true', '--output-file', str(directory / 'network.net.xml')]
+                   + (['--tls.set', ','.join(traffic_lights)] if traffic_lights else []),
                    check=True, capture_output=True, text=True)
     shutil.copyfile(FIXTURES / 'routes.rou.xml', directory / 'routes.rou.xml')
     path = directory / 'simulation.sumocfg'

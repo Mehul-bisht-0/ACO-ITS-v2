@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -10,10 +10,28 @@ class Road:
     length: float
     speed: float
     shape: tuple
+    lanes: int = 1
 
     @property
     def free_flow_time(self):
         return max(0.01, self.length / max(0.1, self.speed))
+
+    @property
+    def capacity(self):
+        """Vehicles the road holds when jammed (7.5 m per car per lane)."""
+        return max(1.0, self.lanes * self.length / 7.5)
+
+
+@dataclass(frozen=True)
+class Signal:
+    """A SUMO traffic light: its static phases and the turns (links) it controls."""
+    phases: tuple            # ((duration, state), ...)
+    links: tuple             # ((link_index, from_edge, to_edge, in_lane), ...)
+
+    @property
+    def green_phases(self):
+        return tuple(i for i, (_, state) in enumerate(self.phases)
+                     if any(c in 'Gg' for c in state) and not any(c in 'yY' for c in state))
 
 
 @dataclass
@@ -23,6 +41,8 @@ class RoadNetwork:
     bounds: tuple
     lane_to_junction: dict
     vehicle_class: str = 'passenger'
+    signals: dict = field(default_factory=dict)       # tls id -> Signal
+    movements: dict = field(default_factory=dict)     # (from_edge, to_edge) -> ((tls id, link index), ...)
 
     def validate_route(self, route, origin, destination):
         if not route:
@@ -91,7 +111,7 @@ def _internal_path_allowed(net, connection, vehicle_class):
 
 def build_network(path, vehicle_class='passenger'):
     _, sumolib = sumo_modules()
-    net = sumolib.net.readNet(str(path), withInternal=True)
+    net = sumolib.net.readNet(str(path), withInternal=True, withPrograms=True)
     edges = {e.getID(): e for e in net.getEdges()
              if not e.getID().startswith(':') and e.getFunction() == ''
              and e.allows(vehicle_class)}
@@ -99,7 +119,7 @@ def build_network(path, vehicle_class='passenger'):
     for edge_id, edge in edges.items():
         lanes = [lane for lane in edge.getLanes() if lane.allows(vehicle_class)]
         lane = max(lanes, key=lambda value: value.getSpeed())
-        roads[edge_id] = Road(lane.getLength(), lane.getSpeed(), tuple(lane.getShape()))
+        roads[edge_id] = Road(lane.getLength(), lane.getSpeed(), tuple(lane.getShape()), len(lanes))
         neighbors = set()
         for outgoing, connections in edge.getAllowedOutgoing(vehicle_class).items():
             if outgoing.getID() not in edges:
@@ -112,4 +132,20 @@ def build_network(path, vehicle_class='passenger'):
         adjacency[edge_id] = frozenset(neighbors)
     if not roads:
         raise ValueError(f'Network contains no roads for {vehicle_class}')
-    return RoadNetwork(roads, adjacency, tuple(net.getBoundary()), mappings, vehicle_class)
+    signals, movements = {}, {}
+    for tls in net.getTrafficLights():
+        programs = tls.getPrograms()
+        if not programs:
+            continue
+        program = programs[sorted(programs)[0]]
+        phases = tuple((float(phase.duration), phase.state) for phase in program.getPhases())
+        links = tuple(sorted((index, incoming.getEdge().getID(), outgoing.getEdge().getID(), incoming.getID())
+                             for incoming, outgoing, index in tls.getConnections()
+                             if incoming.getEdge().getID() in roads and outgoing.getEdge().getID() in roads))
+        if not phases or not links:
+            continue
+        signals[tls.getID()] = Signal(phases, links)
+        for index, source, target, _ in links:
+            movements.setdefault((source, target), set()).add((tls.getID(), index))
+    movements = {key: tuple(sorted(value)) for key, value in movements.items()}
+    return RoadNetwork(roads, adjacency, tuple(net.getBoundary()), mappings, vehicle_class, signals, movements)

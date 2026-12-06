@@ -58,6 +58,32 @@ class ACOConfig:
     initial_pheromone: float = ACO_INIT_PHEROMONE
     max_expansions: int = 2000
     search_seconds: float = 0.25
+    # Each flag below enables one planned change; all off reproduces the original ACO.
+    # Ant guidance: 'dijkstra' (exact reverse-Dijkstra distances) or 'heuristic'
+    # (pheromone plus straight-line distance; reachability is still pruned).
+    guidance: str = 'dijkstra'
+    detour_scale: float = 10.0   # heuristic guidance: seconds of detour that halve a turn's desirability
+    # Attractive pheromone memory: one 'global' map, one per 'destination', or per destination 'zone'.
+    pheromone_scope: str = 'global'
+    zone_grid: int = 4
+    max_pheromone_maps: int = 256
+    # Change 1: repulsive crowding pheromone deposited on the roads each routed car will use.
+    crowding: bool = False
+    crowding_weight: float = 1.0
+    crowding_cost: float = 1.0
+    crowding_evaporation: float = 0.05
+    # Change 2: evaporation between evaporation_min (steady roads) and evaporation_max (volatile roads).
+    adaptive_evaporation: bool = False
+    evaporation_min: float = 0.02
+    evaporation_max: float = 0.3
+    volatility_scale: float = 0.1
+    # Change 4: time-slotted forecast of where routed cars will be within forecast_horizon seconds.
+    forecast: bool = False
+    forecast_horizon: float = 300.0
+    forecast_slot: float = 30.0
+    forecast_cost: float = 1.0
+    # Change 3 (ACO side): add the expected red-light wait of each turn to route cost.
+    signal_wait: bool = False
 
 
 @dataclass
@@ -88,6 +114,25 @@ class V2XConfig:
 
 
 @dataclass
+class PSOConfig:
+    """Live signal timing. Disabled keeps SUMO's own fixed programs."""
+    enabled: bool = False
+    interval: float = 30.0
+    particles: int = 20
+    iterations: int = 30
+    inertia: float = 0.6
+    cognitive: float = 1.5
+    social: float = 1.5
+    min_green: float = 10.0
+    max_green: float = 60.0
+    lost_time: float = 2.0
+    saturation_flow: float = 0.5
+    residual_weight: float = 1.0
+    # Change 3 (PSO side): add arrivals ACO has already routed toward each junction.
+    aco_forecast: bool = False
+
+
+@dataclass
 class LiveConfig:
     sumocfg: str = str(PROJECT_ROOT / DATA_DIR / 'simulation.sumocfg')
     output_dir: str = str(PROJECT_ROOT / OUTPUT_DIR)
@@ -99,12 +144,14 @@ class LiveConfig:
     drain_seconds: float = 3600.0
     connection_retries: int = 10
     fcd: bool = False
+    emissions: bool = False
     aco: ACOConfig = field(default_factory=ACOConfig)
     routing: RoutingConfig = field(default_factory=RoutingConfig)
     v2x: V2XConfig = field(default_factory=V2XConfig)
+    pso: PSOConfig = field(default_factory=PSOConfig)
 
     def validate(self):
-        for group in (self, self.aco, self.routing, self.v2x):
+        for group in (self, self.aco, self.routing, self.v2x, self.pso):
             for f in fields(group):
                 value = getattr(group, f.name)
                 if f.type in (int, float) and (isinstance(value, bool) or not isinstance(value, (int, float))):
@@ -146,6 +193,28 @@ class LiveConfig:
             raise ValueError('Congestion component weights must sum to 1')
         if self.max_time is not None and self.max_time <= 0:
             raise ValueError('max_time must be positive')
+        aco, pso = self.aco, self.pso
+        if aco.guidance not in ('dijkstra', 'heuristic'):
+            raise ValueError('aco.guidance must be dijkstra or heuristic')
+        if aco.pheromone_scope not in ('global', 'destination', 'zone'):
+            raise ValueError('aco.pheromone_scope must be global, destination or zone')
+        if isinstance(aco.zone_grid, bool) or not isinstance(aco.zone_grid, int) or aco.zone_grid < 1 \
+                or isinstance(aco.max_pheromone_maps, bool) or not isinstance(aco.max_pheromone_maps, int) \
+                or aco.max_pheromone_maps < 1:
+            raise ValueError('aco.zone_grid and aco.max_pheromone_maps must be positive integers')
+        if any(v < 0 for v in (aco.crowding_weight, aco.crowding_cost, aco.forecast_cost, aco.volatility_scale)):
+            raise ValueError('ACO crowding/forecast weights must be nonnegative')
+        if not (0 <= aco.crowding_evaporation < 1 and 0 <= aco.evaporation_min <= aco.evaporation_max < 1):
+            raise ValueError('Invalid crowding or adaptive evaporation rates')
+        if aco.forecast_horizon <= 0 or aco.forecast_slot <= 0 or aco.detour_scale <= 0:
+            raise ValueError('Forecast horizon, forecast slot and detour scale must be positive')
+        for value in (pso.particles, pso.iterations):
+            if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+                raise ValueError('PSO particles and iterations must be positive integers')
+        if pso.interval <= 0 or pso.saturation_flow <= 0 or not 0 < pso.min_green <= pso.max_green:
+            raise ValueError('PSO interval, saturation flow and green bounds must be positive')
+        if any(v < 0 for v in (pso.inertia, pso.cognitive, pso.social, pso.lost_time, pso.residual_weight)):
+            raise ValueError('PSO coefficients must be nonnegative')
         return self
 
     def to_dict(self):
@@ -155,7 +224,8 @@ class LiveConfig:
     def from_dict(cls, values):
         values = dict(values)
         try:
-            for key, kind in (('aco', ACOConfig), ('routing', RoutingConfig), ('v2x', V2XConfig)):
+            for key, kind in (('aco', ACOConfig), ('routing', RoutingConfig), ('v2x', V2XConfig),
+                              ('pso', PSOConfig)):
                 if key in values:
                     values[key] = kind(**values[key])
             return cls(**values).validate()

@@ -192,13 +192,19 @@ def create_app(config=None, replay=False, speed=1.0):
     async def optimize(timestep: float = 0):
         if replay:
             return replay_engine.run_optimization(timestep)
-        state = snapshot('time', 'vehicle_count', 'metrics')
+        state = snapshot('time', 'vehicle_count', 'metrics', 'pso')
+        live_pso = (state.get('pso') or {}).get('enabled', False)
         return {'timestep': state['time'], 'vehicle_count': state['vehicle_count'],
-                'aco': state['metrics']['counters'], 'pso': {'advisory': True, 'automatic_live_actuation': False}}
+                'aco': state['metrics']['counters'],
+                'pso': {'advisory': not live_pso, 'automatic_live_actuation': live_pso,
+                        'coupled_with_aco': bool((state.get('pso') or {}).get('coupled')) and live_pso}}
 
     @app.get('/api/pheromones')
     async def pheromones():
-        return {'pheromones': replay_engine.aco.get_pheromone_snapshot() if replay else snapshot('pheromones')['pheromones']}
+        if replay:
+            return {'pheromones': replay_engine.aco.get_pheromone_snapshot()}
+        state = snapshot('pheromones', 'crowding')
+        return {'pheromones': state['pheromones'], 'crowding': state.get('crowding', [])}
 
     @app.get('/api/convergence')
     async def convergence():
@@ -206,6 +212,9 @@ def create_app(config=None, replay=False, speed=1.0):
             pso = replay_engine.pso
             score = pso.global_best_score
             return {'history': pso.get_convergence(), 'current_score': score if score != float('inf') else 0}
+        pso = snapshot('pso').get('pso') or {}
+        if pso.get('enabled'):
+            return {'history': pso['history'], 'current_score': pso['current_score'], 'advisory': False}
         return {'history': [], 'current_score': None, 'advisory': True}
 
     @app.post('/api/simulation/control', status_code=202)
