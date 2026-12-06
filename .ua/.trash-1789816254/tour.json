@@ -1,0 +1,120 @@
+[
+  {
+    "order": 1,
+    "title": "Project Overview",
+    "description": "Begin with the project overview to understand how ACO-ITS combines SUMO traffic data, bio-inspired routing, signal control, a REST API, and a browser dashboard. Its repository map and quick-start workflow establish the vocabulary and system boundaries used throughout the rest of the tour.",
+    "nodeIds": [
+      "document:README.md"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "Runtime Bootstrap",
+    "description": "With the project goal established, follow the runtime bootstrap that prepares Python import paths and launches the FastAPI application through Uvicorn. The dependency manifest shows the compact runtime foundation supporting the server, numerical processing, and request handling.",
+    "nodeIds": [
+      "file:run_server.py",
+      "document:requirements.txt"
+    ],
+    "languageLesson": "Python entry scripts commonly isolate startup in a guarded main block so importing the module does not accidentally start the server. Uvicorn then loads the ASGI application by module path."
+  },
+  {
+    "order": 3,
+    "title": "API Control Plane",
+    "description": "The API module is the system's control plane: it loads simulation assets, owns shared bounds and availability state, exposes traffic and optimization endpoints, and serves the dashboard. Building on the bootstrap, these handlers reveal how external requests enter the application and are delegated to the traffic services.",
+    "nodeIds": [
+      "file:src/backend/api/main.py",
+      "function:src/backend/api/main.py:load_data",
+      "class:src/backend/api/main.py:SimData"
+    ],
+    "languageLesson": "FastAPI maps Python callables to HTTP routes and uses application startup work to prepare shared state before requests arrive. Keeping endpoint functions thin makes the service boundary easier to understand and test."
+  },
+  {
+    "order": 4,
+    "title": "Traffic Orchestration",
+    "description": "Behind the API, the traffic engine coordinates SUMO trajectory replay, road topology, vehicle state, and both optimization engines for each timestep. It is the central service layer that turns loaded simulation data into the live responses consumed by the endpoints from Step 3.",
+    "nodeIds": [
+      "file:src/backend/core/traffic_engine.py",
+      "class:src/backend/core/traffic_engine.py:TrafficEngine"
+    ]
+  },
+  {
+    "order": 5,
+    "title": "ACO Route Search",
+    "description": "The ACO engine supplies the congestion-aware route search orchestrated by the traffic engine. It maintains the road graph and pheromone state, balances heuristic exploration with learned trail strength, and updates that shared knowledge through evaporation and deposition.",
+    "nodeIds": [
+      "file:src/backend/optimization/aco_engine.py",
+      "class:src/backend/optimization/aco_engine.py:ACOEngine"
+    ],
+    "languageLesson": "The engine encapsulates mutable optimization state in a Python class, allowing graph data, congestion, and pheromone history to persist across route queries rather than being rebuilt for every call."
+  },
+  {
+    "order": 6,
+    "title": "PSO Signal Timing",
+    "description": "Routing is only half of the optimization story: the PSO engine searches for traffic-signal green phases using junction congestion as its fitness signal. Alongside ACO, it maintains particle positions, personal optima, a global optimum, and convergence history so the API can expose both control decisions and optimization progress.",
+    "nodeIds": [
+      "file:src/backend/optimization/pso_engine.py",
+      "class:src/backend/optimization/pso_engine.py:PSOEngine"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "Driver Guidance",
+    "description": "Once ACO produces an optimized edge path, the driver model translates that algorithmic result into usable turn-by-turn instructions. It combines consecutive road geometries, segment lengths, and congestion-aware travel times, connecting the optimization layer to the navigation experience.",
+    "nodeIds": [
+      "file:src/backend/core/driver_model.py",
+      "class:src/backend/core/driver_model.py:DriverModel",
+      "function:src/backend/api/main.py:get_driver_advice"
+    ]
+  },
+  {
+    "order": 8,
+    "title": "Interactive Driver Dashboard",
+    "description": "The frontend turns the API and guidance pipeline into a single-page driver HUD with a canvas road map, route planning, playback, congestion status, and reconnect behavior. Its JavaScript polls the endpoints, interpolates vehicles, and renders live state, while the HTML and CSS define the responsive information hierarchy around the map.",
+    "nodeIds": [
+      "file:src/frontend/index.html",
+      "file:src/frontend/assets/js/app.js",
+      "file:src/frontend/assets/css/style.css"
+    ],
+    "languageLesson": "A browser animation loop can render smoothly between slower network polls by interpolating the latest sampled positions. This separates API cadence from visual frame rate and produces more fluid motion."
+  },
+  {
+    "order": 9,
+    "title": "System Configuration",
+    "description": "The central settings module gives the service and optimization layers one place for ACO, PSO, server, path, speed, and congestion parameters. The SUMO configuration complements it by defining the simulation inputs, two-hour run, and generated outputs that feed the runtime pipeline.",
+    "nodeIds": [
+      "file:config/settings.py",
+      "file:data/simulation/simulation.sumocfg"
+    ],
+    "languageLesson": "SUMO configuration files are XML documents that connect network and route inputs with simulation timing and output declarations. Keeping experiment configuration outside algorithm code improves repeatability."
+  },
+  {
+    "order": 10,
+    "title": "Simulation Data Pipeline",
+    "description": "The data pipeline obtains the shared SUMO dataset and converts large trajectory XML output into a compact semicolon-delimited CSV consumed by the application. Incremental parsing and element clearing keep conversion memory-efficient, while the data-directory note documents where the external assets belong.",
+    "nodeIds": [
+      "document:data/simulation/README.txt",
+      "file:data/simulation/download_data.py",
+      "file:convert_trajectories.py",
+      "function:convert_trajectories.py:convert"
+    ],
+    "languageLesson": "Python's incremental XML parsing processes events as they stream in, and clearing completed elements prevents the full document tree from accumulating in memory. This pattern is well suited to large simulation exports."
+  },
+  {
+    "order": 11,
+    "title": "Algorithm Evaluation",
+    "description": "After understanding the production pipeline, examine how the benchmark compares ACO with Dijkstra, Bellman-Ford, and A* on real SUMO-derived congestion snapshots. The accompanying report interprets timing, path cost, success, and route-overlap effects, making the system's algorithmic tradeoffs explicit rather than relying on intuition alone.",
+    "nodeIds": [
+      "file:docs/benchmark.py",
+      "function:docs/benchmark.py:run_benchmark",
+      "document:docs/algorithm_comparison.md"
+    ]
+  },
+  {
+    "order": 12,
+    "title": "Architecture Synthesis",
+    "description": "Conclude with the detailed architecture guide, which reconnects the data pipeline, FastAPI responsibilities, traffic services, ACO and PSO engines, dashboard, and benchmark evidence into one end-to-end mental model. This capstone also records operational guidance and project novelty, helping a newcomer move from code reading to explaining and extending the system.",
+    "nodeIds": [
+      "document:aco_its_project_explanation.md"
+    ]
+  }
+]

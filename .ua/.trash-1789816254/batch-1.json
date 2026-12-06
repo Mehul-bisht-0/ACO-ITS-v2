@@ -1,0 +1,54 @@
+{
+  "nodes": [
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Project overview and quick-start guide for the ACO-ITS traffic optimization system, covering its bio-inspired routing and signal-control features, repository layout, setup workflow, REST API, and technology stack.",
+      "tags": ["documentation", "entry-point", "getting-started", "api-reference", "project-overview"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:aco_its_project_explanation.md",
+      "type": "document",
+      "name": "aco_its_project_explanation.md",
+      "filePath": "aco_its_project_explanation.md",
+      "summary": "Detailed architecture and algorithm guide explaining the production data pipeline, component dependencies, API responsibilities, ACO and PSO execution, benchmark tradeoffs, project novelty, and operating instructions.",
+      "tags": ["documentation", "architecture", "algorithm-guide", "traffic-optimization", "api-reference"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:requirements.txt",
+      "type": "document",
+      "name": "requirements.txt",
+      "filePath": "requirements.txt",
+      "summary": "Minimal Python runtime dependency list for the FastAPI server, Uvicorn hosting, Pandas and NumPy data processing, and multipart request support.",
+      "tags": ["dependencies", "python", "backend", "configuration"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:README.md",
+      "target": "document:requirements.txt",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:aco_its_project_explanation.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:aco_its_project_explanation.md",
+      "target": "document:requirements.txt",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

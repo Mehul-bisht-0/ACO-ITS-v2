@@ -1,0 +1,8 @@
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+pandas>=2,<4
+numpy>=1.26,<3
+python-multipart>=0.0.12
+# Match the installed SUMO 1.26.x binary. SUMO itself is installed separately.
+traci>=1.26,<1.27
+sumolib>=1.26,<1.27

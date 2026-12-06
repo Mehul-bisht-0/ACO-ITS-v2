@@ -1,0 +1,39 @@
+{
+  "scriptCompleted": true,
+  "stats": {
+    "filesScanned": 28,
+    "filesWithImports": 0,
+    "totalEdges": 0
+  },
+  "failures": [],
+  "importMap": {
+    ".ua/config.json": [],
+    ".ua/tmp/ua-scan-files.json": [],
+    "README.md": [],
+    "aco_its_project_explanation.md": [],
+    "config/settings.py": [],
+    "convert_trajectories.py": [],
+    "data/.gitkeep": [],
+    "data/simulation/.gitkeep": [],
+    "data/simulation/README.txt": [],
+    "data/simulation/download_data.py": [],
+    "data/simulation/simulation.sumocfg": [],
+    "docs/algorithm_comparison.md": [],
+    "docs/benchmark.py": [],
+    "requirements.txt": [],
+    "run_server.py": [],
+    "src/backend/__init__.py": [],
+    "src/backend/api/__init__.py": [],
+    "src/backend/api/main.py": [],
+    "src/backend/core/__init__.py": [],
+    "src/backend/core/driver_model.py": [],
+    "src/backend/core/traffic_engine.py": [],
+    "src/backend/optimization/__init__.py": [],
+    "src/backend/optimization/aco_engine.py": [],
+    "src/backend/optimization/pso_engine.py": [],
+    "src/frontend/assets/css/style.css": [],
+    "src/frontend/assets/js/app.js": [],
+    "src/frontend/index.html": [],
+    "tmp/pdfs/build_study_guide.py": []
+  }
+}

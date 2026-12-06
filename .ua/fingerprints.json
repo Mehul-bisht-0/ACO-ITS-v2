@@ -1,0 +1,1204 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "04c2de24ba731189e630a55c01fd36a21cb6543d",
+  "generatedAt": "2026-09-19T11:10:02.758Z",
+  "files": {
+    ".ua/config.json": {
+      "filePath": ".ua/config.json",
+      "contentHash": "08d37f20ea0af2233ae24f094723759f952381ecb6dd7f2aaa05ef96e95eae6b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-scan-files.json": {
+      "filePath": ".ua/tmp/ua-scan-files.json",
+      "contentHash": "2b6551c31cb4c2ab629eafc6f1ff2b4bea4d7df9073e6083a1b09de5225a2520",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 198,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "66c15ffed982aa0d1ef3df6ddf65e20c816e40f3aace989374033fbbc934d6d4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 139,
+      "hasStructuralAnalysis": false
+    },
+    "aco_its_project_explanation.md": {
+      "filePath": "aco_its_project_explanation.md",
+      "contentHash": "17b3ca2ef963c9c2100e6a8c5128df24a3c8666102f30a58b0043be80499e522",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 416,
+      "hasStructuralAnalysis": false
+    },
+    "config/settings.py": {
+      "filePath": "config/settings.py",
+      "contentHash": "64494c22e618a268f40cb6872c81fb1c230504f6f2bf8690e54189aa6cfb99a0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "convert_trajectories.py": {
+      "filePath": "convert_trajectories.py",
+      "contentHash": "8fb0ff58b5a521b105bd5b29f965394ce420229041449d21ca818818d1fb0c3a",
+      "functions": [
+        {
+          "name": "convert",
+          "params": [
+            "xml_file",
+            "csv_file"
+          ],
+          "exported": true,
+          "lineCount": 37
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "xml.etree.ElementTree",
+          "specifiers": [
+            "ET"
+          ]
+        },
+        {
+          "source": "csv",
+          "specifiers": [
+            "csv"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        }
+      ],
+      "exports": [
+        "convert"
+      ],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "data/.gitkeep": {
+      "filePath": "data/.gitkeep",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "data/simulation/.gitkeep": {
+      "filePath": "data/simulation/.gitkeep",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "data/simulation/README.txt": {
+      "filePath": "data/simulation/README.txt",
+      "contentHash": "5b00efe7465a4d99d5ac5812b10a2231c2a9d767bec7a97f9b6d6082cda09360",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "data/simulation/download_data.py": {
+      "filePath": "data/simulation/download_data.py",
+      "contentHash": "abc92121f6e51981e182b7836638e9a56f01837536e568660f16ab86aa42d4e7",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "gdown",
+          "specifiers": [
+            "gdown"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "data/simulation/simulation.sumocfg": {
+      "filePath": "data/simulation/simulation.sumocfg",
+      "contentHash": "e0d68d5d123a73fedd02682cba14a62aed732b6a6ac7c27e06c9c9e3e55664b5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": false
+    },
+    "docs/algorithm_comparison.md": {
+      "filePath": "docs/algorithm_comparison.md",
+      "contentHash": "7b22fb9abea99c73520f44b1ab434b9dcec3da1013e9a06f0b8c571ebe1ce70e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 102,
+      "hasStructuralAnalysis": false
+    },
+    "docs/benchmark.py": {
+      "filePath": "docs/benchmark.py",
+      "contentHash": "93632211c02aa93c57ad01c8a9d83798c2edbb8c698c29581485a98f921c5c84",
+      "functions": [
+        {
+          "name": "load_network",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "load_routes",
+          "params": [
+            "path",
+            "lengths"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "load_congestion",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "tt",
+          "params": [
+            "eid",
+            "lengths",
+            "cong"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "dijkstra",
+          "params": [
+            "graph",
+            "lengths",
+            "orig",
+            "dest",
+            "cong"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "bellman_ford",
+          "params": [
+            "graph",
+            "lengths",
+            "orig",
+            "dest",
+            "cong"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "astar",
+          "params": [
+            "graph",
+            "lengths",
+            "centroids",
+            "orig",
+            "dest",
+            "cong"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "_bfs_path",
+          "params": [
+            "graph",
+            "orig",
+            "dest"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "aco_solve",
+          "params": [
+            "graph",
+            "lengths",
+            "centroids",
+            "orig",
+            "dest",
+            "cong"
+          ],
+          "exported": true,
+          "lineCount": 62
+        },
+        {
+          "name": "aco_solve_shared",
+          "params": [
+            "graph",
+            "lengths",
+            "centroids",
+            "orig",
+            "dest",
+            "cong",
+            "shared_ph"
+          ],
+          "exported": true,
+          "lineCount": 57
+        },
+        {
+          "name": "run_benchmark",
+          "params": [
+            "graph",
+            "lengths",
+            "centroids",
+            "od_pairs",
+            "cong_snapshots"
+          ],
+          "exported": true,
+          "lineCount": 56
+        },
+        {
+          "name": "save",
+          "params": [
+            "fig",
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "chart_bar",
+          "params": [
+            "results",
+            "key",
+            "title",
+            "ylabel",
+            "fname",
+            "aggfn"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "chart_box",
+          "params": [
+            "results",
+            "key",
+            "title",
+            "ylabel",
+            "fname"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "chart_scatter",
+          "params": [
+            "results",
+            "fname"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "chart_gap",
+          "params": [
+            "results",
+            "fname"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "chart_success",
+          "params": [
+            "results",
+            "n",
+            "fname"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "chart_summary",
+          "params": [
+            "results",
+            "fname"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 40
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "random",
+          "specifiers": [
+            "random"
+          ]
+        },
+        {
+          "source": "heapq",
+          "specifiers": [
+            "heapq"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "xml.etree.ElementTree",
+          "specifiers": [
+            "ET"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "defaultdict",
+            "deque"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.patches",
+          "specifiers": [
+            "mpatches"
+          ]
+        }
+      ],
+      "exports": [
+        "load_network",
+        "load_routes",
+        "load_congestion",
+        "tt",
+        "dijkstra",
+        "bellman_ford",
+        "astar",
+        "_bfs_path",
+        "aco_solve",
+        "aco_solve_shared",
+        "run_benchmark",
+        "save",
+        "chart_bar",
+        "chart_box",
+        "chart_scatter",
+        "chart_gap",
+        "chart_success",
+        "chart_summary",
+        "main"
+      ],
+      "totalLines": 492,
+      "hasStructuralAnalysis": true
+    },
+    "requirements.txt": {
+      "filePath": "requirements.txt",
+      "contentHash": "fa0f2893128b74def557347f1c6970ed3460bd188e00d5e4b92cd7b310d406c4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "run_server.py": {
+      "filePath": "run_server.py",
+      "contentHash": "dc09bf18e57e68aa02f7c7e15bb66860fe81db7be040c5fa6787ec857aaf875d",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "src/backend/__init__.py": {
+      "filePath": "src/backend/__init__.py",
+      "contentHash": "3e71f7f95d5b214bbb9ca0c675f3f2933c74b33df1e25b0b3f43a17a802a6385",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/backend/api/__init__.py": {
+      "filePath": "src/backend/api/__init__.py",
+      "contentHash": "f874f0009f0ee34d4a4d23e6f196236b67744519faa23d7f48e157ef9c3e993d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/backend/api/main.py": {
+      "filePath": "src/backend/api/main.py",
+      "contentHash": "f358289b4be4aa565b0b4de48bdbf43ca58735dcf507e6d402f0bf1d59b0a0d7",
+      "functions": [
+        {
+          "name": "load_data",
+          "params": [],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "get_meta",
+          "params": [],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "get_vehicles",
+          "params": [
+            "timestep"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "get_optimization",
+          "params": [
+            "timestep"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "get_driver_advice",
+          "params": [
+            "vehicle_id",
+            "timestep"
+          ],
+          "exported": true,
+          "lineCount": 58
+        },
+        {
+          "name": "get_edges",
+          "params": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "get_random_trip",
+          "params": [],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "get_network_geometry",
+          "params": [],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "get_route_plan",
+          "params": [
+            "origin",
+            "destination",
+            "timestep"
+          ],
+          "exported": true,
+          "lineCount": 80
+        },
+        {
+          "name": "get_pheromones",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "get_convergence",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "SimData",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "FastAPI",
+            "HTTPException"
+          ]
+        },
+        {
+          "source": "fastapi.middleware.cors",
+          "specifiers": [
+            "CORSMiddleware"
+          ]
+        },
+        {
+          "source": "fastapi.staticfiles",
+          "specifiers": [
+            "StaticFiles"
+          ]
+        },
+        {
+          "source": "fastapi.responses",
+          "specifiers": [
+            "JSONResponse"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "random",
+          "specifiers": [
+            "random"
+          ]
+        },
+        {
+          "source": "traffic_engine",
+          "specifiers": [
+            "TrafficEngine"
+          ]
+        },
+        {
+          "source": "driver_model",
+          "specifiers": [
+            "DriverModel"
+          ]
+        },
+        {
+          "source": "settings",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "SimData",
+        "load_data",
+        "get_meta",
+        "get_vehicles",
+        "get_optimization",
+        "get_driver_advice",
+        "get_edges",
+        "get_random_trip",
+        "get_network_geometry",
+        "get_route_plan",
+        "get_pheromones",
+        "get_convergence"
+      ],
+      "totalLines": 330,
+      "hasStructuralAnalysis": true
+    },
+    "src/backend/core/__init__.py": {
+      "filePath": "src/backend/core/__init__.py",
+      "contentHash": "4c44d2b604e84deed04ac0998111c3936a1212b94b268786374b05838631dbf7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/backend/core/driver_model.py": {
+      "filePath": "src/backend/core/driver_model.py",
+      "contentHash": "9345176b91170d38eb8c6ee0ec4487361167fbf69b33ba818ef35cb8c63d3a27",
+      "functions": [],
+      "classes": [
+        {
+          "name": "DriverModel",
+          "methods": [
+            "__init__",
+            "generate_instructions",
+            "_determine_turn"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 77
+        }
+      ],
+      "imports": [
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        }
+      ],
+      "exports": [
+        "DriverModel"
+      ],
+      "totalLines": 80,
+      "hasStructuralAnalysis": true
+    },
+    "src/backend/core/traffic_engine.py": {
+      "filePath": "src/backend/core/traffic_engine.py",
+      "contentHash": "7cb1ab5e76d1a7d9f113ceb22e17a9a47403bf661a9d3223a86ea976b672da14",
+      "functions": [],
+      "classes": [
+        {
+          "name": "TrafficEngine",
+          "methods": [
+            "__init__",
+            "load_trajectories",
+            "load_network",
+            "load_routes",
+            "get_vehicles_at",
+            "run_optimization",
+            "_sample_od_pairs",
+            "get_route_for_driver"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 256
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "xml.etree.ElementTree",
+          "specifiers": [
+            "ET"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "defaultdict"
+          ]
+        },
+        {
+          "source": "aco_engine",
+          "specifiers": [
+            "ACOEngine"
+          ]
+        },
+        {
+          "source": "pso_engine",
+          "specifiers": [
+            "PSOEngine"
+          ]
+        }
+      ],
+      "exports": [
+        "TrafficEngine"
+      ],
+      "totalLines": 274,
+      "hasStructuralAnalysis": true
+    },
+    "src/backend/optimization/__init__.py": {
+      "filePath": "src/backend/optimization/__init__.py",
+      "contentHash": "1d363aa429103a381a0190b408fc4db1fb35901ac6b4fa062262d6a9d8947018",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/backend/optimization/aco_engine.py": {
+      "filePath": "src/backend/optimization/aco_engine.py",
+      "contentHash": "db81c25176a7949a990ef4a208facb65cd82f8c2102c4acbfecb1e3e5f4b3011",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ACOEngine",
+          "methods": [
+            "__init__",
+            "build_graph_from_routes",
+            "update_congestion",
+            "_travel_time",
+            "_heuristic",
+            "_ant_walk",
+            "evaporate",
+            "deposit",
+            "optimize",
+            "get_pheromone_snapshot"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 150
+        }
+      ],
+      "imports": [
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "random",
+          "specifiers": [
+            "random"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "defaultdict"
+          ]
+        }
+      ],
+      "exports": [
+        "ACOEngine"
+      ],
+      "totalLines": 170,
+      "hasStructuralAnalysis": true
+    },
+    "src/backend/optimization/pso_engine.py": {
+      "filePath": "src/backend/optimization/pso_engine.py",
+      "contentHash": "e652ea278fca4250ec0cd9ef3ab23e9136240c7f11eb26dc6919eea869d94e12",
+      "functions": [],
+      "classes": [
+        {
+          "name": "PSOEngine",
+          "methods": [
+            "__init__",
+            "set_junctions",
+            "update_congestion",
+            "_fitness",
+            "optimize",
+            "get_convergence"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 111
+        }
+      ],
+      "imports": [
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "defaultdict"
+          ]
+        }
+      ],
+      "exports": [
+        "PSOEngine"
+      ],
+      "totalLines": 131,
+      "hasStructuralAnalysis": true
+    },
+    "src/frontend/assets/css/style.css": {
+      "filePath": "src/frontend/assets/css/style.css",
+      "contentHash": "ac51b44515385939a4f436c48fbaaf4e5eeaf214853e414ae0b7cbd5ac1c450d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 461,
+      "hasStructuralAnalysis": false
+    },
+    "src/frontend/assets/js/app.js": {
+      "filePath": "src/frontend/assets/js/app.js",
+      "contentHash": "72d1c5060ea0474b8cb5a9c706b430cb2e661789669ae1fa52839d1ef4ea6690",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 704,
+      "hasStructuralAnalysis": true
+    },
+    "src/frontend/index.html": {
+      "filePath": "src/frontend/index.html",
+      "contentHash": "a3a49a81ab4970f72eb6cc19418bab09682c38c5854e97414f16419be155b538",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 116,
+      "hasStructuralAnalysis": false
+    },
+    "tmp/pdfs/build_study_guide.py": {
+      "filePath": "tmp/pdfs/build_study_guide.py",
+      "contentHash": "c59ef1c1f07edd89766b2e211da95ab12bffbd286fcb290b890616fa78a0a7a7",
+      "functions": [
+        {
+          "name": "P",
+          "params": [
+            "text",
+            "style"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "bullet",
+          "params": [
+            "text"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "section",
+          "params": [
+            "title"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "mini_table",
+          "params": [
+            "rows",
+            "widths",
+            "font",
+            "header"
+          ],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "header_footer",
+          "params": [
+            "canvas",
+            "doc"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "add_title",
+          "params": [
+            "story"
+          ],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "add_overview",
+          "params": [
+            "story"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "add_architecture",
+          "params": [
+            "story"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "add_stack",
+          "params": [
+            "story"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "add_scalability",
+          "params": [
+            "story"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "add_aws",
+          "params": [
+            "story"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "add_prod",
+          "params": [
+            "story"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "add_workflow",
+          "params": [
+            "story"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "add_gotchas",
+          "params": [
+            "story"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "add_cheat_sheet",
+          "params": [
+            "story"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "build",
+          "params": [],
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "classes": [
+        {
+          "name": "Diagram",
+          "methods": [
+            "__init__",
+            "wrap",
+            "box",
+            "wrap_label",
+            "arrow",
+            "draw",
+            "draw_arch",
+            "draw_sequence",
+            "draw_aws",
+            "draw_deploy"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 154
+        }
+      ],
+      "imports": [
+        {
+          "source": "reportlab.lib",
+          "specifiers": [
+            "colors"
+          ]
+        },
+        {
+          "source": "reportlab.lib.enums",
+          "specifiers": [
+            "TA_CENTER",
+            "TA_LEFT"
+          ]
+        },
+        {
+          "source": "reportlab.lib.pagesizes",
+          "specifiers": [
+            "A4",
+            "landscape"
+          ]
+        },
+        {
+          "source": "reportlab.lib.styles",
+          "specifiers": [
+            "getSampleStyleSheet",
+            "ParagraphStyle"
+          ]
+        },
+        {
+          "source": "reportlab.lib.units",
+          "specifiers": [
+            "inch"
+          ]
+        },
+        {
+          "source": "reportlab.platypus",
+          "specifiers": [
+            "SimpleDocTemplate",
+            "Paragraph",
+            "Spacer",
+            "Table",
+            "TableStyle",
+            "PageBreak",
+            "KeepTogether",
+            "Flowable",
+            "HRFlowable"
+          ]
+        },
+        {
+          "source": "reportlab.pdfbase.pdfmetrics",
+          "specifiers": [
+            "stringWidth"
+          ]
+        }
+      ],
+      "exports": [
+        "P",
+        "bullet",
+        "section",
+        "mini_table",
+        "Diagram",
+        "header_footer",
+        "add_title",
+        "add_overview",
+        "add_architecture",
+        "add_stack",
+        "add_scalability",
+        "add_aws",
+        "add_prod",
+        "add_workflow",
+        "add_gotchas",
+        "add_cheat_sheet",
+        "build"
+      ],
+      "totalLines": 528,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

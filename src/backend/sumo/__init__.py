@@ -1,0 +1,1 @@
+"""SUMO installation discovery."""

@@ -1,0 +1,13 @@
+{
+  "projectRoot": "C:\\Users\\Mehul Bisht\\Desktop\\ACO-ITS\\ACO-for-ITS",
+  "batchFiles": [
+    {"path": "README.md", "language": "markdown", "sizeLines": 138, "fileCategory": "docs"},
+    {"path": "aco_its_project_explanation.md", "language": "markdown", "sizeLines": 415, "fileCategory": "docs"},
+    {"path": "requirements.txt", "language": "txt", "sizeLines": 5, "fileCategory": "docs"}
+  ],
+  "batchImportData": {
+    "README.md": [],
+    "aco_its_project_explanation.md": [],
+    "requirements.txt": []
+  }
+}

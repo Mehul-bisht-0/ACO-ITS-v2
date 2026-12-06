@@ -1,0 +1,79 @@
+[
+  {
+    "id": "layer:api",
+    "name": "API and Application Entry Layer",
+    "description": "Bootstraps the Uvicorn-hosted FastAPI application and exposes traffic, navigation, optimization, and dashboard endpoints.",
+    "nodeIds": [
+      "file:run_server.py",
+      "file:src/backend/api/__init__.py",
+      "file:src/backend/api/main.py"
+    ]
+  },
+  {
+    "id": "layer:service",
+    "name": "Traffic Service Layer",
+    "description": "Coordinates SUMO traffic replay and converts optimized road paths into congestion-aware driver guidance.",
+    "nodeIds": [
+      "file:src/backend/__init__.py",
+      "file:src/backend/core/__init__.py",
+      "file:src/backend/core/driver_model.py",
+      "file:src/backend/core/traffic_engine.py"
+    ]
+  },
+  {
+    "id": "layer:optimization",
+    "name": "Optimization Engine Layer",
+    "description": "Implements the ACO routing and PSO signal-timing algorithms used to optimize live traffic conditions.",
+    "nodeIds": [
+      "file:src/backend/optimization/__init__.py",
+      "file:src/backend/optimization/aco_engine.py",
+      "file:src/backend/optimization/pso_engine.py"
+    ]
+  },
+  {
+    "id": "layer:ui",
+    "name": "Driver Dashboard Layer",
+    "description": "Provides the responsive browser dashboard, canvas map, route-planning controls, live API polling, and driver guidance presentation.",
+    "nodeIds": [
+      "file:src/frontend/index.html",
+      "file:src/frontend/assets/js/app.js",
+      "file:src/frontend/assets/css/style.css"
+    ]
+  },
+  {
+    "id": "layer:data",
+    "name": "Simulation Data Layer",
+    "description": "Acquires, preserves, configures, and transforms SUMO simulation datasets and generated vehicle trajectories.",
+    "nodeIds": [
+      "file:convert_trajectories.py",
+      "file:data/.gitkeep",
+      "file:data/simulation/.gitkeep",
+      "document:data/simulation/README.txt",
+      "file:data/simulation/download_data.py",
+      "file:data/simulation/simulation.sumocfg"
+    ]
+  },
+  {
+    "id": "layer:config",
+    "name": "Configuration and Tooling Layer",
+    "description": "Defines runtime dependencies, optimization and simulation parameters, and metadata used by the repository analysis tooling.",
+    "nodeIds": [
+      "document:requirements.txt",
+      "config:.ua/config.json",
+      "config:.ua/tmp/ua-scan-files.json",
+      "file:config/settings.py"
+    ]
+  },
+  {
+    "id": "layer:documentation",
+    "name": "Documentation and Evaluation Layer",
+    "description": "Explains the system architecture and algorithms, benchmarks routing strategies on SUMO data, and produces supporting study material.",
+    "nodeIds": [
+      "document:README.md",
+      "document:aco_its_project_explanation.md",
+      "document:docs/algorithm_comparison.md",
+      "file:docs/benchmark.py",
+      "file:tmp/pdfs/build_study_guide.py"
+    ]
+  }
+]

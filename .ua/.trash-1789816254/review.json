@@ -1,0 +1,36 @@
+{
+  "issues": [],
+  "warnings": [
+    "Node 'config:.ua/config.json' has no edges (orphan)",
+    "Node 'config:.ua/tmp/ua-scan-files.json' has no edges (orphan)",
+    "Node 'file:config/settings.py' has no edges (orphan)",
+    "Node 'file:data/.gitkeep' has no edges (orphan)",
+    "Node 'file:data/simulation/.gitkeep' has no edges (orphan)",
+    "Node 'file:data/simulation/download_data.py' has no edges (orphan)",
+    "Node 'file:run_server.py' has no edges (orphan)",
+    "Node 'file:src/backend/__init__.py' has no edges (orphan)",
+    "Node 'file:src/backend/api/__init__.py' has no edges (orphan)",
+    "Node 'file:src/backend/core/__init__.py' has no edges (orphan)",
+    "Node 'file:src/backend/optimization/__init__.py' has no edges (orphan)"
+  ],
+  "stats": {
+    "totalNodes": 81,
+    "totalEdges": 118,
+    "totalLayers": 7,
+    "tourSteps": 12,
+    "nodeTypes": {
+      "document": 5,
+      "config": 2,
+      "file": 21,
+      "function": 47,
+      "class": 6
+    },
+    "edgeTypes": {
+      "documents": 4,
+      "related": 1,
+      "contains": 53,
+      "exports": 53,
+      "depends_on": 7
+    }
+  }
+}

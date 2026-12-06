@@ -1,0 +1,819 @@
+{
+  "nodes": [
+    {
+      "id": "config:.ua/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".ua/config.json",
+      "summary": "Selects English as the output language for Understand-Anything analysis artifacts.",
+      "tags": [
+        "configuration",
+        "language-setting",
+        "analysis-tooling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.ua/tmp/ua-scan-files.json",
+      "type": "config",
+      "name": "ua-scan-files.json",
+      "filePath": ".ua/tmp/ua-scan-files.json",
+      "summary": "Generated project scan inventory recording discovered files, language statistics, ignore decisions, and scanner metadata for graph construction.",
+      "tags": [
+        "configuration",
+        "file-inventory",
+        "analysis-tooling",
+        "metadata"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:config/settings.py",
+      "type": "file",
+      "name": "settings.py",
+      "filePath": "config/settings.py",
+      "summary": "Centralizes ACO, PSO, simulation, server, data-path, congestion, and speed constants used to configure the traffic optimization system.",
+      "tags": [
+        "configuration",
+        "optimization",
+        "simulation",
+        "hyperparameters"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:convert_trajectories.py",
+      "type": "file",
+      "name": "convert_trajectories.py",
+      "filePath": "convert_trajectories.py",
+      "summary": "Streams SUMO FCD trajectory XML and converts vehicle positions into a semicolon-delimited CSV while clearing parsed elements to limit memory use.",
+      "tags": [
+        "data-pipeline",
+        "xml",
+        "csv",
+        "utility"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses ElementTree iterparse and explicit element clearing to process large XML files with bounded memory."
+    },
+    {
+      "id": "function:convert_trajectories.py:convert",
+      "type": "function",
+      "name": "convert",
+      "filePath": "convert_trajectories.py",
+      "lineRange": [
+        6,
+        42
+      ],
+      "summary": "Incrementally parses SUMO trajectory XML and writes timestamped vehicle coordinates, lane, and speed records to semicolon-delimited CSV.",
+      "tags": [
+        "data-pipeline",
+        "conversion",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data/.gitkeep",
+      "type": "file",
+      "name": ".gitkeep",
+      "filePath": "data/.gitkeep",
+      "summary": "Keeps the project data directory present in version control before datasets are downloaded or generated.",
+      "tags": [
+        "placeholder",
+        "data-directory",
+        "version-control"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/simulation/.gitkeep",
+      "type": "file",
+      "name": ".gitkeep",
+      "filePath": "data/simulation/.gitkeep",
+      "summary": "Keeps the SUMO simulation data directory present in version control before large simulation assets are obtained.",
+      "tags": [
+        "placeholder",
+        "simulation-data",
+        "version-control"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:data/simulation/README.txt",
+      "type": "document",
+      "name": "README.txt",
+      "filePath": "data/simulation/README.txt",
+      "summary": "Directs users to place downloaded SUMO simulation files in this directory.",
+      "tags": [
+        "documentation",
+        "simulation-data",
+        "setup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/simulation/download_data.py",
+      "type": "file",
+      "name": "download_data.py",
+      "filePath": "data/simulation/download_data.py",
+      "summary": "Downloads the shared SUMO simulation dataset folder from Google Drive into the simulation data directory.",
+      "tags": [
+        "data-pipeline",
+        "download",
+        "simulation-data",
+        "setup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/simulation/simulation.sumocfg",
+      "type": "file",
+      "name": "simulation.sumocfg",
+      "filePath": "data/simulation/simulation.sumocfg",
+      "summary": "Configures a two-hour SUMO run using the network and route XML inputs, producing trajectory, trip, and summary outputs with collision warnings.",
+      "tags": [
+        "configuration",
+        "sumo",
+        "simulation",
+        "data-generation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/algorithm_comparison.md",
+      "type": "document",
+      "name": "algorithm_comparison.md",
+      "filePath": "docs/algorithm_comparison.md",
+      "summary": "Reports a reproducible congestion-aware comparison of ACO, Dijkstra, Bellman-Ford, and A* on the SUMO network, including performance tables, charts, and ITS tradeoffs.",
+      "tags": [
+        "documentation",
+        "benchmark",
+        "routing-algorithms",
+        "performance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:docs/benchmark.py",
+      "type": "file",
+      "name": "benchmark.py",
+      "filePath": "docs/benchmark.py",
+      "summary": "Runs congestion-aware route benchmarks for ACO, Dijkstra, Bellman-Ford, and A* on real SUMO data, evaluates system-level route overlap, and renders comparison charts.",
+      "tags": [
+        "benchmark",
+        "routing-algorithms",
+        "data-analysis",
+        "visualization",
+        "simulation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:docs/benchmark.py:load_network",
+      "type": "function",
+      "name": "load_network",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        47,
+        66
+      ],
+      "summary": "Parses SUMO network XML into edge lengths and geometric centroids used by routing algorithms.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:docs/benchmark.py:load_routes",
+      "type": "function",
+      "name": "load_routes",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        68,
+        80
+      ],
+      "summary": "Parses vehicle routes into directed edge adjacency and a collection of valid historical routes.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:load_congestion",
+      "type": "function",
+      "name": "load_congestion",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        82,
+        96
+      ],
+      "summary": "Samples real trajectory timesteps and aggregates vehicles per road edge into congestion snapshots.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:docs/benchmark.py:tt",
+      "type": "function",
+      "name": "tt",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        100,
+        108
+      ],
+      "summary": "Calculates edge travel time from length and a quadratic congestion penalty.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:dijkstra",
+      "type": "function",
+      "name": "dijkstra",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        110,
+        124
+      ],
+      "summary": "Finds a minimum congestion-weighted path with heap-based Dijkstra search.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:docs/benchmark.py:bellman_ford",
+      "type": "function",
+      "name": "bellman_ford",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        126,
+        145
+      ],
+      "summary": "Restricts the reachable subgraph, relaxes its edges, and reconstructs a congestion-weighted Bellman-Ford path.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:docs/benchmark.py:astar",
+      "type": "function",
+      "name": "astar",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        147,
+        163
+      ],
+      "summary": "Finds a congestion-weighted route using Euclidean travel-time estimates as the A* heuristic.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:docs/benchmark.py:_bfs_path",
+      "type": "function",
+      "name": "_bfs_path",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        165,
+        176
+      ],
+      "summary": "Finds any reachable path with bounded breadth-first search to seed ACO pheromone.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:aco_solve",
+      "type": "function",
+      "name": "aco_solve",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        178,
+        239
+      ],
+      "summary": "Runs an independently initialized, BFS-seeded ant colony search with evaporation, backtracking, and elite reinforcement.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:docs/benchmark.py:aco_solve_shared",
+      "type": "function",
+      "name": "aco_solve_shared",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        241,
+        297
+      ],
+      "summary": "Runs ACO while retaining a shared pheromone map across origin-destination queries to accumulate routing knowledge.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:docs/benchmark.py:run_benchmark",
+      "type": "function",
+      "name": "run_benchmark",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        299,
+        354
+      ],
+      "summary": "Times four routing algorithms over real origin-destination pairs and evaluates their aggregate congestion impact when routes overlap.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:docs/benchmark.py:save",
+      "type": "function",
+      "name": "save",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        358,
+        360
+      ],
+      "summary": "Writes a Matplotlib figure to the benchmark figures directory and closes it.",
+      "tags": [
+        "visualization",
+        "benchmark",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_bar",
+      "type": "function",
+      "name": "chart_bar",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        362,
+        374
+      ],
+      "summary": "Renders a bar chart with dispersion error bars for a selected benchmark metric.",
+      "tags": [
+        "visualization",
+        "benchmark",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_box",
+      "type": "function",
+      "name": "chart_box",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        376,
+        385
+      ],
+      "summary": "Renders per-algorithm box plots for a selected benchmark metric.",
+      "tags": [
+        "visualization",
+        "benchmark",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_scatter",
+      "type": "function",
+      "name": "chart_scatter",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        387,
+        395
+      ],
+      "summary": "Plots execution time against congestion-aware path cost for each routing algorithm.",
+      "tags": [
+        "visualization",
+        "benchmark",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_gap",
+      "type": "function",
+      "name": "chart_gap",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        397,
+        410
+      ],
+      "summary": "Visualizes ACO path-cost overhead relative to Dijkstra for each origin-destination pair.",
+      "tags": [
+        "visualization",
+        "benchmark",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_success",
+      "type": "function",
+      "name": "chart_success",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        412,
+        421
+      ],
+      "summary": "Charts the percentage of origin-destination pairs solved by each algorithm.",
+      "tags": [
+        "visualization",
+        "benchmark",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:docs/benchmark.py:chart_summary",
+      "type": "function",
+      "name": "chart_summary",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        423,
+        445
+      ],
+      "summary": "Renders a styled table summarizing timing, cost, path length, and success metrics.",
+      "tags": [
+        "visualization",
+        "benchmark",
+        "reporting"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:docs/benchmark.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "docs/benchmark.py",
+      "lineRange": [
+        449,
+        488
+      ],
+      "summary": "Loads benchmark inputs, selects reproducible origin-destination pairs, runs comparisons, prints results, and generates all charts.",
+      "tags": [
+        "benchmark",
+        "routing-algorithm",
+        "data-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:run_server.py",
+      "type": "file",
+      "name": "run_server.py",
+      "filePath": "run_server.py",
+      "summary": "Bootstraps the FastAPI application with Uvicorn after adding the project core, optimization, and configuration directories to the Python import path.",
+      "tags": [
+        "entry-point",
+        "server",
+        "fastapi",
+        "bootstrap"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/backend/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "src/backend/__init__.py",
+      "summary": "Marks the backend directory as a Python package.",
+      "tags": [
+        "entry-point",
+        "package",
+        "backend"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:convert_trajectories.py",
+      "target": "function:convert_trajectories.py:convert",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:convert_trajectories.py",
+      "target": "function:convert_trajectories.py:convert",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:load_network",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:load_network",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:load_routes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:load_routes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:load_congestion",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:load_congestion",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:tt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:tt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:dijkstra",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:dijkstra",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:bellman_ford",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:bellman_ford",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:astar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:astar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:_bfs_path",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:_bfs_path",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:aco_solve",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:aco_solve",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:aco_solve_shared",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:aco_solve_shared",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:run_benchmark",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:run_benchmark",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:save",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:save",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_bar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_bar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_box",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_box",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_scatter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_scatter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_gap",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_gap",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_success",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_summary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:chart_summary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:docs/benchmark.py",
+      "target": "function:docs/benchmark.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "document:data/simulation/README.txt",
+      "target": "file:data/simulation/simulation.sumocfg",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/algorithm_comparison.md",
+      "target": "file:docs/benchmark.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

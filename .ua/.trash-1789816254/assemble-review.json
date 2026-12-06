@@ -1,0 +1,13 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 0,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "The assembled graph exactly matches the three batch-file inputs: 81 nodes and 118 edges, with no missing IDs, duplicate IDs, duplicate edges, dangling references, unknown node types, unknown complexity values, or ID-prefix mismatches.",
+    "The merge report contained no corrections or dropped items, which is consistent with the reviewed batch files and assembled graph.",
+    "All 28 importMap entries are empty, so no import-backed cross-batch edges could be added or independently verified."
+  ]
+}
