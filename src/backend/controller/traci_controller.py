@@ -1,5 +1,6 @@
 """All SUMO interaction is owned by the thread that calls open/step/close."""
-from dataclasses import asdict
+from collections import deque
+from dataclasses import asdict, replace
 import logging
 import os
 from pathlib import Path
@@ -13,6 +14,7 @@ import math
 
 import numpy as np
 
+from config.settings import BASE_SPEED
 from src.backend.core.driver_model import DriverModel
 from src.backend.metrics.evaluator import RunMetrics
 from src.backend.network.graph_builder import Signal, build_network, scenario_paths
@@ -45,6 +47,12 @@ class TraCIController:
         self.error = None
         self._closed = False
         self.pending = None
+        # Dashboard-only extras (signal states, history samples). Batch runs leave this off.
+        self.display = False
+        self.incidents = {}
+        self.history = deque(maxlen=720)
+        self.recent_reroutes = deque(maxlen=40)
+        self._signal_view, self._signal_states = {}, {}
         try:
             self.scenario, net_path, self.begin, scenario_end = scenario_paths(config.sumocfg)
             self.horizon = config.max_time if config.max_time is not None else (
@@ -139,6 +147,9 @@ class TraCIController:
                                   self.constants.VAR_DISTANCE, self.constants.VAR_ACCUMULATED_WAITING_TIME)
             if self.config.pso.enabled or self.config.aco.signal_wait:
                 self._load_signals()
+            if self.display:
+                self._load_signal_view()
+            self._next_sample = self.begin
             self.pending = self.connection.simulation.getMinExpectedNumber()
             self.metrics.pending = self.pending
             self.status = 'running'
@@ -175,6 +186,34 @@ class TraCIController:
                                      for lane in self.pso.lanes])
         self.metrics.event('signals_loaded', traffic_lights=len(self.signals), optimized=len(self.pso.ids),
                            green_phases=len(self.pso.dims), lanes=len(self.pso.lanes))
+
+    def _load_signal_view(self):
+        """Stop-line positions of every signalised approach, for the dashboard map."""
+        domain, c, roads = self.connection.trafficlight, self.constants, self.network.roads
+        pso_ids = set(self.pso.ids) if self.pso else set()
+        for tls in domain.getIDList():
+            approaches = {}
+            for index, group in enumerate(domain.getControlledLinks(tls)):
+                for incoming, _, _ in group:
+                    edge = incoming.rsplit('_', 1)[0]
+                    if edge in roads and roads[edge].shape:
+                        approaches.setdefault(edge, set()).add(index)
+            if not approaches:
+                continue
+            items = []
+            for edge, indices in sorted(approaches.items()):
+                shape = roads[edge].shape
+                (x1, y1), (x0, y0) = shape[-1], shape[-2] if len(shape) > 1 else shape[-1]
+                length = math.hypot(x1 - x0, y1 - y0) or 1.0
+                back = min(8.0, length / 3)
+                items.append({'edge': edge, 'x': round(x1 - (x1 - x0) / length * back, 1),
+                              'y': round(y1 - (y1 - y0) / length * back, 1), 'links': sorted(indices)})
+            self._signal_view[tls] = {'id': tls, 'pso': tls in pso_ids, 'approaches': items}
+            # Same variable set PSO uses plus the light state (a subscription replaces earlier ones).
+            domain.subscribe(tls, (c.TL_CURRENT_PHASE, c.TL_RED_YELLOW_GREEN_STATE))
+
+    def signal_view(self):
+        return list(self._signal_view.values())
 
     def _optimize_signals(self):
         """PSO over green splits from live lane queues (plus ACO's routed arrivals when coupled)."""
@@ -244,6 +283,8 @@ class TraCIController:
             self.states[edge] = estimate_state(road, raw, self.states.get(edge), self.config.routing)
             if observations is None:
                 self.metrics.counters['missing_edge_observations'] += 1
+        if self.incidents:
+            self._mark_incidents()
         self.aco.update_costs(self.states)
         vehicles = {}
         for vehicle_id, values in domain.vehicle.getAllSubscriptionResults().items():
@@ -312,10 +353,13 @@ class TraCIController:
             self.metrics.counters['reroutes'] += 1
             self.metrics.decision(vehicle_id=vehicle_id, path=applied, outcome='applied',
                                   previous_cost=old_cost, routing_cost=new_cost)
+            if self.display:
+                self.recent_reroutes.append({'vehicle': vehicle_id, 'time': self.now, 'edges': len(applied),
+                                             'previous_cost': round(old_cost, 1), 'routing_cost': round(new_cost, 1)})
             if vehicle_id in self.vehicles:
                 self.vehicles[vehicle_id]['route'] = applied
                 self.vehicles[vehicle_id]['route_index'] = domain.getRouteIndex(vehicle_id)
-            return {'status': 'applied', 'path': applied}
+            return {'status': 'applied', 'path': applied, 'previous_cost': old_cost, 'routing_cost': new_cost}
         except self.traci.TraCIException as exc:
             if remaining:
                 self.aco.commit(vehicle_id, remaining, self.now)
@@ -426,6 +470,8 @@ class TraCIController:
                     self._optimize_signals()
                     self._next_signal = self.now + self.config.pso.interval
                 self._actuate_signals()
+            if self.display:
+                self._display_step()
             self.pending = self.connection.simulation.getMinExpectedNumber()
             self.metrics.pending = self.pending
             if self.pending == 0:
@@ -440,6 +486,148 @@ class TraCIController:
             raise
         finally:
             self.metrics.flush()
+
+    # ----- Dashboard extras: incidents, signal states and a sampled history -----
+    def _mark_incidents(self):
+        """A blocked road is reported to routing as fully congested at the travel-time cap."""
+        routing = self.config.routing
+        for edge in self.incidents:
+            road, state = self.network.roads[edge], self.states[edge]
+            travel = max(state.travel_time, road.free_flow_time * routing.max_time_ratio)
+            self.states[edge] = replace(state, travel_time=travel, congestion=1.0,
+                                        cost=travel * (1 + routing.congestion_weight)
+                                        + routing.distance_weight * road.length / BASE_SPEED)
+
+    def _busiest_edge_ahead(self):
+        counts = {}
+        for vehicle in self.vehicles.values():
+            index = max(0, vehicle['route_index'])
+            for edge in vehicle['route'][index + 1:index + 4]:
+                if edge in self.network.roads and edge not in self.incidents:
+                    counts[edge] = counts.get(edge, 0) + 1
+        return max(sorted(counts), key=counts.get) if counts else None
+
+    def add_incident(self, edge=None, duration=300.0, speed=1.0, budget=2.0, max_reroutes=25):
+        """Block a road (lanes slowed to a crawl) and immediately re-plan the cars heading into it."""
+        self._assert_owner()
+        if self.status != 'running' or self.connection is None:
+            return {'status': 'rejected', 'reason': 'simulation_not_running'}
+        edge = edge or self._busiest_edge_ahead()
+        if edge not in self.network.roads:
+            return {'status': 'rejected', 'reason': 'unknown_or_internal_road'}
+        if edge in self.incidents:
+            self.incidents[edge]['until'] = self.now + duration
+            return {'status': 'extended', 'edge': edge, 'until': self.now + duration}
+        lanes = {}
+        try:
+            for number in range(self.connection.edge.getLaneNumber(edge)):
+                lane = f'{edge}_{number}'
+                lanes[lane] = self.connection.lane.getMaxSpeed(lane)
+                self.connection.lane.setMaxSpeed(lane, speed)
+        except self.traci.TraCIException as exc:
+            for lane, original in lanes.items():
+                self.connection.lane.setMaxSpeed(lane, original)
+            return {'status': 'rejected', 'reason': 'sumo_rejection:' + str(exc)}
+        shape = self.network.roads[edge].shape
+        x, y = shape[len(shape) // 2] if len(shape) > 2 else (
+            (shape[0][0] + shape[-1][0]) / 2, (shape[0][1] + shape[-1][1]) / 2)
+        self.incidents[edge] = {'edge': edge, 'x': x, 'y': y, 'started': self.now,
+                                'until': self.now + duration, 'lanes': lanes}
+        self._mark_incidents()
+        self.aco.update_costs(self.states)
+        self.metrics.counters['incidents'] += 1
+        self.metrics.event('incident', edge=edge, duration=duration)
+        if self.broker:
+            self.broker.send(TrafficEventMessage(edge, 1.0, 'incident', self.now), self.now)
+        affected = []
+        for vehicle_id, vehicle in self.vehicles.items():
+            remaining = vehicle['route'][max(0, vehicle['route_index']):]
+            if edge in remaining[1:] and vehicle['edge'] != edge:
+                affected.append((remaining.index(edge), vehicle_id))
+        outcomes, started = {}, time.perf_counter()
+        for _, vehicle_id in sorted(affected)[:max_reroutes]:
+            left = budget - (time.perf_counter() - started)
+            if left <= 0:
+                break
+            status = self.search_vehicle(vehicle_id, left).get('status', 'failed')
+            outcomes[status] = outcomes.get(status, 0) + 1
+        self.metrics.counters['incident_reroutes'] += outcomes.get('applied', 0)
+        return {'status': 'applied', 'edge': edge, 'until': self.now + duration,
+                'affected': len(affected), 'outcomes': outcomes}
+
+    def clear_incident(self, edge):
+        incident = self.incidents.pop(edge, None)
+        if incident is None:
+            return False
+        if self.connection is not None:
+            for lane, original in incident['lanes'].items():
+                try:
+                    self.connection.lane.setMaxSpeed(lane, original)
+                except self.traci.TraCIException as exc:
+                    self.metrics.event('incident_clear_error', lane=lane, message=str(exc))
+        self.metrics.event('incident_cleared', edge=edge)
+        return True
+
+    def clear_incidents(self):
+        cleared = [edge for edge in list(self.incidents) if self.clear_incident(edge)]
+        return {'status': 'cleared', 'edges': cleared}
+
+    def _display_step(self):
+        if self._signal_view:
+            key = self.constants.TL_RED_YELLOW_GREEN_STATE
+            results = self.connection.trafficlight.getAllSubscriptionResults()
+            self._signal_states = {tls: values[key] for tls, values in results.items()
+                                   if tls in self._signal_view and values.get(key)}
+        for edge, incident in list(self.incidents.items()):
+            if self.now >= incident['until']:
+                self.clear_incident(edge)
+        if self.now >= self._next_sample:
+            self._next_sample = self.now + 5
+            self.history.append(self._summary(compact=True))
+
+    def _summary(self, compact=False):
+        vehicles = list(self.vehicles.values())
+        count = len(vehicles)
+        counters, metrics = self.metrics.counters, self.metrics
+        summary = {'t': self.now, 'active': count, 'arrived': len(metrics.arrived),
+                   'speed_kmh': round(sum(v['speed'] for v in vehicles) / count * 3.6, 2) if count else 0,
+                   'wait_s': round(sum(v['waiting'] for v in vehicles) / count, 2) if count else 0,
+                   'halting': sum(state.halting for state in self.states.values()),
+                   'reroutes': counters['reroutes'], 'pso_runs': counters['pso_runs'],
+                   'signal_adjustments': counters['signal_phase_adjustments']}
+        if compact:
+            return summary
+        searches = counters['successful_aco_routes'] + counters['failed_aco_searches']
+        return {**summary, 'departed': len(metrics.departed), 'teleported': len(metrics.teleported),
+                'searches': searches, 'rejected': counters['rejected_routes'],
+                'unchanged': counters['unchanged_routes'], 'incidents': counters['incidents'],
+                'incident_reroutes': counters['incident_reroutes'],
+                'mean_search_ms': round(1000 * sum(metrics.search_times) / len(metrics.search_times), 1)
+                if metrics.search_times else None}
+
+    def display_snapshot(self):
+        """Presentation layers for the cockpit; copies only plain values, never touches TraCI."""
+        try:
+            pheromone = self.aco.get_pheromone_snapshot(top_n=80)
+        except (ValueError, ZeroDivisionError):
+            pheromone = []
+        return {'time': self.now, 'begin': self.begin, 'horizon': self.horizon, 'status': self.status,
+                'mode': self.mode, 'summary': self._summary(), 'history': list(self.history),
+                'completed_trips': self.metrics.completed,
+                'congestion': [[edge, round(state.congestion, 2)] for edge, state in self.states.items()
+                               if state.count and state.congestion >= 0.25],
+                'pheromone': [[item['edge'], item['intensity']] for item in pheromone if item['intensity'] > 0],
+                'signals': dict(self._signal_states),
+                'reroutes': list(self.recent_reroutes)[-12:],
+                'incidents': [{key: value for key, value in incident.items() if key != 'lanes'}
+                              for incident in self.incidents.values()],
+                'pso': {'enabled': self.pso is not None, 'coupled': bool(self.pso) and self.config.pso.aco_forecast,
+                        'junctions': len(self.pso.ids) if self.pso else 0,
+                        'history': list(self.pso.history[-60:]) if self.pso else [],
+                        'score': self.pso.last_score if self.pso else None},
+                'aco': {'crowding': self.config.aco.crowding, 'forecast': self.config.aco.forecast,
+                        'signal_wait': self.config.aco.signal_wait},
+                'v2x': bool(self.broker)}
 
     def preview(self, origin, destination):
         # A separate optimizer prevents previews changing controller pheromones/RNG.

@@ -20,6 +20,23 @@ Select an active passenger vehicle. The cockpit shows:
 
 Map controls support follow, full remaining-route overview, zoom, and pointer pan. A selected vehicle remains selected when it leaves the simulation; the UI clears its guidance and asks the user to choose another car. It does not silently switch to another vehicle. No active traffic, paused simulation, disabled V2X, and connection loss have explicit states. On connection loss, speed is cleared and the route is labeled as last observed.
 
+## Presentation features
+
+The cockpit can now run a whole demo on its own, without switching to the original dashboard.
+
+- **Header controls.** Start / Pause, a speed picker (1× to Max) and **Restart**. A thin bar under the header shows progress toward the run's time cap, and the clock reads `mm:ss of mm:ss`.
+- **End-of-run screen.** When the run completes, hits its time cap (`--max-time`) or stops, an overlay says why and shows trips completed, average travel and waiting time of finished trips, ACO reroutes, PSO optimisations and V2X deliveries. **Restart simulation** finalises the old run's outputs and starts a fresh, paused run on the same network in the same server process.
+- **Map layers** (toggles at the top right): *Congestion* paints roads by measured congestion (yellow, orange, red); *Pheromone* animates the ACO pheromone deposited this epoch as violet trails; *Signals* shows each signalised approach's live light (green, amber, red) from SUMO, with a ring around junctions whose green splits PSO controls.
+- **Reroute visualisation.** When ACO changes the followed car's route, the replaced route stays on the map as a dashed line for about 12 seconds and a card shows the estimated cost before and after.
+- **Block road ahead.** Closes a road a few edges ahead of the followed car (or the busiest road ahead if none is followed) for 5 minutes. Its lanes are slowed to 1 m/s in SUMO, routing sees it as fully congested at the travel-time cap, a V2X incident message is sent when V2X is on, and the cars heading into it are re-planned at once. **Clear incidents** reopens the roads.
+- **Live system metrics.** A strip under the map shows vehicles on the road, average speed, average waiting time, ACO reroutes and searches, PSO activity, each with a sparkline sampled every 5 simulated seconds, plus the latest ACO decisions with their estimated cost reduction.
+- **V2X off.** Without `--v2x` the V2X card says so and shows routes applied and route searches instead of dashes.
+- **Auto-follow.** When the followed car finishes its trip, the cockpit picks another recently departed car and says so in a toast. Untick *Auto-follow next car* to keep the previous behaviour.
+
+New endpoints: `GET /api/insights` (summary, history, congestion, pheromone, signal states, incidents and recent reroutes, encoded once per published step), `GET /api/signals` (static approach positions), `POST /api/incidents` (`{"edge": optional, "duration": seconds}`), `DELETE /api/incidents`, and the `restart` action on `/api/simulation/control`.
+
+These extras run only in the dashboard: `TraCIController.display` is off by default, so `main.py` batch runs and `run_experiments.py` do not subscribe to signal states or keep history, and incidents never occur there.
+
 ## Reused components
 
 The cockpit uses `/api/meta`, `/api/network-geometry`, `/api/vehicles`, `/api/driver-advice/{id}`, `/api/v2x`, `POST /api/vehicles/{id}/reroute`, and `/api/requests/{id}`. DriverModel still generates instructions; the existing controller still owns all TraCI calls. No additional SUMO connection or CSV source was introduced. The original planner, ghost replay, navigation rendering, and simulation controls retain their original scripts.

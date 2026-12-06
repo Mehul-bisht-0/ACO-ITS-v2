@@ -2,12 +2,24 @@
 from collections import OrderedDict
 import copy
 import json
+import math
 import queue
 import threading
 import time
 import uuid
 
 from src.backend.controller.traci_controller import TraCIController
+
+
+def _finite(value):
+    """JSON-safe copy: non-finite floats become null so a display value can never stop the worker."""
+    if isinstance(value, float):
+        return value if math.isfinite(value) else None
+    if isinstance(value, dict):
+        return {key: _finite(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_finite(item) for item in value]
+    return value
 
 
 class LiveService:
@@ -29,6 +41,9 @@ class LiveService:
         self.driver_geometry = None
         self._vehicle_index = {}
         self._dashboard_frame = None
+        self._insights_frame = None
+        self.signals = []
+        self._restart = False
         self._snapshot = {'mode': 'live', 'status': 'starting', 'error': None, 'vehicles': [],
                           'time': 0, 'metrics': {}, 'v2x': {'enabled': False, 'events': []}}
         self.pending_recommendations = {}
@@ -58,6 +73,10 @@ class LiveService:
         with self.lock:
             return self._dashboard_frame
 
+    def insights_frame(self):
+        with self.lock:
+            return self._insights_frame
+
     def _publish(self):
         snapshot = self.controller.snapshot()
         snapshot['status'] = 'paused' if self.paused and self.controller.status == 'running' else self.controller.status
@@ -72,10 +91,17 @@ class LiveService:
                  'vehicles': [{key: vehicle[key] for key in display_fields} for vehicle in snapshot['vehicles']]}
         encoded = json.dumps(frame, separators=(',', ':'), allow_nan=False).encode('utf-8')
         index = {vehicle['id']: vehicle for vehicle in snapshot['vehicles']}
+        insights = getattr(self.controller, 'display_snapshot', None)
+        if insights is not None:
+            insights = insights()
+            insights.update(status=snapshot['status'], speed=self.speed, finished=self.finished,
+                            v2x_counters=snapshot['v2x'].get('counters'))
+            insights = json.dumps(_finite(insights), separators=(',', ':'), allow_nan=False, default=str).encode('utf-8')
         with self.lock:
             self._snapshot = snapshot
             self._vehicle_index = index
             self._dashboard_frame = encoded
+            self._insights_frame = insights
 
     def submit(self, kind, **values):
         if self.thread is None or not self.thread.is_alive() or self.shutdown.is_set():
@@ -133,9 +159,16 @@ class LiveService:
                         if result.get('status') == 'queued':
                             self.pending_recommendations[request_id] = (result['recommendation_id'], result['recommendation_time'])
                             continue
+                elif kind == 'incident':
+                    result = ({'status': 'rejected', 'reason': 'simulation_ended'} if self.finished else
+                              self.controller.add_incident(values.get('edge'), values.get('duration', 300.0)))
+                elif kind == 'clear_incidents':
+                    result = self.controller.clear_incidents() if not self.finished else {'status': 'cleared', 'edges': []}
                 elif kind == 'control':
                     action = values['action']
-                    if action in ('resume', 'start'):
+                    if action == 'restart':
+                        self._restart = True
+                    elif action in ('resume', 'start'):
                         if self.finished:
                             raise ValueError('Simulation ended; restart the server for a new run')
                         self.paused = False
@@ -169,10 +202,26 @@ class LiveService:
             self.controller.metrics.flush()
         return changed
 
+    def _open_controller(self):
+        controller = TraCIController(self.config)
+        controller.display = True
+        self.controller = controller
+        controller.open()
+        self.signals = controller.signal_view()
+
+    def _restart_run(self):
+        """Close this run (its outputs are finalized) and start a fresh one, paused, on the same network."""
+        self._restart = False
+        for request_id in list(self.pending_recommendations):
+            self._complete(request_id, {'status': 'expired', 'reason': 'simulation_restarted'})
+        self.pending_recommendations.clear()
+        self.controller.close()
+        self.paused, self.finished = True, False
+        self._open_controller()
+
     def _run(self):
         try:
-            self.controller = TraCIController(self.config)
-            self.controller.open()
+            self._open_controller()
             self.geometry = {'edges': [{'id': edge, 'shape': road.shape, 'length': road.length}
                                        for edge, road in self.controller.network.roads.items()]}
             self.driver_geometry = {
@@ -185,6 +234,9 @@ class LiveService:
             while not self.shutdown.is_set():
                 self.changed.clear()
                 dirty = self._process_commands()
+                if self._restart:
+                    self._restart_run()
+                    dirty = True
                 if not self.paused and not self.finished and not self.shutdown.is_set():
                     if time.monotonic() >= next_step:
                         dirty = True

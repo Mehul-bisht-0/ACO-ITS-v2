@@ -15,6 +15,11 @@ from src.backend.controller.live_service import LiveService
 from src.backend.core.driver_model import DriverModel
 
 
+class IncidentRequest(BaseModel):
+    edge: str | None = None
+    duration: float = Field(default=300.0, gt=0, le=7200)
+
+
 class ControlRequest(BaseModel):
     action: str
     speed: float | None = Field(default=None, gt=0, le=100)
@@ -219,7 +224,7 @@ def create_app(config=None, replay=False, speed=1.0):
 
     @app.post('/api/simulation/control', status_code=202)
     async def control(request: ControlRequest):
-        if request.action not in ('resume', 'start', 'pause', 'stop', 'speed'):
+        if request.action not in ('resume', 'start', 'pause', 'stop', 'speed', 'restart'):
             raise HTTPException(400, 'Unknown control action')
         if request.action == 'speed' and request.speed is None:
             raise HTTPException(400, 'Speed action requires speed')
@@ -237,6 +242,35 @@ def create_app(config=None, replay=False, speed=1.0):
         if record is None:
             raise HTTPException(404, 'Request unknown or evicted from bounded history')
         return record
+
+    @app.get('/api/insights')
+    async def insights():
+        if replay:
+            raise HTTPException(409, 'Live insights are unavailable in historical replay mode')
+        frame = service.insights_frame()
+        if frame is None:
+            raise HTTPException(503, 'Controller starting')
+        return Response(content=frame, media_type='application/json')
+
+    @app.get('/api/signals')
+    async def signals():
+        return {'signals': [] if replay else service.signals}
+
+    async def wait_for(request_id):
+        record = await asyncio.to_thread(service.wait, request_id, 15)
+        if record is None:
+            raise HTTPException(503, 'Request expired from request history')
+        if record['status'] == 'pending':
+            return JSONResponse(status_code=202, content={'status': 'pending', 'request_id': request_id})
+        return record['result']
+
+    @app.post('/api/incidents')
+    async def add_incident(request: IncidentRequest):
+        return await wait_for(submit('incident', edge=request.edge, duration=request.duration))
+
+    @app.delete('/api/incidents')
+    async def clear_incidents():
+        return await wait_for(submit('clear_incidents'))
 
     @app.get('/api/metrics')
     async def metrics():
